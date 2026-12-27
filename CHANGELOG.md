@@ -12,7 +12,7 @@ Rilis stabil pertama untuk membuat animasi kartun vertikal dengan karakter RONA 
 
 ### Instalasi dari aset rilis
 
-Unduh **ariq-3d-animation-v1.0.0.skill.zip** dari bagian Assets. Siapkan Node.js 22, npm, Python 3.10+, FFmpeg, ffprobe, dan Chromium dengan WebGL2. Untuk pemasangan baru di Codex pada Linux atau WSL, jalankan dari folder unduhan.
+Unduh [ariq-3d-animation-v1.0.0.skill.zip](https://raw.githubusercontent.com/farhandayeen/ariq-3d-animation/72461c46fa0bb5071fc11587beb7abac5f386454/ariq-3d-animation-v1.0.0.skill.zip). Siapkan Node.js 22, npm, Python 3.10+, FFmpeg, ffprobe, dan Chromium dengan WebGL2. Untuk pemasangan baru di Codex pada Linux atau WSL, jalankan dari folder unduhan.
 
 ```bash
 mkdir -p ~/.agents/skills
