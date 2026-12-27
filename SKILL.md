@@ -4,7 +4,7 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # ariq-3d-animation
@@ -13,7 +13,7 @@ Kerjakan cerita pengguna sampai MP4 dan pemeriksaan akhir jika pengguna meminta 
 
 ## Penyiapan
 
-Perlu Python 3.10+, Node 22, npm, FFmpeg beserta ffprobe, Chromium dengan WebGL2 dan font sans-serif. Jalankan npm ci pada instalasi baru. Gunakan CHROMIUM untuk jalur browser khusus atau npx playwright install chromium bila browser lokal tidak tersedia. Cek npm test. Bundle siap pakai ada di assets/scene.js. Setelah mengubah scripts/scene.js, scripts/market.js atau references/poses.json, jalankan npm run build dan ulangi QA.
+Perlu Python 3.10+, Node 22, npm, FFmpeg beserta ffprobe, Chromium dengan WebGL2 dan font sans-serif. Jalankan npm ci pada instalasi baru. Gunakan CHROMIUM untuk jalur browser khusus atau npx playwright install chromium bila browser lokal tidak tersedia. Cek npm test. Bundle siap pakai ada di assets/scene.js. Setelah mengubah scripts/scene.js, scripts/market.js, scripts/motion.js, scripts/overlay.js, references/catalog.json atau references/poses.json, jalankan npm run build dan ulangi QA.
 
 ## 1. Rencanakan dan kunci waktu
 
@@ -26,7 +26,7 @@ python3 scripts/ariq.py plan PATH --text examples/dialog.txt
 python3 scripts/ariq.py plan PATH --json examples/layang.json
 ~~~
 
-Opsional tambahkan --audio sulih-suara.wav untuk trek pengganti atau --srt dialog.srt untuk teks bertimestamp. Tanpa audio, hasilnya senyap. Opsi --srt menyalin data untuk analisis agen.
+Opsional tambahkan --audio sulih-suara.wav untuk trek pengganti atau --srt dialog.srt untuk teks bertimestamp. Tanpa audio, hasilnya senyap. Opsi --srt mengimpor teks ke subtitles. Baca [katalog](references/katalog.md) untuk penguncian tangan, kendaraan, keluarga, rambut, cuaca, lokasi dan subtitle. Untuk proyek baru gunakan subtitleStyle telolet kecuali diminta lain. Pertahankan gaya pada proyek lama. Periksa jeda subtitle dan kontak sadel, setang, kedua pedal serta genggaman pada gambar QA. Tolak kombinasi yang bertentangan dan pecah aksinya menjadi shot terpisah sebelum render.
 
 - Video. Gunakan rea-video dan claude-video/watch. Periksa key-*.jpg, dengar audio bila tersedia dan tinjau video pada titik perubahan gerak. Periksa juga transisi lembut yang tidak tertangkap detektor. Bila tidak ada subtitle, gunakan kemampuan pemahaman video atau transkripsi yang tersedia. Catat timestamp dan ucapan di proyek. Jangan mengarang dialog yang tidak terdengar. Untuk beberapa referensi, buat folder terpisah per sumber, pilih acuan waktu utama, dan gabungkan temuan ke satu rencana.
 - Prompt atau teks. Alat lokal memberi draf berbasis kata kunci. Tugas agen adalah menerjemahkan maksud, urutan sebab-akibat, tokoh, lokasi, dialog dan tempo ke shot yang benar. Perbaiki nama yang keliru, kontinuitas barang dan perubahan suasana. Untuk bahasa bebas atau struktur kompleks, tulis JSON langsung. Jangan masukkan narasi sebagai dialog tanpa alasan.

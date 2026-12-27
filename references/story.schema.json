@@ -26,7 +26,17 @@
           "style": {
             "enum": [
               "crop",
-              "bun"
+              "bun",
+              "receding",
+              "sidepart",
+              "bob",
+              "ponytail",
+              "spiky",
+              "curly",
+              "pigtails",
+              "tuft",
+              "long",
+              "buzz"
             ]
           },
           "accessories": {
@@ -85,6 +95,19 @@
                 "size"
               ]
             }
+          },
+          "role": {
+            "enum": [
+              "kakek",
+              "nenek",
+              "bapak",
+              "ibu",
+              "tante",
+              "om",
+              "adik_laki_laki",
+              "adik_perempuan",
+              "bayi"
+            ]
           }
         },
         "required": []
@@ -126,7 +149,10 @@
                     "star",
                     "ball",
                     "book",
-                    "gift"
+                    "gift",
+                    "phone",
+                    "flower",
+                    "box"
                   ]
                 },
                 "action": {
@@ -139,6 +165,15 @@
                     "nod",
                     "think",
                     "talk"
+                  ]
+                },
+                "vehicle": {
+                  "enum": [
+                    "bicycle",
+                    "motorcycle",
+                    "car",
+                    "bus",
+                    "angkot"
                   ]
                 }
               },
@@ -163,7 +198,10 @@
               "beach",
               "classroom",
               "studio",
-              "market"
+              "market",
+              "street",
+              "village",
+              "mountains"
             ]
           },
           "caption": {
@@ -236,6 +274,23 @@
                 "size"
               ]
             }
+          },
+          "time": {
+            "enum": [
+              "morning",
+              "noon",
+              "evening",
+              "night"
+            ]
+          },
+          "weather": {
+            "enum": [
+              "clear",
+              "rain",
+              "snow",
+              "fog",
+              "cloudy"
+            ]
           }
         },
         "required": [
@@ -251,6 +306,38 @@
     },
     "needsReview": {
       "type": "boolean"
+    },
+    "subtitleStyle": {
+      "enum": [
+        "classic",
+        "telolet"
+      ]
+    },
+    "subtitles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          }
+        }
+      }
     }
   },
   "required": [

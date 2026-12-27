@@ -13,6 +13,11 @@ def montage(paths,file):
     # Feed only the requested stills in sequence, without shell expansion.
     cols=min(6,len(paths));rows=math.ceil(len(paths)/cols)
     sp.run(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-i','-','-vf',f'scale=144:256,tile={cols}x{rows}:padding=2','-frames:v','1',str(file)],input=b''.join(p.read_bytes() for p in paths),check=True)
+def samples(doc):
+    ids={i for s in doc['shots'] for i in (s['start'],(s['start']+s['end'])//2,s['end']-1)}
+    for c in doc.get('subtitles',[]):
+        ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
+    return sorted(i for i in ids if 0<=i<doc['frames'])
 def main():
     ap=argparse.ArgumentParser(description='ariq-3d-animation')
     sub=ap.add_subparsers(dest='cmd',required=True)
@@ -34,7 +39,10 @@ def main():
         if args.video:doc=video(Path(args.video),d)
         elif args.json:doc=load(Path(args.json))
         else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
-        if args.srt:shutil.copyfile(args.srt,d/'transcript.srt')
+        if args.srt:
+            shutil.copyfile(args.srt,d/'transcript.srt')
+            doc['subtitles']=subtitle_track(d/'transcript.srt')
+            doc.setdefault('subtitleStyle','telolet')
         if args.audio:ff('-i',Path(args.audio).resolve(),'-vn','-ar',48000,'-ac',2,audio)
         if audio.exists():doc['audioSeconds']=float(probe(audio)['format']['duration'])
         normalize(doc)
@@ -49,11 +57,12 @@ def main():
             if sys.byteorder!='little':data.byteswap()
             def rms(a):return round(min(1,math.sqrt(sum(x*x for x in a)/800)/5200),3)
             doc['levels']=[rms(data[f*800:(f+1)*800]) for f in range(n)]
+        doc['qaFrames']=samples(doc)
         save(plan,doc)
         sp.run(['node',BASE/'scripts/browser.cjs',d,'qa','360'],check=True)
-        ids=sorted({i for s in doc['shots'] for i in (s['start'],(s['start']+s['end'])//2,s['end']-1)})
+        ids=samples(doc)
         for i in range(0,len(ids),60):montage([d/'qa'/f'{x:08}.jpg' for x in ids[i:i+60]],d/f'qa-{i//60:03}.jpg')
-    sig=digest(src,plan,BASE/'assets/scene.js',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))
+    sig=digest(src,plan,BASE/'assets/scene.js',BASE/'assets/Anton.ttf',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))
     if cmd=='qa':
         stamp.write_text(sig);print('Periksa qa-*.jpg dan qa.json',d);return
     check(stamp.exists() and stamp.read_text()==sig,'Jalankan qa ulang setelah perubahan')
@@ -72,7 +81,7 @@ def main():
     log=sp.run(cmdline,capture_output=True,text=True,check=True).stderr
     freezes=re.findall('freeze_start: ([0-9.]+)',log)
     save(d/'validation.json',dict(width=v['width'],height=v['height'],fps=30,frames=n,seconds=n/30,audio=audio.exists(),freezeCandidates=freezes))
-    ids=sorted({i for s in doc['shots'] for i in [s['start'],(s['start']+s['end'])//2,s['end']-1]})
+    ids=samples(doc)
     for i in range(0,len(ids),60):
         group=ids[i:i+60];cols=min(6,len(group))
         filt="select='"+"+".join(f'eq(n,{x})' for x in group)+f"',scale=144:256,tile={cols}x{math.ceil(len(group)/cols)}:padding=2"

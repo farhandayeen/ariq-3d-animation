@@ -25,14 +25,15 @@ Durasi dalam detik dikonversi ke 30 fps memakai pembulatan kumulatif. end eksklu
 
 | Properti | Nilai |
 |---|---|
-| characters | Objek dengan nama tokoh unik sebagai kunci. Isi opsional shirt, skin, hair dalam #RRGGBB, style crop atau bun dan accessories. |
+| characters | Objek dengan nama tokoh unik sebagai kunci. Isi opsional shirt, skin, hair dalam #RRGGBB, style dan role dari [katalog](katalog.md) dan accessories. |
 | shots | Daftar berurutan dengan duration positif dan actors. |
 | actors | Nol hingga dua objek dengan name yang didefinisikan dalam characters. Daftar kosong untuk shot lingkungan. |
-| world | studio, park, beach, classroom, market |
+| world | studio, park, beach, classroom, market, street, village, mountains |
+| vehicle, time, weather, subtitles | Lihat [aturan kontak dan waktu](katalog.md). |
 | camera | wide, push, pull, arc, crane, close. Close dengan dua pemain memakai tampilan lebar. |
 | action | idle, walk, run, wave, jump, nod, think, talk |
 | pose | Nomor 1–24 atau nama di poses.json. Pilih pose untuk tiap aktor. |
-| prop | none, star, book, ball, gift. Dipegang di tangan kanan rig. |
+| prop | none, star, book, ball, gift, phone, flower, box. Kardus memerlukan dua tangan. |
 | caption | Teks opsional maksimal 96 karakter. Disarankan satu kalimat pendek. |
 | speaker | Nama aktor yang berbicara. Default aktor pertama. |
 | tint | Warna #RRGGBB untuk lapisan warna latar. |

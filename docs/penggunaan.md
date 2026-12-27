@@ -56,7 +56,7 @@ Lihat [daftar aksi, pose, dan kamera](../references/format.md) serta [skema untu
 python3 scripts/ariq.py plan ../adaptasi --video referensi.mp4
 ```
 
-Gunakan berkas lokal yang Anda miliki atau diizinkan untuk dipakai. Opsi `--srt dialog.srt` menyalin subtitle ke proyek sebagai bahan analisis. Langkah berikutnya dapat dilakukan oleh agen atau secara manual.
+Gunakan berkas lokal yang Anda miliki atau diizinkan untuk dipakai. Opsi `--srt dialog.srt` mengimpor teks ke subtitles untuk dirender sesuai [panduan](../references/katalog.md). Langkah berikutnya dapat dilakukan oleh agen atau secara manual.
 
 1. Tinjau gambar `key-*.jpg`, waktu potongan, dan audio bila tersedia.
 2. Ganti tokoh dan gerakan contoh di `story.json`. Sesuaikan lokasi, ekspresi, kamera, dan caption tiap shot. Periksa kontinuitas antarshot.

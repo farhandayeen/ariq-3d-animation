@@ -2,9 +2,33 @@ from pathlib import Path
 import sys,json,unittest,copy
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'scripts'))
-from plan import normalize,textplan,POSES
+from plan import subtitle_track,normalize,textplan,POSES
 def read(name):return (root/'examples'/name).read_text(encoding='utf-8')
 class TestPlan(unittest.TestCase):
+    def test_family(self):
+        d=normalize(json.loads(read('keluarga.json')))
+        self.assertEqual(len(d['characters']),9)
+        self.assertEqual(d['frames'],324)
+        for changes in [dict(action='wave'),dict(prop='phone'),dict(vehicle='typo'),dict(name='bayi')]:
+            bad=copy.deepcopy(d)
+            bad['shots'][3]['actors'][0].update(changes)
+            with self.assertRaises(ValueError):normalize(bad)
+    def test_roles(self):
+        d=normalize(textplan('Adik laki-laki naik sepeda di jalan saat hujan malam.'))
+        self.assertEqual(d['shots'][0]['actors'][0]['vehicle'],'bicycle')
+        self.assertEqual(d['shots'][0]['weather'],'rain')
+        self.assertEqual(d['characters']['adik_laki_laki']['style'],'curly')
+        with self.assertRaises(ValueError):normalize(textplan('Ibu melambai membawa kardus.'))
+    def test_srt(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'test.srt'
+            p.write_text('1\n00:00:00,800 --> 00:00:03,567\nHalo!')
+            cues=subtitle_track(p)
+            self.assertEqual(cues,[dict(start=24,end=107,text='Halo!')])
+            doc=json.loads(read('layang.json'))
+            doc.update(subtitles=cues*2)
+            with self.assertRaises(ValueError):normalize(doc)
     def test_examples(self):
         for name,n in [('layang.json',120),('wisuda.json',177)]:
             self.assertEqual(normalize(json.loads(read(name)))['frames'],n)

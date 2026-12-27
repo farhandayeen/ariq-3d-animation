@@ -1,0 +1,169 @@
+{
+  "title": "Pulang ke desa",
+  "characters": {
+    "kakek": {
+      "role": "kakek"
+    },
+    "nenek": {
+      "role": "nenek"
+    },
+    "bapak": {
+      "role": "bapak"
+    },
+    "ibu": {
+      "role": "ibu"
+    },
+    "tante": {
+      "role": "tante"
+    },
+    "om": {
+      "role": "om"
+    },
+    "adik_laki_laki": {
+      "role": "adik_laki_laki"
+    },
+    "adik_perempuan": {
+      "role": "adik_perempuan"
+    },
+    "bayi": {
+      "role": "bayi"
+    }
+  },
+  "subtitleStyle": "telolet",
+  "shots": [
+    {
+      "duration": 1.2,
+      "world": "village",
+      "time": "morning",
+      "weather": "clear",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "kakek",
+          "pose": 4,
+          "prop": "phone"
+        }
+      ],
+      "caption": "Di kota ini,"
+    },
+    {
+      "duration": 1.2,
+      "world": "park",
+      "time": "noon",
+      "weather": "rain",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "nenek",
+          "pose": 4,
+          "prop": "flower"
+        }
+      ],
+      "caption": "Bunga untuk Ibu!"
+    },
+    {
+      "duration": 1.2,
+      "world": "street",
+      "time": "evening",
+      "weather": "snow",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "bapak",
+          "pose": 4,
+          "prop": "box"
+        }
+      ],
+      "caption": "Biar Bapak bawa."
+    },
+    {
+      "duration": 1.2,
+      "world": "village",
+      "time": "morning",
+      "weather": "clear",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "ibu",
+          "pose": 4,
+          "vehicle": "bicycle"
+        }
+      ],
+      "caption": "Ayo berangkat!"
+    },
+    {
+      "duration": 1.2,
+      "world": "street",
+      "time": "morning",
+      "weather": "rain",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "tante",
+          "pose": 4,
+          "vehicle": "motorcycle"
+        }
+      ],
+      "caption": "Tunggu aku!"
+    },
+    {
+      "duration": 1.2,
+      "world": "mountains",
+      "time": "noon",
+      "weather": "clear",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "om",
+          "pose": 4,
+          "vehicle": "car"
+        }
+      ],
+      "caption": "Lewat sini!"
+    },
+    {
+      "duration": 1.2,
+      "world": "village",
+      "time": "evening",
+      "weather": "clear",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "adik_laki_laki",
+          "pose": 4,
+          "vehicle": "bus"
+        }
+      ],
+      "caption": "Bus datang!"
+    },
+    {
+      "duration": 1.2,
+      "world": "street",
+      "time": "night",
+      "weather": "clear",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "adik_perempuan",
+          "pose": 4,
+          "vehicle": "angkot"
+        }
+      ],
+      "caption": "Naik angkot!"
+    },
+    {
+      "duration": 1.2,
+      "world": "village",
+      "time": "morning",
+      "weather": "fog",
+      "camera": "arc",
+      "actors": [
+        {
+          "name": "bayi",
+          "pose": 4
+        }
+      ],
+      "caption": "Hore!"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "fam2": {
+    "frames": 27,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "hairQA": {
+    "frames": 36,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "newQA": {
+    "frames": 9,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "cueqa": {
+    "frames": 17,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "baseline": "layang.json 9/9 JPEG byte-identical to 8c69c75",
+  "contact": "5 vehicles x 120 samples. Seat, grip, foot, pedal positions. Box and visibility reset.",
+  "bundle_sha256": "0cd9e03dd96957f6f3ede691381a555d8879f8e67af33466dff432a54a62a60f"
+}

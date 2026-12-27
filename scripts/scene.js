@@ -1,6 +1,9 @@
 // Copyright 2026 Farhan Ariq Fedayeen
 // SPDX-License-Identifier: Apache-2.0
 import * as T from 'three'
+import {hair,rig} from './motion.js'
+import {sky,subtitle} from './overlay.js'
+import catalog from '../references/catalog.json'
 import poses from '../references/poses.json'
 window.poses=poses
 const {cos,sin,PI}=Math, dark=0x261e32,skin=0xffb178,blue=0x239ed2
@@ -35,14 +38,11 @@ function build(ch){
 let dark=ch.hair||0x261e32,blue=ch.shirt||0x239ed2,skin=ch.skin||0xffb178
 let root=node(scene),torso=node(root,0,.94,0),neck=node(torso,0,.873,0),head=node(neck,0,.42,0),arms=[]
 shape(head,skin,0,0,0,.82,.82,.72,.2)
-shape(head,dark,0,.326,-.038,.889,.328,.796,.145)
-for(let i=0;i<5;i++){
- let hair=shape(head,dark,(i-2)*.15,.407+.038*cos(i*1.7),.184,.219,.237,.394,.087)
- hair.rotation.z=-.5+i*.037;hair.rotation.x=.12}
+hair(head,ch,dark,shape)
 for(let s of [-1,1]){
  shape(head,skin,s*.412,-.053,.009,.141,.193,.164,.067)
  shape(head,0xf67f56,s*.437,-.055,.074,.066,.094,.043,.021)
- shape(head,dark,s*.388,.145,-.029,.104,.26,.43,.051)
+
  let leg=node(root,s*.176,.945,0)
  shape(leg,0x343652,0,.533-.945,0,.329,.89,.407,.078)
  shape(leg,0xf07839,0,.122-.945,.039,.344,.211,.531,.085)
@@ -112,6 +112,7 @@ shape(props.gift,0xce3955,0,0,.04,.36,.34,.34,.035)
 shape(props.gift,0xffda55,0,0,.04,.067,.356,.36,.02)
 join(props.ball,new T.Mesh(new T.SphereGeometry(.202,28,16),new T.MeshStandardMaterial({color:0xfc7333})),0,0,.07)
 let legs=root.children.slice(1,3)
+const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
 return {root,pose(a,s,u,t,i,voice){
  let k=a.pose-1,twice=s.actors.length===2,side=twice?1-i*2:0
  let moving=['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
@@ -129,6 +130,11 @@ return {root,pose(a,s,u,t,i,voice){
  if(n===1&&a.action==='think')arm.rotation.set(-2.12,0,-.63)
  if(n===1&&a.prop!=='none'&&!(wave&&side!==1))arm.rotation.x=-1.28})
  for(let [key,o] of Object.entries(props))o.visible=key===a.prop
+ perform(a,t)
+ if(a.vehicle){
+  root.rotation.y=.73
+  neck.rotation.y-=.22
+ }
  grip.quaternion.copy(arms[1].quaternion).invert()
 }}
 }
@@ -147,7 +153,20 @@ function scenery(s){
  function box(x,y,z,w,h,d,k){return join(world,new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:k})),x,y,z)}
  function orb(x,y,z,r,k){return join(world,new T.Mesh(new T.IcosahedronGeometry(r,1),new T.MeshStandardMaterial({color:k,flatShading:true})),x,y,z)}
  box(0,-.14,0,40,.28,38,park?0x78aa60:beach?0xefbf77:room?0xd79766:0x4c9397)
- if(room){
+ if(['street','village','mountains'].includes(type)){
+  world.background=new T.Color(0x96dafa)
+  box(0,0,0,40,.02,38,0x749b52)
+  box(0,.02,0,32,.02,3.8,0x565d6b)
+  for(let i=-7;i<=7;i++){
+   box(i*1.6,.035,.94,.81,.01,.062,0xffedb7)
+   orb(i*2.3,1,-11,3.52,0x367775).scale.y=1.2+.47*cos(i*5)
+   if(type==='mountains')continue
+   const x=i*2.73,h=type==='street'?3.9+sin(i):1.82
+   box(x,h/2,-4,2.53,h,2,[0xf5ac68,0x60a1af,0xedcf96][(i+9)%3])
+   if(type==='village')join(world,new T.Mesh(new T.ConeGeometry(2,.94,4),new T.MeshStandardMaterial({color:0xb94936})),x,h+.47,-4).rotation.y=PI/4
+   for(let j=.8;j<h;j+=1.13)for(const d of [-1,1])box(x+d*.69,j,-2.986,.64,.71,.04,s.time==='night'?0xffd879:0x34637a)
+  }
+ }else if(room){
  box(0,3,-4,24,6,.4,0xeed598);box(0,2.29,-3.69,5,2.59,.1,0x97512c);box(0,2.29,-3.59,4.81,2.42,.1,0x16605d)
  for(let i=-2;i<=2;i++){box(i*1.38,.91,-2,1.24,.13,.72,0xb27040);for(let d of [-1,1])box(i*1.38+d*.47,.44,-2,.085,.89,.09,0x3d3947)}
  for(let i=-1;i<=1;i++)box(i*.37,1.16,-3.47,.24,.047,.08,0xffffff)
@@ -178,6 +197,12 @@ window.frame=(f)=>{
  if(mode==='pull')z+=1.1*q
  if(close){z=3.96-.27*q;y=2.065}
  let angle=mode==='arc'?.58*(q-.5):0
+ const actor=s.actors[0],vehicle=actor?.vehicle
+ const scale=catalog.family[doc.characters[actor?.name]?.role]?.[3]||1
+ if(vehicle){
+  const light=['bicycle','motorcycle'].includes(vehicle)
+  z=(light?9:14)*scale+(mode==='push'?1-q:mode==='pull'?q:0);y=1.52*scale
+ }else if(!pair){z*=scale;y*=scale}
  if(current!==s){
  let world=scenery(s)
  cam.position.set(0,1.93,pair?9:6);cam.lookAt(0,1.48,0)
@@ -188,6 +213,7 @@ window.frame=(f)=>{
  ctx.setTransform(W/1080,0,0,W/1080,0,0)
  let zoom=mode==='pull'?1-q:q
  ctx.drawImage(back,-40-24*zoom+angle*99,-44-39*zoom,1160+48*zoom,2008+78*zoom)
+ if(s.weather==='fog'){ctx.fillStyle='#d8e5ec66';ctx.fillRect(0,0,1080,1920)}
  if(s.tint){ctx.fillStyle=darken+'38';ctx.fillRect(0,0,1080,1920)}
  cam.position.set(z*sin(angle),y+.28+(mode==='crane'?1.75*q:0),z*cos(angle));cam.lookAt(0,y,0);cam.updateMatrixWorld()
  cast.forEach(o=>o.root.visible=false)
@@ -200,10 +226,13 @@ window.frame=(f)=>{
  let grad=ctx.createRadialGradient(0,0,0,0,0,252);grad.addColorStop(0,'#221b2f99');grad.addColorStop(1,'#221b2f00');ctx.fillStyle=grad;ctx.fillRect(-252,-252,504,504);ctx.restore()}
  renderer.render(scene,cam);ctx.drawImage(renderer.domElement,0,0,1080,1920)
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
- if(s.caption){
+ sky(ctx,s,t)
+ const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
+ if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)
+ else if(caption){
  ctx.font='bold 53px sans-serif';ctx.textAlign='center'
  let lines=['']
- for(let word of s.caption.split(/\s+/)){let line=(lines.at(-1)+' '+word).trim();if(lines.at(-1)&&ctx.measureText(line).width>907)lines.push(word);else lines[lines.length-1]=line}
+ for(let word of caption.split(/\s+/)){let line=(lines.at(-1)+' '+word).trim();if(lines.at(-1)&&ctx.measureText(line).width>907)lines.push(word);else lines[lines.length-1]=line}
  let top=1853-lines.length*67
  ctx.fillStyle='#132038e3';ctx.beginPath();ctx.roundRect(53,top-25,974,lines.length*67+42,39);ctx.fill()
  ctx.fillStyle='#fff7d7';lines.forEach((l,i)=>ctx.fillText(l,540,top+46+i*67,914))}

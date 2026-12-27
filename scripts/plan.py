@@ -3,10 +3,24 @@ import json,re,subprocess as sp,math,array,sys
 from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
 POSES=json.loads((BASE/'references/poses.json').read_text())
-WORLDS='park beach classroom studio market'.split()
+WORLDS='park beach classroom studio market street village mountains'.split()
 CAMERAS='wide push pull arc crane close'.split()
 ACTIONS='idle walk run wave jump nod think talk'.split()
-PROPS='none star ball book gift'.split()
+CAT=json.loads((BASE/'references/catalog.json').read_text())
+PROPS='none star ball book gift'.split()+list(CAT['hands'])
+def subtitle_track(path):
+    def frame(ts):
+        h,m,s,ms=map(int,re.split('[:,.]',ts))
+        check(m<60 and s<60,'Timestamp SRT tidak valid')
+        return (3600*h+60*m+s)*30+(ms*30+500)//1000
+    cues=[]
+    for block in re.split(r'\n[ \t]*\n+',path.read_text(encoding='utf-8-sig').strip()):
+        lines=block.splitlines()
+        if lines and lines[0].isdigit():lines.pop(0)
+        check(len(lines)>1 and re.fullmatch(r'\d{2,}:\d\d:\d\d[,.]\d{3} *--> *\d{2,}:\d\d:\d\d[,.]\d{3}',lines[0]),'Format SRT tidak valid')
+        a,b=map(frame,lines[0].split('-->'))
+        cues.append(dict(start=a,end=b,text=' '.join(lines[1:])))
+    return cues
 def check(ok,msg):
     if not ok: raise ValueError(msg)
 def save(p,d): p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
@@ -28,14 +42,24 @@ def textplan(text):
                 quote=re.search('["“](.*?)["”]',part)
                 if quote:dialog=quote[1]
             place=choose(part,[('pantai|beach','beach'),('kelas|school|sekolah','classroom'),('pasar|market','market'),('taman|park|kebun','park'),('studio','studio')],place)
-            names=[x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan'.split()][:2] or [last]
+            place=choose(desc,[(r'\bdesa\b','village'),('gunung','mountains'),(r'\bjalan(?: raya)?\b','street')],place)
+            vehicle=choose(desc,[(r'\bmotor(?:cycle)?\b','motorcycle'),('sepeda','bicycle'),(r'\bmobil\b','car'),(r'\bbus\b','bus'),('angkot','angkot')],None)
+            weather=choose(desc,[(r'\bhujan\b','rain'),('salju','snow'),('kabut','fog'),('mendung','cloudy')],'clear')
+            hour=choose(desc,[('pagi','morning'),('sore','evening'),('malam','night')],'noon')
+            roles=[m.group().lower().replace('-','_').replace(' ','_') for m in re.finditer(r'\b(?:kakek|nenek|bapak|ibu|tante|om|adik laki[ -]laki|adik perempuan|bayi)\b',desc,re.I)]
+            names=roles[:2] or [x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan sepeda motor angkot bus mobil hujan desa gunung siang mendung jalan'.split()][:2] or [last]
             last=names[0]
             action=choose(desc,[('lompat|loncat|jump','jump'),('lari|run','run'),('jalan|walk','walk'),('lambai|sapa|wave','wave'),('pikir|bingung|think','think'),('angguk|nod','nod')],'talk' if dialog else 'idle')
             pose=choose(part,[('kaget|kejut|shock',22),('bingung',24),('sedih|murung|sad',10),('marah|tegas',5),('cemas',11),('tertawa|laugh',14),('senyum|smile',4),('gembira|senang|happy',1),('pikir|think',15),('lelah',9)],20 if dialog else 2)
-            prop=choose(desc,[('buku|book','book'),('bola|ball','ball'),('bintang|star','star'),('kado|hadiah|gift','gift')],'none')
-            for n in names:cast.setdefault(n,{'shirt':['#239ED2','#D45853','#29936B','#8257BF'][len(cast)%4]})
+            prop=choose(desc,[(r'\bhp\b|ponsel|phone','phone'),('bunga|flower','flower'),('kardus|karton','box'),('buku|book','book'),('bola|ball','ball'),('bintang|star','star'),('kado|hadiah|gift','gift')],'none')
+            for n in names:cast.setdefault(n,dict(role=n) if n in roles else {'shirt':['#239ED2','#D45853','#29936B','#8257BF'][len(cast)%4]})
             shots.append(dict(duration=float(timing[1]) if timing else max(1.6,len(dialog)/13),direction=desc.strip(),caption=dialog.strip(),world=place,camera='arc' if action in ('walk','run') else 'push',actors=[dict(name=n,pose=pose,action=action,prop=prop if i==0 else 'none') for i,n in enumerate(names)]))
-    return dict(title='Draf teks',characters=cast,shots=shots)
+            shots[-1].update(weather=weather,time=hour)
+            if action=='walk' and place=='street' and not re.search('berjalan|walk',desc,re.I):
+                for actor in shots[-1]['actors']:actor['action']='talk' if dialog else 'idle'
+            if vehicle:
+                shots[-1]['actors'][0].update(vehicle=vehicle)
+    return dict(title='Draf teks',subtitleStyle='telolet',characters=cast,shots=shots)
 def video(path,folder):
     path=path.resolve();info=probe(path)
     stream=next(v for v in info['streams'] if v['codec_type']=='video')
@@ -79,7 +103,11 @@ def normalize(doc):
         geometry(ch.get('accessories',[]))
         for field in ('hair','skin','shirt'):
             if field in ch:check(re.fullmatch('#[a-fA-F0-9]{6}',str(ch[field])),field+' harus #RRGGBB')
-        check(ch.get('style','crop') in ('crop','bun'),'style tidak dikenal')
+        if 'role' in ch:
+            check(isinstance(ch['role'],str) and ch['role'] in CAT['family'],'role tidak dikenal')
+            style,hair,shirt,_=CAT['family'][ch['role']]
+            ch.setdefault('style',style);ch.setdefault('hair',hair);ch.setdefault('shirt',shirt)
+        check(ch.get('style','crop') in CAT['styles'],'style tidak dikenal')
     check('levels' not in doc,'levels dihitung otomatis')
     frames=0;total=0.
     for i,s in enumerate(doc['shots']):
@@ -89,7 +117,8 @@ def normalize(doc):
         total+=d;s['start']=frames;frames=round(total*30);s['end']=frames
         check(frames>s['start'],msg+'durasi < 1 frame')
         check(s.setdefault('world','studio') in WORLDS and s.setdefault('camera','wide') in CAMERAS,msg+'world/camera')
-        if 'tint' in s:check(re.fullmatch('#[0-9a-fA-F]{6}',str(s['tint'])),msg+'tint')
+        check(s.get('time','noon') in CAT['times'] and s.get('weather','clear') in CAT['weather'],msg+'time/weather')
+        if 'tint'  in s:check(re.fullmatch('#[0-9a-fA-F]{6}',str(s['tint'])),msg+'tint')
         geometry(s.get('set',[]))
         actors=s.get('actors');check(isinstance(actors,list) and 0<=len(actors)<=2,msg+'perlu 0 hingga 2 aktor')
         names=[]
@@ -97,10 +126,22 @@ def normalize(doc):
             check(isinstance(a,dict) and isinstance(a.get('name'),str) and a['name'] in cast and a['name'] not in names,msg+'nama aktor')
             names.append(a['name'])
             check(a.setdefault('prop','none') in PROPS and a.setdefault('action','idle') in ACTIONS,msg+'prop/action')
+            if 'vehicle' in a:
+                check(a['vehicle'] in CAT['vehicles'] and len(actors)==1,msg+'kendaraan membutuhkan satu pengendara')
+                check(a['prop']=='none' and a['action'] in ('idle','nod','talk') and cast[a['name']].get('role')!='bayi',msg+'pengendara harus bebas tangan, duduk, dan bukan bayi')
+            if str(a['prop']) in CAT['hands']:
+                check(a['action'] not in ('wave','think'),msg+'tangan sudah dipakai properti')
             p=a.setdefault('pose',2)
             if isinstance(p,str):a['pose']=next((i+1 for i,row in enumerate(POSES) if row[0].lower()==p.lower()),0)
             check(type(a['pose'])==int and 1<=a['pose']<=24,msg+'pose harus 1–24 atau nama preset')
         check(s.setdefault('speaker',names[0] if names else '') in (names or ['']),msg+'speaker')
         check(isinstance(s.setdefault('caption',''),str) and len(s['caption'])<=96,msg+'caption maks. 96 karakter')
     check(doc.get('referenceFrames',frames)==frames,'Durasi berubah dari referensi')
+    check(doc.get('subtitleStyle','classic') in ('classic','telolet'),'subtitleStyle tidak dikenal')
+    if 'subtitles' in doc:
+        check(isinstance(doc['subtitles'],list),'subtitles perlu daftar')
+        last=0
+        for cue in doc['subtitles']:
+            check(isinstance(cue,dict) and all(type(cue.get(k))==int for k in ('start','end')) and last<=cue['start']<cue['end']<=frames and isinstance(cue.get('text'),str) and 0<len(cue['text'].strip())<=96,'Subtitle tidak valid, tumpang tindih atau di luar durasi')
+            last=cue['end']
     doc.update(fps=30,frames=frames);return doc

@@ -15,7 +15,11 @@ fs.mkdirSync(folder,{recursive:true})
  await p.route('**/*',route=>route.abort())
  await p.evaluate(([s,w])=>{window.story=s;window.WIDTH=w},[story,Number(width)])
  await p.addScriptTag({path:path.join(__dirname,'../assets/scene.js')})
- const ids=qa?[...new Set(story.shots.flatMap(s=>[s.start,Math.floor((s.start+s.end)/2),s.end-1]))]:Array.from({length:story.frames},(_,i)=>i)
+ if(story.subtitleStyle==='telolet'){
+  const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
+  await p.evaluate(async data=>document.fonts.add(await new FontFace('Anton','url(data:font/ttf;base64,'+data+')').load()),font)
+ }
+ const ids=qa?story.qaFrames:Array.from({length:story.frames},(_,i)=>i)
  for(let i of ids){
  let data=await p.evaluate(f=>window.frame(f),i)
  if(errors.length||!data)throw Error(errors.join('\n')||'Canvas kosong')

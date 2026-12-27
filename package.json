@@ -5,12 +5,12 @@
     "three": "^0.170.0"
   },
   "name": "ariq-3d-animation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "Apache-2.0",
   "author": "Farhan Ariq Fedayeen",
   "private": true,
   "scripts": {
-    "test": "python3 tests/smoke.py",
+    "test": "python3 tests/smoke.py && node tests/contact.cjs",
     "build": "esbuild scripts/scene.js --bundle --minify --outfile=assets/scene.js"
   }
 }

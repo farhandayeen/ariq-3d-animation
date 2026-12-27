@@ -43,6 +43,19 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Katalog 1.1
+
+Buka [panduan fitur](references/katalog.md) untuk 9 anggota keluarga, 12 gaya rambut, properti satu atau dua tangan, 5 kendaraan, waktu, cuaca, lokasi dan subtitle SRT. Contoh berikut menghasilkan gambar QA untuk diperiksa sebelum render.
+
+~~~sh
+python3 scripts/ariq.py plan ../keluarga --json examples/keluarga.json
+python3 scripts/ariq.py qa ../keluarga
+~~~
+
+![Contoh anggota keluarga dan kendaraan](assets/keluarga.jpg)
+
+![Dua belas pilihan rambut](assets/rambut.jpg)
+
 ## Fitur
 
 - **Karakter RONA** dengan [24 ekspresi](assets/ekspresi.jpg), delapan aksi, pilihan warna kulit, pakaian, rambut, dan aksesori. Setiap shot mendukung hingga dua tokoh.
@@ -58,4 +71,4 @@ Jalankan `npm test` untuk pengujian naskah. Setelah mengubah sumber JavaScript a
 
 ## Lisensi
 
-Copyright 2026 **Farhan Ariq Fedayeen**. Kode dan aset asli tersedia di bawah [Apache License 2.0](LICENSE). Lihat [NOTICE](NOTICE) untuk atribusi. Three.js dalam bundle mengikuti [lisensi MIT](THREE-LICENSE.txt). Materi referensi dan audio yang Anda masukkan tetap mengikuti izin masing-masing.
+Copyright 2026 **Farhan Ariq Fedayeen**. Kode dan aset asli tersedia di bawah [Apache License 2.0](LICENSE). Lihat [NOTICE](NOTICE) untuk atribusi. Three.js dalam bundle mengikuti [lisensi MIT](THREE-LICENSE.txt). Font Anton mengikuti [SIL OFL 1.1](assets/Anton-OFL.txt). Materi referensi dan audio yang Anda masukkan tetap mengikuti izin masing-masing.
