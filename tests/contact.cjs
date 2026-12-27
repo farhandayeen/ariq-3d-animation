@@ -44,3 +44,32 @@ pose({prop:'none'},0)
 assert([...legs,...arms].every(o=>o.visible))
 assert(root.children.slice(3).every(o=>!o.visible))
 console.log('600 poses and carry/reset passed')
+
+const source=require('esbuild').buildSync({entryPoints:['scripts/behavior.js'],platform:'node',bundle:true,external:['three'],write:false}).outputFiles[0].text
+const behaviorMod={exports:{}}
+new Function('module','require',source)(behaviorMod,require)
+const {behavior,umbrella}=behaviorMod.exports
+const neck=node(torso),head=node(neck),hairGroup=node(head)
+const animate=behavior({root,torso,head,hairGroup,neck,legs,arms,skin:1,blue:2,node,box,limb:mod.exports.limb})
+const shots=require('../examples/gerak.json').shots
+assert(umbrella({action:'walk',prop:'none'},{weather:'rain'}))
+assert(!umbrella({action:'walk',prop:'box'},{weather:'rain'}))
+for(const shot of shots){
+ const a={prop:'none',...shot.actors[0]}
+ if(a.vehicle==='motorcycle')a.helmet=true
+ for(let i=0;i<=60;i++){
+  const u=i/60
+  pose({...a,prop:a.action==='hold'?'box':'none'},u,a.view==='exterior')
+  animate(a,shot,u,u,0)
+  root.updateMatrixWorld()
+  root.traverseVisible(o=>assert(o.matrixWorld.elements.every(Number.isFinite)))
+  assert.equal(hairGroup.visible,!a.helmet)
+  if(a.action==='write')assert(![...arms,...legs].some(o=>o.visible))
+  if(a.action==='sleep')close(root.rotation.x,-Math.PI/2)
+ }
+}
+pose({prop:'none'},0)
+animate({action:'idle'},{},0,0,0)
+assert([...arms,...legs,hairGroup].every(o=>o.visible))
+close(root.rotation.x,0)
+console.log('28 shots x 61 samples and reset passed')

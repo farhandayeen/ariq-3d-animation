@@ -54,7 +54,7 @@ function segment(o,a,b){
  o.scale.y=delta.length()+.055
  o.quaternion.setFromUnitVectors(V(0,1,0),delta.normalize())
 }
-function limb(group,color,endColor,r,shoe,box){
+export function limb(group,color,endColor,r,shoe,box){
  const upper=box(group,color,0,0,0,r,1,r,r*.42)
  const lower=box(group,endColor,0,0,0,r*.91,1,r*.91,r*.42)
  const joint=box(group,endColor,0,0,0,r,r,r,r*.49)
@@ -83,13 +83,13 @@ function item(group,kind,b){
   b(group,0xffc139,0,.41,.045,.144,.144,.084,.04)
  }
 }
-function transport(g,type,b,node){
+function transport(g,type,b,node,model,outside){
  const bike=type==='bicycle',open=bike||type==='motorcycle',bus=type==='bus'
- const paint=bike?0x00a19b:open?0xe14838:bus?0xf5ad24:type==='car'?0xd42b50:0x1fad84
+ const paint=bike?0x00a19b:open?({sport:0xd53941,classic:0x46b3ad,city:0xf59729,touring:0x1d6393}[model]||0x1d6393):bus?0xf5ad24:type==='car'?0xd42b50:0x1fad84
  const wheels=[],radius=open?.395:.343
  const bar=(a,c,d=.063,k=paint)=>segment(b(g,k,0,0,0,d,1,d,d*.42),V(...a),V(...c))
  for(const s of sides)for(const x of open?[0]:[-.83,.83]){
-  const wheel=node(g,x,radius,s*(open?.78:.98))
+  const wheel=node(g,x,radius,open?s*.78:s<0&&bus?-1.97:s*.98)
   wheels.push(wheel)
   ring(wheel,ink,0,0,0,radius-(bike?.044:.091),bike?.044:.091).rotation.y=PI/2
   for(let i=0;i<5;i++)b(wheel,steel,0,0,0,.04,.59,bike?.019:.057,.009).rotation.x=i*PI/5
@@ -104,12 +104,27 @@ function transport(g,type,b,node){
   bar([0,.395,.78],top,.078,steel)
   b(g,ink,...top,.963,.076,.076,.034)
   if(!bike){
-   b(g,paint,0,.868,.044,.316,.37,1.31,.147)
+   const sport=model==='sport',classic=model==='classic'
+   b(g,paint,0,.843,-.251,.377,.362,.938,.147)
+   b(g,ink,0,.96,-.353,.423,.133,.956,.062)
+   b(g,paint,0,.872,.512,.302,.87,.19,.088).rotation.x=sport?-.26:.12
+   for(const i of sides){
+    b(g,0xffdda8,i*.19,.859,-.35,.019,.061,.586,.009).rotation.x=sport?.19:0
+    bar([i*.27,1.48,.588],[i*.41,1.718,.67],.028,ink)
+    b(g,steel,i*.41,1.735,.67,.152,.105,.053,.026)
+   }
+   if(model==='touring')b(g,ink,0,1.148,-.754,.55,.331,.393,.058)
+   if(model==='city')b(g,0x684530,0,1.133,.825,.475,.256,.328,.057)
+   if(classic)ring(g,steel,0,1.334,.816,.143,.025)
+   if(sport)for(const i of sides)b(g,paint,i*.14,.929,-.751,.113,.123,.474,.054).rotation.x=.393
    b(g,ink,0,.586,0,.314,.33,.49,.115)
    b(g,paint,0,1.326,.613,.48,.38,.296,.132)
    b(g,0xffeca1,0,1.334,.757,.295,.207,.084,.041)
   }
  }else{
+  const tail=bus?1.18:0,mid=-tail/2,len=2.85+tail
+  const glass=outside?0x23415a:0x9bd8ee
+  if(bus)b(g,paint,0,.76,-1.915,1.723,1.089,1.31,.094)
   // Leave a footwell between the seat and dashboard.
   b(g,paint,0,.416,0,1.728,.212,2.92,.095)
   for(const z of [-.98,.98])b(g,paint,0,.794,z,1.728,.69,.96,.115)
@@ -119,15 +134,27 @@ function transport(g,type,b,node){
   for(const s of sides){
    b(g,0xffefa7,s*.59,.801,1.46,.329,.189,.076,.036)
    b(g,paint,s*.815,.88,0,.09,.978,2.66,.041)
-   if(type!=='car')for(const z of [-1.24,-.55,1.236])b(g,paint,s*.789,2.12,z,.099,2.124,.103,.04)
+   for(const z of [-1.24-tail,-.59,1.236,...(bus?[-1.458]:[])])b(g,paint,s*.789,2.12,z,.099,2.124,.103,.04)
+   b(g,0xffeab4,s*.869,1.161,mid,.021,.119,len-.27,.01)
+   b(g,ink,s*.865,1.319,.029,.042,.05,.201,.018)
+   b(g,glass,s*.758,2.19,-.926-tail/2,.038,1.695,.65+tail,.018)
+   if(outside)b(g,glass,s*.758,2.19,.323,.038,1.695,1.822,.018)
+   b(g,steel,s*.924,1.689,1.067,.237,.158,.101,.043)
+  }
+  b(g,type==='car'?paint:0xffefd1,0,3.285,mid,1.76,.198,len,.084)
+  b(g,0x26475c,0,2.104,-1.285-tail,1.55,1.973,.11,.045)
+  if(outside)b(g,glass,0,2.165,1.236,1.54,1.985,.042,.018)
+  else{
+   for(const [x,z,w,d] of [[0,1.236,1.54,.026],[-.76,.323,.026,1.82],[.76,.323,.026,1.82]]){
+    mesh(g,new T.BoxGeometry(w,1.86,d),0x8cdaed,x,2.16,z).material.setValues({transparent:true,opacity:.103,depthWrite:false})
+   }
   }
   if(type!=='car'){
-   b(g,paint,0,3.19,0,1.76,.198,2.85,.084)
-   b(g,0x26475c,0,2.036,-1.285,1.55,1.81,.11,.045)
-   b(g,ink,0,3.15,1.399,1.01,.21,.08,.034)
-   for(let i=-2;i<=2;i++)b(g,0xffdd88,i*.16,3.15,1.44,.094,.089,.023,.01)
+   b(g,ink,0,3.204,1.399,1.01,.21,.08,.034)
+   for(let i=-2;i<=2;i++)b(g,0xffdd88,i*.16,3.204,1.44,.094,.089,.023,.01)
+   if(!bus)b(g,0xffbd31,0,3.448,0,.686,.151,.47,.052)
   }
-  ring(g,ink,0,1.497,.546,.36,.04)
+  if(!outside)ring(g,ink,0,1.497,.546,.36,.04)
   bar([0,1.497,.546],[0,1,.92],.104,ink)
  }
  const pedals=sides.map(s=>{
@@ -144,6 +171,7 @@ function transport(g,type,b,node){
    axle.rotation.x=a
    axle.position.set(s*.224,.534+.1*cos(a),.135+.1*sin(a))
    pedal.position.set(s*.305,.534+(bike?.2*cos(a):0),bike?.135+.2*sin(a):.295)
+   if(outside)return
    arms[i](V(s*.378,seat+.0675+.681,0),V(s*.36,1.497,.546),V(s,-1,0),.344)
    legs[i](V(s*.176,seat+.0675,0),pedal.position.clone().add(V(0,.099,0)),V(s*.29,0,1),.46)
   })
@@ -154,19 +182,20 @@ export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
  const scale=catalog.family[ch.role]?.[3]||1
  root.scale.setScalar(scale)
  const cache=new Map()
- return (a,t)=>{
+ return (a,t,outside=false)=>{
   const kind=a.vehicle||a.prop,count=a.vehicle?2:catalog.hands[kind]||0
   cache.forEach(r=>r.group.visible=false)
   arms.forEach((o,i)=>o.visible=i<2-count)
   legs.forEach(o=>o.visible=!a.vehicle)
   if(!count)return
-  if(!cache.has(kind)){
+  const key=[kind,a.model,outside].join('/')
+  if(!cache.has(key)){
    const group=node(a.vehicle?root:torso)
-   const hands=sides.map((_,i)=>i>=2-count&&limb(group,blue,skin,.19,false,box))
+   const hands=outside?[]:sides.map((_,i)=>i>=2-count&&limb(group,blue,skin,.19,false,box))
    if(a.vehicle){
-    const feet=sides.map(()=>limb(group,ink,ink,.188,true,box))
-    const move=transport(group,kind,box,node)
-    cache.set(kind,{group,pose:t=>torso.position.y=move(t,hands,feet)})
+    const feet=outside?[]:sides.map(()=>limb(group,ink,ink,.188,true,box))
+    const move=transport(group,kind,box,node,a.model,outside)
+    cache.set(key,{group,pose:t=>torso.position.y=move(t,hands,feet)})
    }else{
     const obj=node(group,count===2?0:.455,count===2?.325:.384,count===2?.554:.501)
     item(obj,kind,box)
@@ -174,9 +203,9 @@ export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
      const s=sides[i]
      if(hand)hand(V(s*.378,.681,0),obj.position.clone().add(V(count===2?s*.451:0,0,count===2?0:-.039)),V(s,-1,0),.371)
     })
-    cache.set(kind,{group})
+    cache.set(key,{group})
    }
   }
-  const r=cache.get(kind);r.group.visible=true;r.pose?.(t)
+  const r=cache.get(key);r.group.visible=true;r.pose?.(t)
  }
 }

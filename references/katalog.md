@@ -34,6 +34,8 @@ Semua tokoh dapat memakai semua gaya di tabel serta crop, buzz dan long. Isi sty
 
 ## Kontak dan gerak
 
+Baca [panduan perilaku](gerak.md) untuk variasi gerakan, helm, tampilan kabin dan payung otomatis.
+
 - HP memakai prop phone, bunga memakai flower. Keduanya memakai satu tangan. Kardus memakai box dan mengunci dua tangan pada sisi berlawanan. Hindari wave dan think saat membawa ketiga benda ini. Properti lama tetap memakai perilaku lama.
 - Untuk mengendarai sepeda, motor, mobil, bus atau angkot pilih vehicle bicycle, motorcycle, car, bus atau angkot. Satu pengendara per shot, tanpa properti, dengan action idle, talk atau nod. Bayi tidak dapat mengemudi. Buat shot terpisah untuk turun, mengambil barang atau melambai.
 - Rig menghitung siku serta lutut dari posisi target. Bagian bawah badan bertemu permukaan sadel. Telapak sepatu mengikuti pedal horizontal. Engkol sepeda berputar sekali per detik dengan selisih 180 derajat. Motor memakai pijakan tetap. Kamera menjaga kendaraan di tengah, termasuk bila close dipilih. Roda berputar di tempat dalam tampilan ini. Belum ada simulasi lintasan di jalan atau tabrakan.

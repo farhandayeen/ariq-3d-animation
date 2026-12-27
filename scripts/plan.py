@@ -21,6 +21,29 @@ def subtitle_track(path):
         a,b=map(frame,lines[0].split('-->'))
         cues.append(dict(start=a,end=b,text=' '.join(lines[1:])))
     return cues
+LIB=json.loads((BASE/'references/behaviors.json').read_text())
+ACTIONS+=list(LIB['gaits'])+LIB['actions']
+def behavior(a,s,cast,msg):
+    act=a['action'];v=a.get('vehicle')
+    if act in ('readPhone','readWA','replyWA','call'):
+        check(a['prop'] in ('none','phone'),msg+'aksi membutuhkan HP')
+        a['prop']='phone'
+    for key in ('message','reply'):
+        if key in a:check(act in ('readWA','replyWA') and isinstance(a[key],str) and 0<len(a[key])<=64,msg+'pesan WA maksimal 64 karakter')
+    if act=='hold':check(a['prop']!='none',msg+'pilih benda')
+    if act in ('sleep','lie','write','raise','point'):check(a['prop']=='none',msg+'aksi memakai tangan sendiri')
+    if act in ('sleep','lie'):
+        check(len(s['actors'])==1,msg+'baring satu aktor per shot')
+        if act=='sleep':a['pose']=18
+    if 'lookAt' in a:
+        check(a['lookAt'] in ['left','right','camera','down','up']+[b.get('name') for b in s['actors'] if isinstance(b,dict) and b.get('name')!=a['name']],msg+'target pandangan')
+    if v=='motorcycle':
+        check(type(a.setdefault('helmet',True)) is bool and a.get('model','touring') in LIB['models'],msg+'helm/model')
+    else:check('helmet' not in a and 'model' not in a,msg+'helm/model khusus motor')
+    if 'view' in a:check(v in ('car','bus','angkot') and a['view'] in LIB['views'],msg+'view khusus kabin')
+    if 'umbrella' in a:check(type(a['umbrella']) is bool,msg+'umbrella perlu boolean')
+    if a.get('umbrella',False):
+        check(not v and act in ['idle','talk','walk','run',*LIB['gaits']] and a['prop'] in ('none','phone','flower'),msg+'tangan payung tidak bebas')
 def check(ok,msg):
     if not ok: raise ValueError(msg)
 def save(p,d): p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
@@ -50,15 +73,30 @@ def textplan(text):
             names=roles[:2] or [x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan sepeda motor angkot bus mobil hujan desa gunung siang mendung jalan'.split()][:2] or [last]
             last=names[0]
             action=choose(desc,[('lompat|loncat|jump','jump'),('lari|run','run'),('jalan|walk','walk'),('lambai|sapa|wave','wave'),('pikir|bingung|think','think'),('angguk|nod','nod')],'talk' if dialog else 'idle')
+            action=choose(desc,[(r'balas|membalas|mengetik','replyWA'),(r'telepon|menelepon|menelpon','call'),(r'\bwa\b|whatsapp','readWA'),(r'(lihat|baca|cek).*?(hp|ponsel|handphone)','readPhone'),('menulis|tulis','write'),('tidur','sleep'),('baring|rebahan','lie'),('duduk','sit'),('ngobrol|berbincang','chat'),('angkat tangan','raise'),('menunjuk','point'),('jinjit','tiptoe'),('berbaris|tegap','march'),('jalan santai','stroll'),('joging|jogging|lari santai','jog'),('sprint|lari cepat','sprint'),('interval','interval')],action)
+            if vehicle and action in ('sit','walk','chat'):action='talk' if dialog else 'idle'
             pose=choose(part,[('kaget|kejut|shock',22),('bingung',24),('sedih|murung|sad',10),('marah|tegas',5),('cemas',11),('tertawa|laugh',14),('senyum|smile',4),('gembira|senang|happy',1),('pikir|think',15),('lelah',9)],20 if dialog else 2)
             prop=choose(desc,[(r'\bhp\b|ponsel|phone','phone'),('bunga|flower','flower'),('kardus|karton','box'),('buku|book','book'),('bola|ball','ball'),('bintang|star','star'),('kado|hadiah|gift','gift')],'none')
+            if action=='write' and prop=='book':prop='none'
             for n in names:cast.setdefault(n,dict(role=n) if n in roles else {'shirt':['#239ED2','#D45853','#29936B','#8257BF'][len(cast)%4]})
             shots.append(dict(duration=float(timing[1]) if timing else max(1.6,len(dialog)/13),direction=desc.strip(),caption=dialog.strip(),world=place,camera='arc' if action in ('walk','run') else 'push',actors=[dict(name=n,pose=pose,action=action,prop=prop if i==0 else 'none') for i,n in enumerate(names)]))
             shots[-1].update(weather=weather,time=hour)
             if action=='walk' and place=='street' and not re.search('berjalan|walk',desc,re.I):
                 for actor in shots[-1]['actors']:actor['action']='talk' if dialog else 'idle'
             if vehicle:
-                shots[-1]['actors'][0].update(vehicle=vehicle)
+                rider=shots[-1]['actors'][0]
+                rider.update(vehicle=vehicle)
+                if vehicle=='motorcycle':
+                    rider.update(model=choose(desc,[('sport','sport'),('klasik','classic'),('kota','city')],'touring'),helmet=not re.search('tanpa helm',desc,re.I))
+                elif vehicle!='bicycle':
+                    rider['view']=choose(desc,[('jendela','window'),('eksterior|kendaraan saja','exterior')],'auto')
+            if action=='replyWA' and dialog:
+                shots[-1]['actors'][0]['reply']=dialog.strip()
+                shots[-1]['caption']=''
+            for actor in shots[-1]['actors']:
+                direction=choose(desc,[('kiri','left'),('kanan','right'),('kamera','camera')],None)
+                if direction:actor['lookAt']=direction
+                if 'payung' in desc.lower():actor['umbrella']='tanpa payung' not in desc.lower()
     return dict(title='Draf teks',subtitleStyle='telolet',characters=cast,shots=shots)
 def video(path,folder):
     path=path.resolve();info=probe(path)
@@ -126,7 +164,9 @@ def normalize(doc):
             check(isinstance(a,dict) and isinstance(a.get('name'),str) and a['name'] in cast and a['name'] not in names,msg+'nama aktor')
             names.append(a['name'])
             check(a.setdefault('prop','none') in PROPS and a.setdefault('action','idle') in ACTIONS,msg+'prop/action')
+            behavior(a,s,cast,msg)
             if 'vehicle' in a:
+                if a['action']=='sit':a['action']='idle'
                 check(a['vehicle'] in CAT['vehicles'] and len(actors)==1,msg+'kendaraan membutuhkan satu pengendara')
                 check(a['prop']=='none' and a['action'] in ('idle','nod','talk') and cast[a['name']].get('role')!='bayi',msg+'pengendara harus bebas tangan, duduk, dan bukan bayi')
             if str(a['prop']) in CAT['hands']:

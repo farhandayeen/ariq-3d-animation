@@ -1,8 +1,9 @@
 // Copyright 2026 Farhan Ariq Fedayeen
 // SPDX-License-Identifier: Apache-2.0
 import * as T from 'three'
-import {hair,rig} from './motion.js'
-import {sky,subtitle} from './overlay.js'
+import {behavior,gait,reclining,umbrella} from './behavior.js'
+import {hair,rig,limb} from './motion.js'
+import {sky,subtitle,chatBubble} from './overlay.js'
 import catalog from '../references/catalog.json'
 import poses from '../references/poses.json'
 window.poses=poses
@@ -38,7 +39,8 @@ function build(ch){
 let dark=ch.hair||0x261e32,blue=ch.shirt||0x239ed2,skin=ch.skin||0xffb178
 let root=node(scene),torso=node(root,0,.94,0),neck=node(torso,0,.873,0),head=node(neck,0,.42,0),arms=[]
 shape(head,skin,0,0,0,.82,.82,.72,.2)
-hair(head,ch,dark,shape)
+const hairGroup=node(head)
+hair(hairGroup,ch,dark,shape)
 for(let s of [-1,1]){
  shape(head,skin,s*.412,-.053,.009,.141,.193,.164,.067)
  shape(head,0xf67f56,s*.437,-.055,.074,.066,.094,.043,.021)
@@ -68,7 +70,7 @@ for(let i=0;i<a.count;i++){
  let x=Math.max(0,Math.abs(a.getX(i))-.21),y=Math.max(0,Math.abs(a.getY(i)-.025)-.21)
  a.setZ(i,.163+Math.sqrt(Math.max(0,.04-x*x-y*y)))}
 join(head,new T.Mesh(patch,new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})),0,-.025,0)
-function face(id,u,still,prior,weight,voice,blinkScale){
+function face(id,u,still,prior,weight,voice,blinkScale,actor){
  let data=poses[id],old=poses[prior],mix=weight,v=i=>old[i]+(data[i]-old[i])*mix
  let type=mix<.5?old[3]:data[3],joy=type==='arc',wide=type==='wide',blink=blinkScale
  c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,256,256)
@@ -84,7 +86,7 @@ function face(id,u,still,prior,weight,voice,blinkScale){
  else{
  let h=(wide?26:type==='half'?9:20)*blink,w=wide?21:15
  c.save();oval(x,y,w+1,h+1,cocoa);oval(x,y,w,h,'#fffaf1');c.clip()
- let px=x+v(4)+s*(-1),py=y+(type==='down'?7:type==='up'?-7:0)
+ let px=x+v(4)+s*(-1)+(actor.lookAt==='left'?-4:actor.lookAt==='right'?4:0),py=y+(['write','readWA','readPhone','replyWA'].includes(actor.action)?6:0)+(type==='down'?7:type==='up'?-7:0)
  oval(px,py,wide?6:10,wide?9:16,cocoa);oval(px+3,py-6,3.1,3.1,'white');c.restore()
  if(type==='half')stroke(5,[x-17,y-8],[x+17,y-8])
  }}
@@ -97,7 +99,7 @@ function face(id,u,still,prior,weight,voice,blinkScale){
  map.needsUpdate=true
 }
 decorate(head,ch.accessories)
-if(ch.style==='bun')shape(head,dark,0,.495,-.22,.469,.403,.452,.19)
+if(ch.style==='bun')shape(hairGroup,dark,0,.495,-.22,.469,.403,.452,.19)
 let grip=node(arms[1],0,-.55,.217)
 const props={star:node(grip),book:node(grip),gift:node(grip),ball:node(grip)}
 let star=new T.Shape()
@@ -112,27 +114,32 @@ shape(props.gift,0xce3955,0,0,.04,.36,.34,.34,.035)
 shape(props.gift,0xffda55,0,0,.04,.067,.356,.36,.02)
 join(props.ball,new T.Mesh(new T.SphereGeometry(.202,28,16),new T.MeshStandardMaterial({color:0xfc7333})),0,0,.07)
 let legs=root.children.slice(1,3)
+const animate=behavior({root,torso,head,neck,arms,legs,blue,skin,box:shape,node,hairGroup,limb})
 const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
 return {root,pose(a,s,u,t,i,voice){
  let k=a.pose-1,twice=s.actors.length===2,side=twice?1-i*2:0
- let moving=['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
- let cycle=sin(t*(run?13:7)+i),breathe=sin(t*4+i)
- face(k,u,true,k,1,voice,1-.958*Math.exp(-Math.pow(((t+i*.68)%2.46-.64)/.052,2)))
- root.position.set(-side*.72+(!twice&&moving?.49*(u-.5):0),jump*.46+(moving?.056*Math.abs(cycle):0),moving?.64*(u-.5):0)
- root.rotation.y=side*.31+(moving&&!twice?.37:.043*breathe)
+ const style=gait(a),rain=s.weather==='rain'
+ let moving=!!style||['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
+ let cycle=sin(t*(style?.[0]??(run?(rain?15:13):7))+i+(a.action==='interval'?1.9*sin(t*3):0)),breathe=sin(t*4+i)
+ face(k,u,true,k,1,voice,1-.958*Math.exp(-Math.pow(((t+i*.68)%2.46-.64)/.052,2)),a)
+ root.position.set(-side*.72+(!twice&&moving?.49*(u-.5):0),jump*.46+(moving?(style?.[3]??.056)*Math.abs(cycle):0),moving?.64*(u-.5):0)
+ root.rotation.y=umbrella(a,s)?-.34:side*.31+(moving&&!twice?(style||rain)?.69:.37:.043*breathe)
  neck.rotation.set((a.action==='nod'?.163*sin(4*PI*u):.035*breathe),side*.135+.044*cos(t*4),poses[k][12]+.041*breathe)
- torso.position.y=.94+.012*breathe;torso.rotation.x=run?.164:-jump*.158
+ torso.position.y=.94+.012*breathe;torso.rotation.x=style?.[2]??(run?(rain?.254:.164):-jump*.158)
  arms.forEach((arm,n)=>{
  let sign=n*2-1
- legs[n].rotation.x=sign*(moving?cycle*(run?.73:.45):jump*.46)
+ legs[n].rotation.x=sign*(moving?cycle*(style?.[1]??(run?.73:.45)):jump*.46)
  arm.rotation.set(-.122-legs[n].rotation.x,0,sign*(.152+jump*.41+.045*breathe))
  if((side===1?0:1)===n&&wave)arm.rotation.z=sign*(2.48+.31*sin(t*10))
  if(n===1&&a.action==='think')arm.rotation.set(-2.12,0,-.63)
  if(n===1&&a.prop!=='none'&&!(wave&&side!==1))arm.rotation.x=-1.28})
  for(let [key,o] of Object.entries(props))o.visible=key===a.prop
- perform(a,t)
+ const outside=a.view==='exterior'||(['car','bus','angkot'].includes(a.vehicle)&&a.view!=='window'&&!s.caption&&a.action!=='talk'&&!doc.subtitles?.some(c=>c.start<s.end&&c.end>s.start))
+ torso.visible=!outside
+ perform(['readPhone','readWA','replyWA','call'].includes(a.action)?{...a,prop:'none'}:a,t,outside)
+ animate(a,s,t,u,side)
  if(a.vehicle){
-  root.rotation.y=.73
+  root.rotation.y=(outside||['motorcycle','bicycle'].includes(a.vehicle)) ? .73 : .328
   neck.rotation.y-=.22
  }
  grip.quaternion.copy(arms[1].quaternion).invert()
@@ -201,8 +208,15 @@ window.frame=(f)=>{
  const scale=catalog.family[doc.characters[actor?.name]?.role]?.[3]||1
  if(vehicle){
   const light=['bicycle','motorcycle'].includes(vehicle)
-  z=(light?9:14)*scale+(mode==='push'?1-q:mode==='pull'?q:0);y=1.52*scale
+  if(!light)angle*=.32
+  z=(light?9:vehicle==='bus'?18:15)*scale+(mode==='push'?1-q:mode==='pull'?q:0);y=1.52*scale
+ }else if(s.actors.some(a=>umbrella(a,s))){
+  z=pair?13:9.2*scale;y=1.81*(pair?1:scale)
  }else if(!pair){z*=scale;y*=scale}
+ if(s.actors.some(a=>['raise','point','write','readWA','replyWA'].includes(a.action))){
+  z=Math.max(z,pair?13:8.88*scale);y=pair?1.39:1.39*scale
+ }
+ if(reclining(actor)){z=5.85;y=.21;angle=0}
  if(current!==s){
  let world=scenery(s)
  cam.position.set(0,1.93,pair?9:6);cam.lookAt(0,1.48,0)
@@ -216,10 +230,11 @@ window.frame=(f)=>{
  if(s.weather==='fog'){ctx.fillStyle='#d8e5ec66';ctx.fillRect(0,0,1080,1920)}
  if(s.tint){ctx.fillStyle=darken+'38';ctx.fillRect(0,0,1080,1920)}
  cam.position.set(z*sin(angle),y+.28+(mode==='crane'?1.75*q:0),z*cos(angle));cam.lookAt(0,y,0);cam.updateMatrixWorld()
+ if(reclining(actor)){cam.position.set(.381,6.96,2.24);cam.lookAt(0,.21,0);cam.updateMatrixWorld()}
  cast.forEach(o=>o.root.visible=false)
  for(let [i,a] of s.actors.entries()){
  let model=cast.get(a.name);model.root.visible=true
- let voice=s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||a.action==='talk'?9*Math.abs(sin(14*t)):0)):0
+ let voice=s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||['talk','chat','call'].includes(a.action)?9*Math.abs(sin(14*t)):0)):0
  model.pose(a,s,u,t,i,voice)
  let p=new T.Vector3(model.root.position.x,0,model.root.position.z).project(cam)
  ctx.save();ctx.translate((1+p.x)*540,(1-p.y)*960);ctx.scale(pair?.72:1,.145)
@@ -227,6 +242,7 @@ window.frame=(f)=>{
  renderer.render(scene,cam);ctx.drawImage(renderer.domElement,0,0,1080,1920)
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
  sky(ctx,s,t)
+ chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
  const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
  if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)
  else if(caption){

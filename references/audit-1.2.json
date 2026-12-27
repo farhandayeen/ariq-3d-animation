@@ -1,0 +1,23 @@
+{
+  "version": "1.2.0",
+  "unitTests": 11,
+  "vehicleSamples": 600,
+  "behaviorSamples": 1708,
+  "legacyIdentical": 9,
+  "bundle": "5078084e82e48058d10c213dc8c7e6fb28ae22f75c2222c24baee67f3d53a242",
+  "behaviors": {
+    "frames": 84,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "transitions": {
+    "frames": 6,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "legacy": {
+    "frames": 9,
+    "errors": [],
+    "readPixelsWarnings": 4
+  }
+}

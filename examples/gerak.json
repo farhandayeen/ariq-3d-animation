@@ -1,0 +1,357 @@
+{
+  "title": "Gerak RONA",
+  "subtitleStyle": "telolet",
+  "characters": {
+    "Rani": {
+      "role": "tante"
+    },
+    "Dito": {
+      "role": "bapak"
+    }
+  },
+  "shots": [
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "stroll"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "march"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "tiptoe"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "jog"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "sprint"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "interval"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "sit"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "write"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "readPhone"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "readWA",
+          "message": "Sudah berangkat?"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "replyWA",
+          "message": "Sudah berangkat?",
+          "reply": "Sebentar lagi!"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "call"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "chat"
+        },
+        {
+          "name": "Dito",
+          "action": "chat"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "raise"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "point",
+          "lookAt": "left"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "sleep"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "lie"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "hold",
+          "prop": "box"
+        }
+      ]
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "walk"
+        }
+      ],
+      "weather": "rain"
+    },
+    {
+      "duration": 1,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "run"
+        }
+      ],
+      "weather": "rain"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "motorcycle",
+          "model": "touring"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "motorcycle",
+          "model": "city"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "motorcycle",
+          "model": "sport"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "motorcycle",
+          "model": "classic"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "car",
+          "view": "window"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "bus",
+          "view": "window"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "angkot",
+          "view": "window"
+        }
+      ],
+      "camera": "arc"
+    },
+    {
+      "duration": 1,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Rani",
+          "pose": 4,
+          "action": "idle",
+          "vehicle": "bus",
+          "view": "exterior"
+        }
+      ],
+      "camera": "arc"
+    }
+  ]
+}

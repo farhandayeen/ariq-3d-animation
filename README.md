@@ -43,6 +43,17 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Animation Behavior Library 1.2
+
+[Petunjuk gerakan dan kendaraan](references/gerak.md) · [Naskah JSON](examples/gerak.json) · [Contoh teks](examples/gerak.txt)
+
+~~~sh
+python3 scripts/ariq.py plan ../gerak --json examples/gerak.json
+python3 scripts/ariq.py qa ../gerak
+~~~
+
+![Gerakan, properti dan kendaraan RONA](assets/gerak.jpg)
+
 ## Katalog 1.1
 
 Buka [panduan fitur](references/katalog.md) untuk 9 anggota keluarga, 12 gaya rambut, properti satu atau dua tangan, 5 kendaraan, waktu, cuaca, lokasi dan subtitle SRT. Contoh berikut menghasilkan gambar QA untuk diperiksa sebelum render.
@@ -58,7 +69,7 @@ python3 scripts/ariq.py qa ../keluarga
 
 ## Fitur
 
-- **Karakter RONA** dengan [24 ekspresi](assets/ekspresi.jpg), delapan aksi, pilihan warna kulit, pakaian, rambut, dan aksesori. Setiap shot mendukung hingga dua tokoh.
+- **Karakter RONA** dengan [24 ekspresi](assets/ekspresi.jpg), aksi dan variasi gerak, pilihan warna kulit, pakaian, rambut, dan aksesori. Setiap shot mendukung hingga dua tokoh.
 - **Dunia dan kamera** dengan taman, pantai, kelas, pasar, studio, objek geometris tambahan, serta enam pilihan kamera.
 - **Audio dan teks** dengan trek suara eksternal, caption, dan gerak mulut berdasarkan amplitudo.
 - **Pemeriksaan hasil** melalui Playwright dan FFmpeg untuk error browser, durasi, jumlah frame, dan kandidat frame beku.

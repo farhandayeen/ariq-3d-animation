@@ -29,6 +29,18 @@ class TestPlan(unittest.TestCase):
             doc=json.loads(read('layang.json'))
             doc.update(subtitles=cues*2)
             with self.assertRaises(ValueError):normalize(doc)
+    def test_behaviors(self):
+        d=normalize(json.loads(read('gerak.json')))
+        self.assertEqual(len(d['shots']),28)
+        for text,action in [('Rina menulis di buku','write'),('Bapak melihat HP','readPhone'),('Ibu membalas WA: Oke','replyWA'),('Dito berlari saat hujan','run'),('Kakek berjalan santai','stroll'),('Rani menelepon','call'),('Ari mengangkat tangan','raise')]:
+            self.assertEqual(normalize(textplan(text))['shots'][0]['actors'][0]['action'],action)
+        for fields in [dict(action='hold'),dict(action='write',prop='box'),dict(action='replyWA',prop='flower'),dict(helmet=True),dict(vehicle='car',view='wrong'),dict(vehicle='bus',umbrella=True),dict(lookAt='missing')]:
+            d=normalize(textplan('Rani diam'))
+            d['shots'][0]['actors'][0].update(fields)
+            with self.assertRaises(ValueError):normalize(d)
+    def test_cabin(self):
+        for text,field,val in [('Ari naik motor','helmet',True),('Ari naik motor tanpa helm','helmet',False),('Ari duduk di mobil terlihat dari jendela','view','window'),('Ari naik bus eksterior','view','exterior')]:
+            self.assertEqual(normalize(textplan(text))['shots'][0]['actors'][0][field],val)
     def test_examples(self):
         for name,n in [('layang.json',120),('wisuda.json',177)]:
             self.assertEqual(normalize(json.loads(read(name)))['frames'],n)

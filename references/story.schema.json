@@ -164,7 +164,25 @@
                     "jump",
                     "nod",
                     "think",
-                    "talk"
+                    "talk",
+                    "stroll",
+                    "march",
+                    "tiptoe",
+                    "jog",
+                    "sprint",
+                    "interval",
+                    "sit",
+                    "write",
+                    "readPhone",
+                    "readWA",
+                    "replyWA",
+                    "call",
+                    "chat",
+                    "raise",
+                    "point",
+                    "sleep",
+                    "lie",
+                    "hold"
                   ]
                 },
                 "vehicle": {
@@ -175,6 +193,40 @@
                     "bus",
                     "angkot"
                   ]
+                },
+                "lookAt": {
+                  "type": "string"
+                },
+                "helmet": {
+                  "type": "boolean"
+                },
+                "umbrella": {
+                  "type": "boolean"
+                },
+                "model": {
+                  "enum": [
+                    "touring",
+                    "city",
+                    "sport",
+                    "classic"
+                  ]
+                },
+                "view": {
+                  "enum": [
+                    "auto",
+                    "window",
+                    "exterior"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "reply": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
                 }
               },
               "required": [

@@ -31,7 +31,7 @@ Durasi dalam detik dikonversi ke 30 fps memakai pembulatan kumulatif. end eksklu
 | world | studio, park, beach, classroom, market, street, village, mountains |
 | vehicle, time, weather, subtitles | Lihat [aturan kontak dan waktu](katalog.md). |
 | camera | wide, push, pull, arc, crane, close. Close dengan dua pemain memakai tampilan lebar. |
-| action | idle, walk, run, wave, jump, nod, think, talk |
+| action | idle, walk, run, wave, jump, nod, think, talk dan [aksi tambahan](gerak.md) |
 | pose | Nomor 1–24 atau nama di poses.json. Pilih pose untuk tiap aktor. |
 | prop | none, star, book, ball, gift, phone, flower, box. Kardus memerlukan dua tangan. |
 | caption | Teks opsional maksimal 96 karakter. Disarankan satu kalimat pendek. |

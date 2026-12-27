@@ -30,3 +30,20 @@ export function subtitle(ctx,text){
  })
  ctx.restore()
 }
+
+export function chatBubble(ctx,a,u){
+ if(!['readWA','replyWA'].includes(a?.action))return
+ ctx.save()
+ ctx.font='bold 44px sans-serif';ctx.textAlign='left'
+ function bubble(x,y,text,color){
+  const w=Math.min(735,ctx.measureText(text).width+82)
+  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,95,32);ctx.fill()
+  ctx.fillStyle='#164238';ctx.fillText(text,x+41,y+63,653)
+ }
+ bubble(85,81,a.message||'Pesan masuk','#fafffb')
+ if(a.action==='replyWA'){
+  const text=u>.68?a.reply||'Terkirim ✓✓':'.'.repeat(1+Math.floor(u*12)%3)
+  bubble(994-Math.min(735,ctx.measureText(text).width+82),190,text,'#b7f4c3')
+ }
+ ctx.restore()
+}
