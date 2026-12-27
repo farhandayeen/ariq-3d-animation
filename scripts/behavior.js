@@ -4,6 +4,7 @@ import lib from '../references/behaviors.json'
 const V=(...p)=>new T.Vector3(...p),{sin,cos,PI}=Math
 export const gait=a=>lib.gaits[a.action]
 export const reclining=a=>['sleep','lie'].includes(a?.action)
+export const groundHeight=world=>world==='park'?.0205:['street','village','mountains'].includes(world)?.03:0
 export function umbrella(a,s){
  return a.umbrella??(s.weather==='rain'&&['walk','stroll','march','tiptoe'].includes(a.action)&&['none','phone','flower'].includes(a.prop))
 }
@@ -22,7 +23,7 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
  }
  return (a,s,t,u,side)=>{
   cache.forEach(r=>r.g.visible=false)
-  hairGroup.visible=true;root.rotation.x=0;root.rotation.z=0
+  neck.position.z=0;hairGroup.visible=true;root.rotation.x=0;root.rotation.z=0
   const act=a.action
   const gaze={left:-.65,right:.65,up:-.32,down:.36,camera:0}
   if(a.lookAt||act==='chat'){
@@ -49,13 +50,23 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
   if(umbrella(a,s)){
    arms[0].visible=false
    use('umbrella',torso,g=>{
-    hand(g,-1)(-.488,.397,.485)
-    b(g,0x363952,-.488,1.279,.485,.043,2.071,.043,.021)
-    b(g,0xffab23,-.488,.351,.485,.079,.342,.079,.037)
-    const cap=node(g,-.085,2.19,0)
-    for(let i=0;i<10;i++){
-     const mesh=new T.Mesh(new T.SphereGeometry(1,5,10,i*PI/5,PI/5,0,1.44),new T.MeshStandardMaterial({color:i%2?0xffbd32:0xe34b45,side:T.DoubleSide}))
+    const x=-.509,z=.31
+    hand(g,-1)(x,.397,z)
+    // Every part uses one shaft axis, including the ferrule and all 12 ribs.
+    const shaft=node(g,x,0,z)
+    b(shaft,0x363952,0,1.442,0,.043,2.344,.043,.021)
+    b(shaft,0xffab23,0,.351,0,.079,.342,.079,.037)
+    const cap=node(shaft,0,2.19,0)
+    const step=PI/6,edge=1.44
+    for(let i=0;i<12;i++){
+     const phi=(i-.5)*step
+     const mesh=new T.Mesh(new T.SphereGeometry(1,8,14,phi,step,0,edge),new T.MeshStandardMaterial({color:i%2?0xffbd32:0xe34b45,side:T.DoubleSide}))
      mesh.scale.set(.932,.424,.932);cap.add(mesh)
+     const points=Array.from({length:15},(_,k)=>{
+      const t=edge*k/14
+      return V(-.93*cos(phi)*sin(t),.421*cos(t),.93*sin(phi)*sin(t))
+     })
+     cap.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),16,.008,5,false),new T.MeshStandardMaterial({color:0x652932})))
     }
     b(cap,0x37324d,0,.439,0,.07,.107,.07,.03)
    })
@@ -129,11 +140,16 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
   }
   if(reclining(a)){
    root.rotation.set(-PI/2,0,0)
-   root.position.set(0,.43,1.36*root.scale.x)
+   // Local Z points up after rotation. The back rests on the mattress.
+   const thickness=.305,back=.249
+   root.position.set(0,groundHeight(s.world)+(thickness+back)*root.scale.x,1.369*root.scale.x)
+   neck.position.z=.36*head.scale.z+.122-back
+   neck.rotation.x=0
+   neck.rotation.y=0
    neck.rotation.z=act==='sleep'?.137:.02
    use('bed',root,g=>{
-    b(g,0x4787a6,0,1.369,-.58,1.472,3.321,.305,.131)
-    b(g,0xffedc7,0,2.24,-.413,1.145,.975,.16,.077)
+    b(g,0x4787a6,0,1.369,-back-thickness/2,1.472,3.321,thickness,.087)
+    b(g,0xffedc7,0,2.24,-back+.061,1.145,.975,.122,.057)
    })
   }
  }

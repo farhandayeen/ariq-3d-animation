@@ -55,3 +55,7 @@ Tampilan exterior tetap memerlukan entri aktor sebagai acuan ukuran. Satu pengen
 ## Pemeriksaan
 
 Jalankan npm test dan npm run build saat mengubah rig. Periksa awal, tengah, akhir dan puncak gestur. Pastikan tangan menyentuh pena dan ponsel, payung tidak menutup wajah, helm mengikuti kepala, wajah terlihat melalui kaca saat berbicara, dan tidak ada properti yang tertinggal pada shot berikutnya. Periksa gambar sebelum mengizinkan render.
+
+### Kontak kasur dan payung di 1.2.1
+
+Untuk sleep dan lie, kamera latar dan karakter memakai proyeksi yang sama. Posisi kasur mengikuti tinggi lantai bawaan dunia dan skala karakter. Bantal menyangga kepala, dengan bayangan di bawah kasur dan tubuh. Permukaan khusus yang ditambah melalui set tidak dideteksi otomatis. Payung memakai satu sumbu untuk batang, pegangan, 12 panel, rusuk dan ujung atas.

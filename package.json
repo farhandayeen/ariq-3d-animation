@@ -5,7 +5,7 @@
     "three": "^0.170.0"
   },
   "name": "ariq-3d-animation",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "Apache-2.0",
   "author": "Farhan Ariq Fedayeen",
   "private": true,

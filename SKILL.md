@@ -4,7 +4,7 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # ariq-3d-animation

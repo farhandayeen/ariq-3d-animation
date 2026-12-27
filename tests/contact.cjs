@@ -73,3 +73,30 @@ animate({action:'idle'},{},0,0,0)
 assert([...arms,...legs,hairGroup].every(o=>o.visible))
 close(root.rotation.x,0)
 console.log('28 shots x 61 samples and reset passed')
+
+// The base and back must meet the floor and mattress at every character scale.
+for(const [, , ,scale] of Object.values(require('../references/catalog.json').family)){
+ root.scale.setScalar(scale)
+ for(const world of ['studio','park','street','classroom'])for(const action of ['sleep','lie']){
+  animate({action},{world},0,0,0)
+  root.updateMatrixWorld()
+  const bed=root.children.find(o=>o.children.some(m=>m.dim?.[0]===1.472))
+  const [pad,pillow]=bed.children
+  const surface=(o,sign)=>o.localToWorld(new T.Vector3(0,0,sign*o.dim[2]/2)).y
+  close(surface(pad,-1),world==='park'?.0205:world==='street'?.03:0)
+  close(surface(pad,1),torso.localToWorld(new T.Vector3(0,0,-.249)).y)
+  close(surface(pillow,-1),surface(pad,1))
+  close(surface(pillow,1),head.localToWorld(new T.Vector3(0,0,-.36)).y)
+ }
+}
+console.log('72 floor, mattress and pillow contact checks passed')
+animate({action:'walk',prop:'none'},{weather:'rain'},0,0,0)
+const shaft=torso.children.at(-1).children.at(-1)
+const canopy=shaft.children.at(-1)
+const panels=canopy.children.filter(o=>o.geometry?.type==='SphereGeometry')
+assert.equal(panels.length,12)
+for(const o of [...shaft.children,...canopy.children]){
+ close(o.position.x,0);close(o.position.z,0)
+}
+for(let i=0;i<6;i++)close(panels[i+6].geometry.parameters.phiStart-panels[i].geometry.parameters.phiStart,Math.PI)
+console.log('Umbrella axis and opposite panels passed')

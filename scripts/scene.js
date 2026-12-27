@@ -1,7 +1,7 @@
 // Copyright 2026 Farhan Ariq Fedayeen
 // SPDX-License-Identifier: Apache-2.0
 import * as T from 'three'
-import {behavior,gait,reclining,umbrella} from './behavior.js'
+import {behavior,gait,reclining,umbrella,groundHeight} from './behavior.js'
 import {hair,rig,limb} from './motion.js'
 import {sky,subtitle,chatBubble} from './overlay.js'
 import catalog from '../references/catalog.json'
@@ -138,6 +138,7 @@ return {root,pose(a,s,u,t,i,voice){
  torso.visible=!outside
  perform(['readPhone','readWA','replyWA','call'].includes(a.action)?{...a,prop:'none'}:a,t,outside)
  animate(a,s,t,u,side)
+ if(umbrella(a,s)&&!twice)root.position.x=(.395+.22*(u-.5))*root.scale.x
  if(a.vehicle){
   root.rotation.y=(outside||['motorcycle','bicycle'].includes(a.vehicle)) ? .73 : .328
   neck.rotation.y-=.22
@@ -216,26 +217,47 @@ window.frame=(f)=>{
  if(s.actors.some(a=>['raise','point','write','readWA','replyWA'].includes(a.action))){
   z=Math.max(z,pair?13:8.88*scale);y=pair?1.39:1.39*scale
  }
- if(reclining(actor)){z=5.85;y=.21;angle=0}
+ const rest=reclining(actor),floor=groundHeight(s.world)
+ if(rest)angle=0
+ function bedCamera(){
+  cam.position.set(.53*scale,floor+7.14*scale,3.53*scale)
+  cam.lookAt(0,floor+.32*scale,.21*scale);cam.updateMatrixWorld()
+ }
  if(current!==s){
  let world=scenery(s)
  cam.position.set(0,1.93,pair?9:6);cam.lookAt(0,1.48,0)
+ if(rest)bedCamera()
  renderer.render(world,cam)
- bg.filter='blur('+W*(close?.008:.0028)+'px)';bg.drawImage(renderer.domElement,-10,-10,W+20,H+20)
+ if(rest){bg.filter='none';bg.drawImage(renderer.domElement,0,0)}
+ else{bg.filter='blur('+W*(close?.008:.0028)+'px)';bg.drawImage(renderer.domElement,-10,-10,W+20,H+20)}
  world.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});current=s}
  let darken=s.tint||'#18485e'
  ctx.setTransform(W/1080,0,0,W/1080,0,0)
  let zoom=mode==='pull'?1-q:q
- ctx.drawImage(back,-40-24*zoom+angle*99,-44-39*zoom,1160+48*zoom,2008+78*zoom)
+ if(rest)ctx.drawImage(back,0,0,1080,1920)
+ else ctx.drawImage(back,-40-24*zoom+angle*99,-44-39*zoom,1160+48*zoom,2008+78*zoom)
  if(s.weather==='fog'){ctx.fillStyle='#d8e5ec66';ctx.fillRect(0,0,1080,1920)}
  if(s.tint){ctx.fillStyle=darken+'38';ctx.fillRect(0,0,1080,1920)}
  cam.position.set(z*sin(angle),y+.28+(mode==='crane'?1.75*q:0),z*cos(angle));cam.lookAt(0,y,0);cam.updateMatrixWorld()
- if(reclining(actor)){cam.position.set(.381,6.96,2.24);cam.lookAt(0,.21,0);cam.updateMatrixWorld()}
+ if(rest)bedCamera()
  cast.forEach(o=>o.root.visible=false)
  for(let [i,a] of s.actors.entries()){
  let model=cast.get(a.name);model.root.visible=true
  let voice=s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||['talk','chat','call'].includes(a.action)?9*Math.abs(sin(14*t)):0)):0
  model.pose(a,s,u,t,i,voice)
+ if(rest){
+  // Project both contact shadows with exactly the same camera as the floor.
+  for(const h of [0,.305]){
+   ctx.save();ctx.beginPath()
+   for(const [x,z] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+    const p=new T.Vector3(x*(h?.31:.701)*scale,floor+h*scale,z*(h?1.32:1.63)*scale).project(cam)
+    ctx.lineTo((1+p.x)*540,(1-p.y)*960)
+   }
+   ctx.closePath();ctx.shadowBlur=W*.034;ctx.shadowOffsetX=W*.019;ctx.shadowOffsetY=W*.014
+   ctx.fillStyle='#22173299';ctx.shadowColor='#201529da';ctx.fill();ctx.restore()
+  }
+  continue
+ }
  let p=new T.Vector3(model.root.position.x,0,model.root.position.z).project(cam)
  ctx.save();ctx.translate((1+p.x)*540,(1-p.y)*960);ctx.scale(pair?.72:1,.145)
  let grad=ctx.createRadialGradient(0,0,0,0,0,252);grad.addColorStop(0,'#221b2f99');grad.addColorStop(1,'#221b2f00');ctx.fillStyle=grad;ctx.fillRect(-252,-252,504,504);ctx.restore()}
