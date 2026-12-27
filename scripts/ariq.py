@@ -1,0 +1,83 @@
+# Copyright 2026 Farhan Ariq Fedayeen • Apache-2.0
+from plan import *
+import argparse,hashlib,shutil
+def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def digest(*files):
+    h=hashlib.sha256()
+    for f in files:
+        with f.open('rb') as fp:
+            for block in iter(lambda:fp.read(1048576),b''):h.update(block)
+    return h.hexdigest()
+def ff(*args):return run('ffmpeg','-loglevel','error','-y',*args)
+def montage(paths,file):
+    # Feed only the requested stills in sequence, without shell expansion.
+    cols=min(6,len(paths));rows=math.ceil(len(paths)/cols)
+    sp.run(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-i','-','-vf',f'scale=144:256,tile={cols}x{rows}:padding=2','-frames:v','1',str(file)],input=b''.join(p.read_bytes() for p in paths),check=True)
+def main():
+    ap=argparse.ArgumentParser(description='ariq-3d-animation')
+    sub=ap.add_subparsers(dest='cmd',required=True)
+    p=sub.add_parser('plan')
+    inp=p.add_mutually_exclusive_group(required=True)
+    for key in ['prompt','text','json','video']:inp.add_argument('--'+key)
+    p.add_argument('--audio');p.add_argument('--srt')
+    for key in ['qa','render','verify']:
+        q=sub.add_parser(key);q.add_argument('folder',type=Path)
+        if key=='render':
+            q.add_argument('--reviewed',action='store_true',required=True)
+            q.add_argument('--width',type=int,choices=[180,360,540,720,1080],default=1080)
+    p.add_argument('folder',type=Path)
+    args=ap.parse_args();d=args.folder.resolve();cmd=args.cmd
+    src=d/'story.json';plan=d/'timeline.json';audio=d/'source.wav';out=d/'film.mp4';stamp=d/'review.sha256'
+    if cmd=='plan':
+        check(not d.exists() or not any(d.iterdir()),'Pilih folder proyek baru')
+        d.mkdir(parents=True,exist_ok=True)
+        if args.video:doc=video(Path(args.video),d)
+        elif args.json:doc=load(Path(args.json))
+        else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
+        if args.srt:shutil.copyfile(args.srt,d/'transcript.srt')
+        if args.audio:ff('-i',Path(args.audio).resolve(),'-vn','-ar',48000,'-ac',2,audio)
+        if audio.exists():doc['audioSeconds']=float(probe(audio)['format']['duration'])
+        normalize(doc)
+        for s in doc['shots']:
+            del s['start'],s['end']
+        save(src,doc);print(src);return
+    doc=normalize(load(src));n=doc['frames']
+    if cmd=='qa':
+        stamp.unlink(missing_ok=True)
+        if audio.exists():
+            data=array.array('h',ff('-i',audio,'-ac',1,'-ar',24000,'-f','s16le','-'))
+            if sys.byteorder!='little':data.byteswap()
+            def rms(a):return round(min(1,math.sqrt(sum(x*x for x in a)/800)/5200),3)
+            doc['levels']=[rms(data[f*800:(f+1)*800]) for f in range(n)]
+        save(plan,doc)
+        sp.run(['node',BASE/'scripts/browser.cjs',d,'qa','360'],check=True)
+        ids=sorted({i for s in doc['shots'] for i in (s['start'],(s['start']+s['end'])//2,s['end']-1)})
+        for i in range(0,len(ids),60):montage([d/'qa'/f'{x:08}.jpg' for x in ids[i:i+60]],d/f'qa-{i//60:03}.jpg')
+    sig=digest(src,plan,BASE/'assets/scene.js',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))
+    if cmd=='qa':
+        stamp.write_text(sig);print('Periksa qa-*.jpg dan qa.json',d);return
+    check(stamp.exists() and stamp.read_text()==sig,'Jalankan qa ulang setelah perubahan')
+    if cmd=='render':
+        check(not doc.get('needsReview'),'Lengkapi dan tinjau story.json dari referensi, set needsReview=false lalu qa ulang')
+        sp.run(['node',BASE/'scripts/browser.cjs',d,'frames',str(args.width)],check=True)
+        sound=['-i',audio,'-af','apad','-c:a','aac','-b:a','160k'] if audio.exists() else []
+        ff('-framerate',30,'-i',d/'frames/%08d.jpg',*sound,'-t',f'{n/30:.8f}','-pix_fmt','yuv420p','-c:v','libx264','-crf',16,'-preset','veryfast','-movflags','+faststart',out)
+        save(d/'render.json',{'signature':sig,'width':args.width})
+    meta=load(d/'render.json');check(meta['signature']==sig,'Render kedaluwarsa')
+    streams=probe(out)['streams'];v=streams[0]
+    check(int(v['nb_frames'])==n and v['width']==meta['width'] and v['height']*9==16*v['width'] and v['r_frame_rate']=='30/1','Format keluaran salah')
+    check(audio.exists()==(len(streams)>1),'Trek audio tidak sesuai')
+    if audio.exists():check(abs(float(streams[1]['duration'])-n/30)<.05,'Durasi audio tidak sesuai')
+    cmdline=['ffmpeg','-hide_banner','-i',str(out),'-vf','freezedetect=n=-55dB:d=0.2','-an','-f','null','-']
+    log=sp.run(cmdline,capture_output=True,text=True,check=True).stderr
+    freezes=re.findall('freeze_start: ([0-9.]+)',log)
+    save(d/'validation.json',dict(width=v['width'],height=v['height'],fps=30,frames=n,seconds=n/30,audio=audio.exists(),freezeCandidates=freezes))
+    ids=sorted({i for s in doc['shots'] for i in [s['start'],(s['start']+s['end'])//2,s['end']-1]})
+    for i in range(0,len(ids),60):
+        group=ids[i:i+60];cols=min(6,len(group))
+        filt="select='"+"+".join(f'eq(n,{x})' for x in group)+f"',scale=144:256,tile={cols}x{math.ceil(len(group)/cols)}:padding=2"
+        ff('-i',out,'-vf',filt,'-frames:v',1,d/f'final-{i//60:03}.jpg')
+    print(out,'Periksa final-*.jpg. Kandidat beku:',freezes)
+if __name__=='__main__':
+    try:main()
+    except (ValueError,OSError,sp.CalledProcessError,StopIteration) as e:sys.exit('Gagal: '+str(e))

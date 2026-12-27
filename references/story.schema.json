@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ariq-3d-animation",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "skin": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "hair": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "shirt": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "style": {
+            "enum": [
+              "crop",
+              "bun"
+            ]
+          },
+          "accessories": {
+            "type": "array",
+            "maxItems": 160,
+            "items": {
+              "type": "object",
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "box",
+                    "sphere",
+                    "cone",
+                    "cylinder"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "rotation": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "shape",
+                "color",
+                "at",
+                "size"
+              ]
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "actors": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "pose": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 24
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "prop": {
+                  "enum": [
+                    "none",
+                    "star",
+                    "ball",
+                    "book",
+                    "gift"
+                  ]
+                },
+                "action": {
+                  "enum": [
+                    "idle",
+                    "walk",
+                    "run",
+                    "wave",
+                    "jump",
+                    "nod",
+                    "think",
+                    "talk"
+                  ]
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "camera": {
+            "enum": [
+              "wide",
+              "push",
+              "pull",
+              "arc",
+              "crane",
+              "close"
+            ]
+          },
+          "world": {
+            "enum": [
+              "park",
+              "beach",
+              "classroom",
+              "studio",
+              "market"
+            ]
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "tint": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "set": {
+            "type": "array",
+            "maxItems": 160,
+            "items": {
+              "type": "object",
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "box",
+                    "sphere",
+                    "cone",
+                    "cylinder"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "rotation": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "shape",
+                "color",
+                "at",
+                "size"
+              ]
+            }
+          }
+        },
+        "required": [
+          "duration",
+          "actors"
+        ]
+      },
+      "minItems": 1
+    },
+    "referenceFrames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "needsReview": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "characters",
+    "shots"
+  ]
+}

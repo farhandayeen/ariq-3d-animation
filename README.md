@@ -1,0 +1,61 @@
+# ariq-3d-animation
+
+Buat animasi kartun 3D vertikal dari prompt, dialog, naskah JSON, atau video referensi. Skill ini memakai karakter RONA dan menghasilkan MP4 H.264 **1080 × 1920 pada 30 fps**. Anda bisa mengedit setiap adegan sebelum merender.
+
+![Ari mencari bintang, Rin menemukannya, lalu Ari melompat gembira di taman](assets/preview.jpg)
+
+*Tiga adegan dari [Ke mana bintangnya?](examples/layang.json), contoh senyap berdurasi empat detik.*
+
+[Instalasi](docs/instalasi.md) · [Contoh penggunaan](docs/penggunaan.md) · [Format JSON](references/format.md) · [Panduan agen](SKILL.md) · [Lisensi](LICENSE)
+
+## Mulai cepat
+
+Siapkan Git, Python 3.10+, Node.js 22, npm, FFmpeg dengan libx264, ffprobe, dan Chromium dengan WebGL2. Untuk penggunaan melalui Codex, ikuti [instalasi sebagai skill pribadi](docs/instalasi.md). Untuk mencoba langsung lewat terminal Linux atau WSL, jalankan perintah berikut.
+
+```bash
+git clone https://github.com/farhandayeen/ariq-3d-animation.git
+cd ariq-3d-animation
+npm ci
+npm test
+# Jalankan jika Chromium atau Google Chrome belum tersedia
+npx playwright install chromium
+python3 scripts/ariq.py plan ../demo-ariq --json examples/layang.json
+python3 scripts/ariq.py qa ../demo-ariq
+```
+
+Buka `../demo-ariq/qa-000.jpg` untuk memeriksa awal, tengah, dan akhir setiap shot. Jika perlu, sunting `../demo-ariq/story.json` dan ulangi QA. Setelah hasilnya sesuai, lanjutkan ke render.
+
+```bash
+python3 scripts/ariq.py render ../demo-ariq --reviewed
+python3 scripts/ariq.py verify ../demo-ariq
+```
+
+Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validation.json` untuk meninjau hasil. Tambahkan `--width 360` pada perintah render untuk membuat draf kecil.
+
+## Pilih sumber cerita
+
+| Sumber | Cara memulai | Hasil tahap perencanaan |
+|---|---|---|
+| Prompt | [Cerita pantai](examples/prompt.txt) dengan `--prompt` | Draf aksi dan ekspresi dari kata kunci |
+| Naskah teks | [Dialog di kelas](examples/dialog.txt) dengan `--text` | Beat, durasi, pemeran, dan dialog |
+| JSON | [Wisuda](examples/wisuda.json) dengan `--json` | Shot yang ditentukan langsung, termasuk topi dan fasad bangunan |
+| Video lokal | `--video referensi.mp4` | Perkiraan potongan, keyframe, warna, audio dan subtitle teks jika tersedia |
+
+Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
+
+## Fitur
+
+- **Karakter RONA** dengan [24 ekspresi](assets/ekspresi.jpg), delapan aksi, pilihan warna kulit, pakaian, rambut, dan aksesori. Setiap shot mendukung hingga dua tokoh.
+- **Dunia dan kamera** dengan taman, pantai, kelas, pasar, studio, objek geometris tambahan, serta enam pilihan kamera.
+- **Audio dan teks** dengan trek suara eksternal, caption, dan gerak mulut berdasarkan amplitudo.
+- **Pemeriksaan hasil** melalui Playwright dan FFmpeg untuk error browser, durasi, jumlah frame, dan kandidat frame beku.
+
+[Alur lima skill](references/integrasi.md) menjelaskan peran rea-video, claude-video/watch, threejs-skills, cinematic-skills, dan webapp-testing. Implementasi lokal dapat berjalan tanpa memasang kelima repositori tersebut.
+
+## Pengembangan
+
+Jalankan `npm test` untuk pengujian naskah. Setelah mengubah sumber JavaScript atau preset wajah, jalankan `npm run build` untuk memperbarui `assets/scene.js`. Ulangi QA sebelum render. Lihat [skema JSON](references/story.schema.json) dan [hasil pengujian versi 1.0](references/tests.json).
+
+## Lisensi
+
+Copyright 2026 **Farhan Ariq Fedayeen**. Kode dan aset asli tersedia di bawah [Apache License 2.0](LICENSE). Lihat [NOTICE](NOTICE) untuk atribusi. Three.js dalam bundle mengikuti [lisensi MIT](THREE-LICENSE.txt). Materi referensi dan audio yang Anda masukkan tetap mengikuti izin masing-masing.

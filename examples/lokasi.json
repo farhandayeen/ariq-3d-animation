@@ -1,0 +1,4 @@
+{"title":"Pagi di pasar","characters":{"Nia":{"style":"bun"}},"shots":[
+{"duration":1,"world":"market","actors":[],"camera":"push"},
+{"duration":2,"world":"market","actors":[{"name":"Nia","action":"run","prop":"gift","pose":19}],"camera":"arc"},
+{"duration":1.5,"world":"studio","actors":[{"name":"Nia","pose":4,"action":"talk"}],"camera":"close","caption":"Ini untukmu!"}]}

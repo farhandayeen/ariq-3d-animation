@@ -1,0 +1,30 @@
+{
+  "title": "Langkah pertama",
+  "characters": {
+    "Ari": {
+      "shirt": "#212237",
+      "accessories": [
+        {"shape":"cylinder","color":"#222037","at":[0,0.55,0],"size":[0.68,0.24,0.65]},
+        {"shape":"box","color":"#383244","at":[0,0.688,0],"size":[0.93,0.065,0.93],"rotation":[0,0.41,0]},
+        {"shape":"cylinder","color":"#FFCD40","at":[0.46,0.50,0.32],"size":[0.021,0.356,0.021]},
+        {"shape":"sphere","color":"#FFD34B","at":[0.46,0.32,0.32],"size":[0.084,0.105,0.084]}
+      ]
+    }
+  },
+  "shots":[
+    {"duration":3.6,"world":"classroom","camera":"pull","actors":[{"name":"Ari","pose":1,"action":"wave"}],"caption":"Lulus kuliah, 2023."},
+    {"duration":2.3,"world":"studio","camera":"wide","actors":[{"name":"Ari","pose":15,"action":"walk"}],"caption":"Jakarta","set":[
+      {"shape":"box","color":"#F5D299","at":[0,2.13,-3],"size":[12,4.26,0.5]},
+      {"shape":"box","color":"#A34831","at":[0,4.27,-3],"size":[12,0.24,1.1]},
+      {"shape":"box","color":"#764B31","at":[0,1.02,-2.69],"size":[1.26,2.04,0.17]},
+      {"shape":"box","color":"#6CA2BC","at":[1.65,1.43,-2.69],"size":[1.12,1.0,0.18]},
+      {"shape":"box","color":"#6CA2BC","at":[-1.65,1.43,-2.69],"size":[1.12,1.0,0.18]},
+      {"shape":"box","color":"#6CA2BC","at":[-1.65,3.3,-2.69],"size":[1.12,1,0.18]},
+      {"shape":"box","color":"#6CA2BC","at":[1.65,3.3,-2.69],"size":[1.12,1,0.18]},
+      {"shape":"box","color":"#6CA2BC","at":[0,3.3,-2.69],"size":[1.12,1,0.18]},
+      {"shape":"box","color":"#A35439","at":[0,2.31,-2.55],"size":[12,0.12,0.8]},
+      {"shape":"cylinder","color":"#B4502D","at":[-1.62,0.26,-1.8],"size":[0.56,0.52,0.56]},
+      {"shape":"sphere","color":"#519054","at":[-1.62,0.89,-1.8],"size":[0.87,0.91,0.87]}
+    ]}
+  ]
+}

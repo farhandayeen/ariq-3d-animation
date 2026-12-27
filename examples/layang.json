@@ -1,0 +1,9 @@
+{
+ "title":"Ke mana bintangnya?",
+ "characters":{"Ari":{"shirt":"#127DA9"},"Rin":{"shirt":"#BA4961","hair":"#572D20","skin":"#C88753","style":"bun"}},
+ "shots":[
+ {"duration":1.4,"world":"park","camera":"arc","actors":[{"name":"Ari","action":"walk","pose":15}],"caption":"Bintangku hilang."},
+ {"duration":1.4,"world":"park","camera":"push","actors":[{"name":"Ari","action":"think","pose":24},{"name":"Rin","action":"wave","pose":4,"prop":"star"}],"speaker":"Rin","caption":"Cari yang ini?"},
+ {"duration":1.2,"world":"park","camera":"crane","actors":[{"name":"Ari","action":"jump","pose":1,"prop":"star"},{"name":"Rin","action":"nod","pose":13}],"speaker":"Ari","caption":"Ketemu!"}
+ ]
+}

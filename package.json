@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three": "^0.170.0"
+  },
+  "name": "ariq-3d-animation",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Farhan Ariq Fedayeen",
+  "private": true,
+  "scripts": {
+    "test": "python3 tests/smoke.py",
+    "build": "esbuild scripts/scene.js --bundle --minify --outfile=assets/scene.js"
+  }
+}

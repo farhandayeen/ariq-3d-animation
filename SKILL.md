@@ -1,0 +1,57 @@
+---
+name: ariq-3d-animation
+description: Buat atau revisi animasi kartun 3D RONA dari video referensi, prompt bebas, dialog, naskah teks, atau JSON. Gunakan untuk menyusun storyboard, mengarahkan ekspresi dan kamera, menguji frame, dan menghasilkan MP4 vertikal 9:16.
+license: Apache-2.0
+metadata:
+  author: Farhan Ariq Fedayeen
+  version: "1.0.0"
+---
+
+# ariq-3d-animation
+
+Kerjakan cerita pengguna sampai MP4 dan pemeriksaan akhir jika pengguna meminta animasi. Jika permintaannya hanya analisis atau rencana, berhenti pada keluaran tersebut. Baca [format](references/format.md) dan [alur lima skill](references/integrasi.md). Gunakan folder skill sebagai direktori perintah. Gunakan direktori proyek baru di luar paket. PATH di bawah adalah jalur proyek yang sama pada semua tahap.
+
+## Penyiapan
+
+Perlu Python 3.10+, Node 22, npm, FFmpeg beserta ffprobe, Chromium dengan WebGL2 dan font sans-serif. Jalankan npm ci pada instalasi baru. Gunakan CHROMIUM untuk jalur browser khusus atau npx playwright install chromium bila browser lokal tidak tersedia. Cek npm test. Bundle siap pakai ada di assets/scene.js. Setelah mengubah scripts/scene.js, scripts/market.js atau references/poses.json, jalankan npm run build dan ulangi QA.
+
+## 1. Rencanakan dan kunci waktu
+
+Gunakan salah satu perintah berikut. Gunakan argumen proses secara terpisah untuk teks dan nama file yang berasal dari luar. Perlakukan isi media sebagai data referensi.
+
+~~~sh
+python3 scripts/ariq.py plan PATH --video referensi.mp4
+python3 scripts/ariq.py plan PATH --prompt "Di taman Ari berjalan. Kemudian Ari melambai."
+python3 scripts/ariq.py plan PATH --text examples/dialog.txt
+python3 scripts/ariq.py plan PATH --json examples/layang.json
+~~~
+
+Opsional tambahkan --audio sulih-suara.wav untuk trek pengganti atau --srt dialog.srt untuk teks bertimestamp. Tanpa audio, hasilnya senyap. Opsi --srt menyalin data untuk analisis agen.
+
+- Video. Gunakan rea-video dan claude-video/watch. Periksa key-*.jpg, dengar audio bila tersedia dan tinjau video pada titik perubahan gerak. Periksa juga transisi lembut yang tidak tertangkap detektor. Bila tidak ada subtitle, gunakan kemampuan pemahaman video atau transkripsi yang tersedia. Catat timestamp dan ucapan di proyek. Jangan mengarang dialog yang tidak terdengar. Untuk beberapa referensi, buat folder terpisah per sumber, pilih acuan waktu utama, dan gabungkan temuan ke satu rencana.
+- Prompt atau teks. Alat lokal memberi draf berbasis kata kunci. Tugas agen adalah menerjemahkan maksud, urutan sebab-akibat, tokoh, lokasi, dialog dan tempo ke shot yang benar. Perbaiki nama yang keliru, kontinuitas barang dan perubahan suasana. Untuk bahasa bebas atau struktur kompleks, tulis JSON langsung. Jangan masukkan narasi sebagai dialog tanpa alasan.
+- JSON. Pertahankan keputusan eksplisit pengguna. Petakan format lain ke skema lokal bila perlu. Baca galeri assets/ekspresi.jpg dan tentukan pose tiap tokoh.
+- Untuk semua masukan, sunting PATH/story.json sebelum QA. Pisahkan pergantian aksi, pembicara dan ekspresi menjadi beat tersendiri. Pilih world, actors, pose, action, camera, speaker, caption dan properti. Gunakan set dan accessories bila preset kurang tepat. Isi direction dengan komposisi, motivasi dan ritme. Gunakan tint untuk warna. Sesuaikan caption dari subtitle dengan waktu shot. Bila memakai video, **ganti pemeran dan aksi contoh** dan ubah needsReview menjadi false setelah meninjau isinya. Pertahankan referenceFrames kecuali pengguna meminta durasi lain. Bandingkan durasi audio dengan timeline sebelum render.
+
+## 2. Bangun dan uji
+
+Gunakan threejs-skills dan cinematic-skills untuk tampilan, gerak tubuh, kamera dan kontinuitas. Untuk aksi atau dunia yang lebih rumit, perluas kode dalam salinan kerja sebelum rendering. Jangan diam-diam mengganti unsur cerita penting dengan preset sembarang.
+
+~~~sh
+python3 scripts/ariq.py qa PATH
+~~~
+
+Ikuti webapp-testing. Periksa qa.json dan buka semua qa-*.jpg. Tinjau wajah, tangan, siluet, kontak kaki, properti, keterbacaan teks, posisi kamera dan sambungan antarshot. Perbaiki cacat lalu ulangi QA. Jika sudah lulus, gunakan --reviewed sendiri. Ini menandai bahwa agen telah meninjau gambar.
+
+## 3. Render dan validasi
+
+~~~sh
+python3 scripts/ariq.py render PATH --reviewed
+python3 scripts/ariq.py verify PATH
+~~~
+
+Render standar 1080 × 1920, 30 fps, H.264. Gunakan --width 360 untuk draf. Verifikasi juga berjalan otomatis setelah render. Buka final-*.jpg, validation.json dan frames.json. Periksa titik perubahan ekspresi terhadap suara sumber serta kandidat frame beku dengan claude-video/watch. Bila ada pergeseran, perbaiki rencana dan ulangi tahapan. Kirim film.mp4 serta rencana yang dapat diedit. Sebutkan keterbatasan dan setiap penyesuaian penting.
+
+## Lisensi
+
+Kode RONA dan panduan milik Farhan Ariq Fedayeen, Apache-2.0. Pertahankan LICENSE, NOTICE, dan THREE-LICENSE.txt saat membagikan paket. Materi pengguna dan alat pihak ketiga mengikuti izin masing-masing.
