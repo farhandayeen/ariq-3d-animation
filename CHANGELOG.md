@@ -1,3 +1,8 @@
+# ariq-3d-animation v2.9.0
+
+- Studio menambahkan pencarian, filter status, persetujuan per adegan, catatan per frame, penanda waktu dan pemutaran ulang adegan.
+- Ekspor dan impor ulasan JSON memeriksa kecocokan proyek serta mendukung catatan lama.
+
 # ariq-3d-animation v2.8.0
 
 - Menambah judul, label nama, lokasi, efek ketik, sorotan kata, warna pembicara dan tata letak yang memperhitungkan letterbox.

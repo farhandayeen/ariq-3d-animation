@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Ulasan Studio 2.9.0
+
+Cari dialog, tinjau adegan berulang kali dan simpan keputusan serta catatan per frame. [Panduan](references/review.md) · [Tampilan Studio](assets/review.jpg)
+
 ## Teks dan subtitle 2.8.0
 
 Aktifkan `typography` per shot. Studio mengekspor dialog WebVTT dan SRT. [Panduan](references/typography.md) · [Contoh](examples/typography.json) · [Galeri](assets/typography.jpg)

@@ -64,6 +64,11 @@ def publish(d):
     images={f:encode(d/'qa'/f'{f:08}.jpg') for f in doc['qaFrames']}
     payload=dict(board=board,images=images,sound=encode(sound) if sound.exists() else '',
                  speech=doc.get('speech',[]),qa=qa)
+    identity=json.dumps([doc,images,payload['sound']],sort_keys=True,ensure_ascii=True)
+    payload['project']=hashlib.sha256(identity.encode()).hexdigest()
+    payload['search']=[' '.join([s.get('caption',''),*s.get('typography',{}).values(),
+        *(c['text'] for c in doc.get('subtitles',[]) if c['start']<s['end'] and c['end']>s['start'])])
+        for s in doc['shots']]
     template=(BASE/'assets/studio.html').read_text(encoding='utf8')
     html=template.replace('/*DATA*/',json.dumps(payload,allow_nan=False).replace('<',r'\u003c'))
     with tempfile.TemporaryDirectory(dir=d) as tmp:
