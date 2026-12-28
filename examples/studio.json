@@ -1,0 +1,119 @@
+{
+  "title": "Pagi di sekolah",
+  "quality": "standard",
+  "characters": {
+    "Nara": {
+      "style": "ponytail",
+      "anatomy": "balanced",
+      "shirt": "#C44050"
+    },
+    "Adi": {
+      "style": "sidepart",
+      "anatomy": "athletic"
+    }
+  },
+  "audioSync": {
+    "mode": "tts",
+    "voices": {
+      "Nara": {
+        "voice": "id+f3",
+        "pitch": 58,
+        "speed": 155
+      },
+      "Adi": {
+        "voice": "id+m3",
+        "pitch": 41,
+        "speed": 150
+      }
+    }
+  },
+  "defaults": {
+    "world": "school"
+  },
+  "beats": [
+    {
+      "duration": 4.2,
+      "speaker": "Adi",
+      "director": {
+        "size": "two",
+        "move": "static"
+      },
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "chat",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "action": "chat",
+          "pose": 4
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Adi",
+          "start": 6,
+          "end": 66,
+          "text": "Nara, kamu siap?",
+          "emotion": "Curiga"
+        },
+        {
+          "speaker": "Nara",
+          "start": 71,
+          "end": 123,
+          "text": "Siap, Adi!",
+          "emotion": "Bangga"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "speaker": "Nara",
+      "director": {
+        "size": "close",
+        "move": "push"
+      },
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "talk",
+          "pose": 4
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Nara",
+          "start": 5,
+          "end": 80,
+          "text": "Wah, ada kupu-kupu!",
+          "emotion": "Takjub"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "speaker": "Adi",
+      "director": {
+        "size": "medium",
+        "move": "static"
+      },
+      "actors": [
+        {
+          "name": "Adi",
+          "action": "talk",
+          "pose": 4
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Adi",
+          "start": 5,
+          "end": 76,
+          "text": "Ayo kita lihat!",
+          "emotion": "Mengedip"
+        }
+      ]
+    }
+  ]
+}

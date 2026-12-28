@@ -29,12 +29,12 @@ def main():
     sub=ap.add_subparsers(dest='cmd',required=True)
     p=sub.add_parser('plan')
     inp=p.add_mutually_exclusive_group(required=True)
-    for key in ['prompt','text','json','video']:inp.add_argument('--'+key)
+    for key in ['prompt','text','json','video','beats']:inp.add_argument('--'+key)
     p.add_argument('--direct',action='store_true',help='Aktifkan arahan otomatis untuk tiap shot')
     p.add_argument('--speech',choices=['tts','source'])
     p.add_argument('--ambience')
     p.add_argument('--audio');p.add_argument('--srt')
-    for key in ['qa','render','verify']:
+    for key in ['qa','studio','render','verify']:
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
         if key=='render':
             q.add_argument('--reviewed',action='store_true',required=True)
@@ -46,6 +46,9 @@ def main():
         check(not d.exists() or not any(d.iterdir()),'Pilih folder proyek baru')
         d.mkdir(parents=True,exist_ok=True)
         if args.video:doc=video(Path(args.video),d)
+        elif args.beats:
+            from studio import compile_beats
+            doc=compile_beats(load(Path(args.beats)))
         elif args.json:doc=load(Path(args.json))
         else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
         if args.speech:doc.setdefault('audioSync',{})['mode']=args.speech
@@ -65,6 +68,11 @@ def main():
             del s['start'],s['end']
         save(src,doc);print(src);return
     doc=normalize(load(src));n=doc['frames']
+    if cmd=='studio':
+        from studio import publish
+        sp.run([sys.executable,BASE/'scripts/ariq.py','qa',d],check=True)
+        publish(d)
+        return
     if cmd=='qa':
         stamp.unlink(missing_ok=True)
         if 'audioSync' in doc:

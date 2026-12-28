@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Studio Produksi 2.0.0
+
+Susun [beat dan dialog](examples/studio.json), periksa kontinuitas dan putar storyboard bersuara secara offline. Jalankan `python3 scripts/ariq.py studio PATH` pada proyek hasil plan untuk membuat HTML, SRT dan ZIP proyek tanpa render MP4. Lihat [panduan Studio](references/studio.md).
+
 ## Audio Intelligence 1.9.0
 
 Gunakan [panduan audio](references/audio.md) dan [contoh dua pembicara](examples/dialogue.json) untuk menguji suara Indonesia, ekspresi dan gerak bibir tanpa membuat video. Mode rekaman mendukung latar stereo terpisah. Proyek lama tetap memakai jalur sebelumnya.

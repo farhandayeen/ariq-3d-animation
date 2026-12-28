@@ -1,0 +1,82 @@
+<!doctype html><html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariq • Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#eaf1fa;font:15px system-ui}
+main{max-width:980px;margin:auto;padding:22px}header,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #324050;padding-bottom:18px}
+b,small{color:#72e7c3;letter-spacing:2px}article{display:grid;grid-template-columns: minmax(245px,38%) 1fr;gap:32px;margin-top:20px}
+img{border-radius:12px;width:100%;aspect-ratio:9/16;display:block}h1{font-size:30px;margin:5px 0}
+button,textarea{font:inherit;background:#212c3b;border:1px solid #374762;color:inherit;border-radius:9px;padding:10px;cursor:pointer}
+button:hover,button.active{border-color:#72e7c3;background:#193d40}
+#play{background:#72e7c3;color:#102132;font-weight:bold}input{width:100%;accent-color:#72e7c3;margin:16px 0}
+#list{max-height:32vh;overflow:auto}#list button{display:flex;gap:16px;text-align:left;width:100%;margin-bottom:6px;align-items:center}
+#list img{width:42px}span{white-space:pre-line}p,output{color:#b9c7da;line-height:1.5}
+textarea{display:block;width:100%;cursor:text;margin:10px 0}#flags{color:#ffc785}
+@media(max-width:660px){article{grid-template-columns:1fr;gap:12px}#still{width:auto;max-width:100%;height:43vh;margin:auto}}
+</style>
+<main><header><b>ARIQ / STUDIO 2.0</b><output id="status"></output></header>
+<article><img id="still" alt="Gambar sampel QA"><section><small>STORYBOARD</small><h1 id="title"></h1>
+<p id="info"></p><div class="tools"><button id="play">Putar</button><button id="prev">‹ Sampel</button><button id="next">Sampel ›</button><output id="clock"></output></div>
+<input id="seek" type="range" min="0" value="0" aria-label="Frame">
+<div id="list"></div><p id="flags"></p>
+<textarea id="note" rows="2" placeholder="Catatan revisi shot terpilih"></textarea>
+<button id="save">Unduh catatan JSON</button></section></article></main>
+<script>
+const data=/*DATA*/, board=data.board, $=id=>document.getElementById(id)
+const frames=Object.keys(data.images).map(Number), notes={}, duration=board.frames/30
+const audio=data.sound?new Audio('data:audio/wav;base64,'+data.sound):null
+let running=false,start=0,index=-1,last=-1,request
+const image=f=>'data:image/jpeg;base64,'+data.images[f]
+$('status').textContent=board.frames+' frame · '+frames.length+' sampel QA · '+(audio?'Audio':'Senyap')
+$('title').textContent=board.title
+$('seek').max=board.frames-1
+const buttons=board.shots.map(s=>{
+ const button=document.createElement('button'),pic=document.createElement('img'),label=document.createElement('span')
+ pic.src=image(s.start);pic.alt=''
+ label.textContent=String(s.shot).padStart(2,'0')+'   '+s.world+' / '+s.size+' '+s.move+'   ·   '+((s.end-s.start)/30).toFixed(2)+' s\n'+Object.entries(s.actions).map(([n,a])=>n+' · '+a).join('    ')
+ button.append(pic,label);button.onclick=()=>seek(s.start);$('list').append(button);return button
+})
+function show(f){
+ $('seek').value=f
+ const sample=frames.findLast(k=>k<=f), i=board.shots.findIndex(s=>s.end>f)
+ if(last!==sample){$('still').src=image(sample);last=sample}
+ if(index!==i){
+  buttons[index]?.classList.remove('active');index=i;buttons[i].classList.add('active')
+  $('list').scrollTop=buttons[i].offsetTop-buttons[0].offsetTop
+  $('note').value=notes[i+1]||''
+  const changes=board.continuity.filter(c=>c.shot===i+1).map(c=>[c.actor,c.change,c.old,c.new].filter(x=>x!=null).join(' '))
+  $('flags').textContent=(board.needsReview?'Referensi perlu ditinjau. ':'')+(changes.length?'Periksa perubahan '+changes.join(', '):'')
+ }
+ const cue=data.speech[f]
+ $('info').textContent='Shot '+(i+1)+' · gambar '+sample+' · '+(cue?.energy?cue.speaker+' / '+cue.shape+' / '+(cue.emotion||'dasar'):data.speech.length?'Jeda':audio?'Audio':'Senyap')
+ $('clock').textContent=(f/30).toFixed(2)+' / '+duration.toFixed(2)+' s'
+}
+function stop(){running=false;cancelAnimationFrame(request);audio?.pause();$('play').textContent='Putar'}
+function seek(f){stop();show(f)}
+function tick(){
+ if(!running)return
+ const time=audio&&!audio.ended?audio.currentTime:(performance.now()-start)/1000
+ if(audio&&!audio.ended)start=performance.now()-time*1000
+ if(time>=duration){stop();show(board.frames-1);return}
+ show(Math.floor(time*30));request=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{
+ if(running)return stop()
+ const t=+$('seek').value===board.frames-1?0:+$('seek').value/30
+ running=true;start=performance.now()-t*1000;$('play').textContent='Jeda'
+ if(audio){audio.currentTime=t;audio.play().catch(e=>{if(e.name!=='AbortError'){stop();$('flags').textContent='Audio gagal diputar'}})}
+ tick()
+}
+$('seek').oninput=e=>seek(+e.target.value)
+$('next').onclick=()=>seek(frames.find(f=>f>+$('seek').value)??frames.at(-1))
+$('prev').onclick=()=>seek(frames.findLast(f=>f<+$('seek').value)??0)
+$('note').onfocus=stop
+$('note').oninput=e=>notes[index+1]=e.target.value
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.download='revisi.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({title:board.title,notes},null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+show(0)
+</script></html>

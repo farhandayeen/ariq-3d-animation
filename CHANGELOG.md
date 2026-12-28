@@ -1,3 +1,10 @@
+# ariq-3d-animation v2.0.0
+
+- Studio Produksi dengan perencanaan beat, pemeriksaan kontinuitas dan storyboard per shot.
+- Pratinjau HTML offline dengan audio, navigasi sampel dan ekspor catatan revisi.
+- Subtitle SRT, QA otomatis dan ZIP proyek dengan manifest SHA-256.
+- Perintah plan, qa, render dan verify lama tetap tersedia.
+
 # ariq-3d-animation v1.9.0
 
 - Audio Intelligence opsional dengan dialog multi-karakter, sintesis lokal dan masukan vokal.
