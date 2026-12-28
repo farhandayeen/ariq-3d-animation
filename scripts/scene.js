@@ -296,8 +296,11 @@ function scenery(s){
 }
 import {direct,resetLens,prepareCamera} from './director.js'
 let current,world
-window.frame=(f,audit=false,probe=false)=>{
+import {editor} from './edit.js'
+const edit=doc.shots.some(s=>s.transition||s.letterbox)?editor(screen):null
+window.frame=(f,audit=false,probe=false,raw=false)=>{
  let s=doc.shots.find(a=>f<a.end),t=f/30,u=(f-s.start)/Math.max(1,s.end-s.start-1),q=(1-cos(PI*u))/2
+ if(edit&&!audit&&!raw)edit.prepare(s,f,i=>window.frame(i,false,false,true))
  let pair=s.actors.length>1,mode=s.camera,close=mode==='close'&&!pair
  let z=pair?10.32:7.21,y=1.39
  if(mode==='push')z+=.9*(1-q)
@@ -493,6 +496,8 @@ window.frame=(f,audit=false,probe=false)=>{
    ctx.stroke();ctx.restore()
   }
  }else sky(ctx,indoor(s)?{...s,weather:"clear"}:s,t,fx)
+ if(raw)return
+ edit?.draw(ctx,s,f)
  chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
  const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
  if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)

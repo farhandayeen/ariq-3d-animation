@@ -19,7 +19,7 @@ fs.mkdirSync(folder,{recursive:true})
   const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
   await p.evaluate(async data=>document.fonts.add(await new FontFace('Anton','url(data:font/ttf;base64,'+data+')').load()),font)
  }
- if(qa)for(const s of story.shots.filter(x=>x.atmosphere||story.cinema||x.worldPro||story.speech||x.lens||x.motion||x.living||x.actors.some(a=>a.facial||a.expression||story.characters[a.name].anatomy))){
+ if(qa)for(const s of story.shots.filter(x=>x.transition||x.letterbox||x.atmosphere||story.cinema||x.worldPro||story.speech||x.lens||x.motion||x.living||x.actors.some(a=>a.facial||a.expression||story.characters[a.name].anatomy))){
   await p.evaluate(([a,b])=>{
    for(let i=a;i<b;i++)try{window.frame(i,true)}catch(e){throw Error('Frame '+i+' '+e.message)}
   },[s.start,s.end])
@@ -32,7 +32,9 @@ fs.mkdirSync(folder,{recursive:true})
  const ids=qa?story.qaFrames:Array.from({length:story.frames},(_,i)=>i)
  for(let i of ids){
  let data=await p.evaluate(f=>window.frame(f),i)
- if(qa&&(story.quality||story.cinema||story.shots.some(s=>s.atmosphere)))await p.evaluate(()=>{const c=document.querySelector("canvas"),d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let sum=0,n=0;for(let j=0;j<d.length;j+=68){sum+=.2126*d[j]+.7152*d[j+1]+.0722*d[j+2];n++}if(sum/n<14||sum/n>246)throw Error("Eksposur di luar batas")})
+ const shot=story.shots.find(s=>i<s.end),tr=shot.transition
+ const intentional=tr&&['fade','flash'].includes(tr.type)&&Math.abs((i-shot.start)/(tr.frames-1)-.5)<.08
+ if(qa&&!intentional&&(shot.transition||shot.letterbox||story.quality||story.cinema||story.shots.some(s=>s.atmosphere)))await p.evaluate(()=>{const c=document.querySelector("canvas"),d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let sum=0,n=0;for(let j=0;j<d.length;j+=68){sum+=.2126*d[j]+.7152*d[j+1]+.0722*d[j+2];n++}if(sum/n<14||sum/n>246)throw Error("Eksposur di luar batas")})
  if(errors.length||!data)throw Error(errors.join('\n')||'Canvas kosong')
  fs.writeFileSync(path.join(folder,String(i).padStart(8,'0')+'.jpg'),Buffer.from(data,'base64'));done++
  }

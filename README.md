@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Penyuntingan sinematik 2.7.0
+
+Gunakan tujuh transisi dan letterbox animasi per shot. [Panduan](references/edit.md) · [Contoh JSON](examples/edit.json) · [Galeri](assets/edit.jpg)
+
 ## Efek lingkungan 2.6.0
 
 Atur delapan efek per adegan melalui `atmosphere`. [Panduan](references/atmosphere.md) · [Contoh](examples/atmosphere.json) · [Galeri](assets/atmosphere.jpg)

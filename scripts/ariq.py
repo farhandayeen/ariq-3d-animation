@@ -16,6 +16,12 @@ def montage(paths,file):
 def samples(doc):
     ids={i for s in doc['shots'] for i in (s['start'],(s['start']+s['end'])//2,s['end']-1)}
     for s in doc['shots']:
+        if 'transition' in s:
+            n=s['transition']['frames']
+            ids.update(s['start']+round((n-1)*q) for q in (.25,.5,.75,1))
+        if 'letterbox' in s:
+            n=s['letterbox']['frames']
+            ids.update([s['start']+n//2,s['end']-1-n//2])
         for a in s['actors']:
             for key in a.get('expression',[]):
                 ids.add(s['start']+round(key['at']*(s['end']-s['start']-1)))

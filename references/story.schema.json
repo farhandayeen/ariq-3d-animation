@@ -870,6 +870,106 @@
               "night"
             ]
           },
+          "transition": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "frames"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "iris",
+                      "dissolve",
+                      "zoom"
+                    ]
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 3
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "frames"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "flash",
+                      "fade"
+                    ]
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 3
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "frames"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "wipe",
+                      "slide"
+                    ]
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 3
+                  },
+                  "direction": {
+                    "enum": [
+                      "left",
+                      "right",
+                      "up",
+                      "down"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "letterbox": {
+            "type": "object",
+            "required": [
+              "height",
+              "frames"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 0.2
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            }
+          },
           "atmosphere": {
             "type": "object",
             "additionalProperties": false,

@@ -183,6 +183,28 @@ def normalize(doc):
         d=s.get('duration');check(type(d) in (float,int) and math.isfinite(d) and d>0,msg+'duration')
         total+=d;s['start']=frames;frames=round(total*30);s['end']=frames
         check(frames>s['start'],msg+'durasi < 1 frame')
+        length=frames-s['start']
+        for key in ('transition','letterbox'):
+            if key not in s:continue
+            opt=s[key]
+            check(isinstance(opt,dict),msg+key)
+            n=opt.get('frames')
+            fields={'frames'}
+            if key=='transition':
+                kind=opt.get('type')
+                fields.add('type')
+                check(i>0 and kind in ('dissolve','fade','wipe','iris','slide','zoom','flash'),msg+key)
+                check(type(n)==int and 3<=n<=length,msg+'transition.frames')
+                if kind in ('fade','flash'):fields.add('color')
+                if kind in ('wipe','slide'):
+                    fields.add('direction')
+                    check(opt.get('direction','left') in ('left','right','up','down'),msg+'transition.direction')
+            else:
+                fields.update(('height','color'))
+                check(type(n)==int and 1<=n and 2*n<length,msg+'letterbox.frames')
+                height=opt.get('height')
+                check(type(height) in (float,int) and 0<height<=.2,msg+'letterbox.height')
+            check(set(opt)<=fields and re.fullmatch('#[0-9A-Fa-f]{6}',str(opt.get('color','#000000'))),msg+key+' opsi')
         check(s.setdefault('world','studio') in WORLDS and s.setdefault('camera','push' if s['world'] in PRESETS and s.get('actors')==[] else 'wide') in CAMERAS,msg+'world/camera')
         check(s.get('time','noon') in CAT['times'] and s.get('weather','clear') in CAT['weather'],msg+'time/weather')
         if 'tint'  in s:check(re.fullmatch('#[0-9a-fA-F]{6}',str(s['tint'])),msg+'tint')

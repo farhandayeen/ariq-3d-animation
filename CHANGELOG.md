@@ -1,3 +1,8 @@
+# ariq-3d-animation v2.7.0
+
+- Menambahkan dissolve, fade warna, wipe, iris, slide, zoom, flash dan letterbox animasi per adegan.
+- Menjaga panjang timeline serta waktu audio dan subtitle. Menambahkan validasi input, sampel QA di tengah efek dan tes pemutaran mundur.
+
 # ariq-3d-animation v2.6.0
 
 - Menambahkan atmosphere opsional per shot dengan hujan berlapis, percikan, riak, kabut bergerak, daun, debu, kunang-kunang dan angin.
