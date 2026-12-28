@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
 # ariq-3d-animation
+Untuk hujan berlapis, percikan, riak, kabut bergerak, daun, debu, kunang-kunang dan angin, ikuti [panduan efek lingkungan](references/atmosphere.md). Gunakan atmosphere per shot dan periksa kontak dengan lantai. Pertahankan cuaca lama saat merevisi proyek tanpa permintaan efek baru.
+
 Untuk tampilan sinematik, ikuti [Ariq Signature](references/cinematic.md). Tambahkan cinema hanya bila diminta. Periksa eksposur, fokus dan kontak bayangan melalui QA sebelum render.
 
 

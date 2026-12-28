@@ -186,6 +186,13 @@ def normalize(doc):
         check(s.setdefault('world','studio') in WORLDS and s.setdefault('camera','push' if s['world'] in PRESETS and s.get('actors')==[] else 'wide') in CAMERAS,msg+'world/camera')
         check(s.get('time','noon') in CAT['times'] and s.get('weather','clear') in CAT['weather'],msg+'time/weather')
         if 'tint'  in s:check(re.fullmatch('#[0-9a-fA-F]{6}',str(s['tint'])),msg+'tint')
+        if 'atmosphere' in s:
+            air=s['atmosphere']
+            check(isinstance(air,dict) and set(air)<=set('rain splash ripples mist leaves dust fireflies wind'.split()),msg+'atmosphere tidak valid')
+            for key,value in air.items():
+                check(type(value) in (float,int) and (-1 if key=='wind' else 0)<=value<=1,msg+'atmosphere.'+key)
+            if air.get('rain',0)>0:
+                check(s.setdefault('weather','rain')=='rain',msg+'atmosphere.rain memerlukan weather rain')
         geometry(s.get('set',[]),'cinema' in doc)
         actors=s.get('actors');check(isinstance(actors,list) and 0<=len(actors)<=2,msg+'perlu 0 hingga 2 aktor')
         names=[]

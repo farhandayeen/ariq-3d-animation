@@ -1,0 +1,167 @@
+{
+  "title": "Atmosfer",
+  "cinema": {
+    "style": "ariq-signature",
+    "shadowSize": 1024
+  },
+  "characters": {
+    "Ari": {
+      "dna": {
+        "id": "ari_01",
+        "ageGroup": "child",
+        "cut": "messyFringe",
+        "gear": [
+          "backpack",
+          "watch"
+        ],
+        "outfit": {
+          "top": "schoolUniform",
+          "bottom": "shorts",
+          "shoes": "school"
+        }
+      },
+      "skin": "#F5AD78"
+    },
+    "Mia": {
+      "dna": {
+        "id": "mia_01",
+        "cut": "braids",
+        "gear": [
+          "glasses"
+        ]
+      },
+      "shirt": "#148E86"
+    }
+  },
+  "shots": [
+    {
+      "duration": 1.2,
+      "world": "city",
+      "time": "noon",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "rain": 0.92,
+        "splash": 0,
+        "ripples": 0
+      },
+      "demoLabel": "Hujan berlapis"
+    },
+    {
+      "duration": 1.2,
+      "world": "street",
+      "time": "morning",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "rain": 0.8,
+        "splash": 1,
+        "ripples": 0
+      },
+      "demoLabel": "Percikan hujan"
+    },
+    {
+      "duration": 1.2,
+      "world": "city",
+      "time": "evening",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "rain": 0.65,
+        "splash": 0,
+        "ripples": 1
+      },
+      "demoLabel": "Riak air"
+    },
+    {
+      "duration": 1.2,
+      "world": "park",
+      "time": "morning",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "mist": 1
+      },
+      "demoLabel": "Kabut pagi"
+    },
+    {
+      "duration": 1.2,
+      "world": "park",
+      "time": "evening",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "leaves": 0.8,
+        "wind": 0.3
+      },
+      "demoLabel": "Daun gugur"
+    },
+    {
+      "duration": 1.2,
+      "world": "kitchen",
+      "time": "morning",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "dust": 1
+      },
+      "demoLabel": "Debu dalam cahaya"
+    },
+    {
+      "duration": 1.2,
+      "world": "park",
+      "time": "night",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "fireflies": 1
+      },
+      "demoLabel": "Kunang-kunang"
+    },
+    {
+      "duration": 1.2,
+      "world": "village",
+      "time": "noon",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "atmosphere": {
+        "wind": -1,
+        "leaves": 0.8,
+        "rain": 0.7
+      },
+      "demoLabel": "Angin ke kiri"
+    }
+  ]
+}

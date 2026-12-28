@@ -1,6 +1,8 @@
 // Copyright 2026 Farhan Ariq Fedayeen
 // SPDX-License-Identifier: Apache-2.0
 import * as T from 'three'
+import {atmosphere,climate} from './atmosphere.js'
+let particles
 import {dynamics,framing,inspect,travel,registerWorld} from './physics.js'
 import {behavior,gait,reclining,umbrella,groundHeight} from './behavior.js'
 import {hair,rig,limb} from './motion.js'
@@ -455,11 +457,16 @@ window.frame=(f,audit=false,probe=false)=>{
  if(audit)return true
  if(fx){
   fx.actors(scene,s)
-  if(!s.siteState&&!fx.cinema)weatherFX(ctx,s,t,back)
+  if(!s.atmosphere&&!s.siteState&&!fx.cinema)weatherFX(ctx,s,t,back)
   if(window.visualQA)validate(scene,world,cam,s)
  }
- if(fx?.cinema)fx.cinema.render(world,scene,cam,s,t)
- else renderer.render(scene,cam)
+ const air=s.atmosphere&&climate(s,indoor(s),s.siteState&&stateAt(s.siteState,u))
+ const layer=air&&(particles??=atmosphere())(air,t,floor)
+ if(layer)scene.add(layer)
+ try{
+  if(fx?.cinema)fx.cinema.render(world,scene,cam,s,t)
+  else renderer.render(scene,cam)
+ }finally{if(layer)scene.remove(layer)}
  if(fx&&!fx.cinema&&s.weather==='rain'&&['city','highway','street'].includes(s.world)){
   const p=new T.Vector3(0,floor,0).project(cam)
   ctx.save();ctx.globalAlpha=.21;ctx.translate(0,(1-p.y)*1920);ctx.scale(1,-1)
@@ -468,7 +475,10 @@ window.frame=(f,audit=false,probe=false)=>{
  ctx.drawImage(renderer.domElement,0,0,1080,1920)
  if(fx?.cinema&&s.tint){ctx.fillStyle=s.tint+'38';ctx.fillRect(0,0,1080,1920)}
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
- if(s.siteState&&!indoor(s)){
+ if(air){
+  sky(ctx,indoor(s)||s.weather==='rain'?{...s,weather:'clear'}:s,t,fx)
+  if(air.rain){ctx.save();ctx.globalAlpha=air.rain;ctx.fillStyle='#29456444';ctx.fillRect(0,0,1080,1920);ctx.restore()}
+ }else if(s.siteState&&!indoor(s)){
   const v=stateAt(s.siteState,u)
   sky(ctx,{...s,weather:['rain','clear'].includes(s.weather)?'clear':s.weather},t,fx)
   if(v.rain>0){

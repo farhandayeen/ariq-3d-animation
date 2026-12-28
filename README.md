@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Efek lingkungan 2.6.0
+
+Atur delapan efek per adegan melalui `atmosphere`. [Panduan](references/atmosphere.md) · [Contoh](examples/atmosphere.json) · [Galeri](assets/atmosphere.jpg)
+
 ## Cinematic Rendering 2.5.0
 
 Aktifkan `"cinema": {}` untuk memakai Ariq Signature. [Panduan](references/cinematic.md) · [Contoh delapan adegan](examples/cinematic.json) · [Galeri](assets/cinematic.jpg)

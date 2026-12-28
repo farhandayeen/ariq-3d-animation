@@ -1,3 +1,9 @@
+# ariq-3d-animation v2.6.0
+
+- Menambahkan atmosphere opsional per shot dengan hujan berlapis, percikan, riak, kabut bergerak, daun, debu, kunang-kunang dan angin.
+- Menyelaraskan partikel dengan waktu absolut, intensitas World Builder Pro dan status interior.
+- Menambahkan validasi, contoh delapan adegan, pengujian gerak mundur dan pemeriksaan eksposur.
+
 # ariq-3d-animation v2.5.0
 
 - Ariq Signature opsional menambahkan PBR prosedural, toon-PBR, simulasi hamburan kulit dan refleksi lingkungan.

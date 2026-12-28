@@ -870,6 +870,52 @@
               "night"
             ]
           },
+          "atmosphere": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "splash": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "ripples": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "mist": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "leaves": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "dust": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "fireflies": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "wind": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          },
           "weather": {
             "enum": [
               "clear",
