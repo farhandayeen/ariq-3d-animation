@@ -253,7 +253,13 @@
               "market",
               "street",
               "village",
-              "mountains"
+              "mountains",
+              "house",
+              "bedroom",
+              "kitchen",
+              "school",
+              "highway",
+              "city"
             ]
           },
           "caption": {
@@ -369,6 +375,24 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 48
+          },
+          "builder": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "overview": {
+                "type": "boolean"
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "sign": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 22
+              }
+            }
           }
         },
         "required": [

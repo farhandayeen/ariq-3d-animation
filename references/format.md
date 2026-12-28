@@ -28,7 +28,8 @@ Durasi dalam detik dikonversi ke 30 fps memakai pembulatan kumulatif. end eksklu
 | characters | Objek dengan nama tokoh unik sebagai kunci. Isi opsional shirt, skin, hair dalam #RRGGBB, style dan role dari [katalog](katalog.md) dan accessories. |
 | shots | Daftar berurutan dengan duration positif dan actors. |
 | actors | Nol hingga dua objek dengan name yang didefinisikan dalam characters. Daftar kosong untuk shot lingkungan. |
-| world | studio, park, beach, classroom, market, street, village, mountains |
+| world | studio, park, beach, classroom, market, street, village, mountains, house, bedroom, kitchen, school, highway, city |
+| builder | [World Builder](world-builder.md) untuk enam lokasi baru. |
 | vehicle, time, weather, subtitles | Lihat [aturan kontak dan waktu](katalog.md). |
 | motion, distance | Opsional untuk [gerak dan kontak](physics.md). |
 | camera | wide, push, pull, arc, crane, close. Close dengan dua pemain memakai tampilan lebar. |

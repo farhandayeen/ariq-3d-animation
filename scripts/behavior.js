@@ -1,4 +1,5 @@
 // Copyright 2026 Farhan Ariq Fedayeen • Apache-2.0
+import {indoor} from './worlds.js'
 import * as T from 'three'
 import lib from '../references/behaviors.json'
 const V=(...p)=>new T.Vector3(...p),{sin,cos,PI}=Math
@@ -6,7 +7,7 @@ export const gait=a=>lib.gaits[a.action]
 export const reclining=a=>['sleep','lie'].includes(a?.action)
 export const groundHeight=world=>world==='park'?.0205:['street','village','mountains'].includes(world)?.03:0
 export function umbrella(a,s){
- return a.umbrella??(s.weather==='rain'&&['walk','stroll','march','tiptoe'].includes(a.action)&&['none','phone','flower'].includes(a.prop))
+ return a.umbrella??(!indoor(s)&&s.weather==='rain'&&['walk','stroll','march','tiptoe'].includes(a.action)&&['none','phone','flower'].includes(a.prop))
 }
 export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,limb,hairGroup}){
  const cache=new Map()

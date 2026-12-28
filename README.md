@@ -43,6 +43,14 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## World Builder 1.4.0
+
+Pilih rumah, kamar tidur, dapur, sekolah, jalan raya atau perkotaan dari naskah atau JSON. Sesuaikan warna aksen, tulisan papan dan komposisi kamera per adegan.
+
+![Enam lokasi sebelum dan sesudah karakter masuk](assets/worlds.jpg)
+
+[Panduan World Builder](references/world-builder.md) · [Contoh 12 shot](examples/worlds.json)
+
 ## Gerak dan kontak 1.3
 
 [Unduh paket dan video demo 14 adegan](https://github.com/farhandayeen/ariq-3d-animation/releases/tag/v1.3.0) · [Changelog](CHANGELOG.md)

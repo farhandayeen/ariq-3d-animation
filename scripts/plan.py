@@ -3,7 +3,8 @@ import json,re,subprocess as sp,math,array,sys
 from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
 POSES=json.loads((BASE/'references/poses.json').read_text())
-WORLDS='park beach classroom studio market street village mountains'.split()
+PRESETS=json.loads((BASE/'references/worlds.json').read_text())
+WORLDS='park beach classroom studio market street village mountains'.split()+list(PRESETS)
 CAMERAS='wide push pull arc crane close'.split()
 ACTIONS='idle walk run wave jump nod think talk'.split()
 CAT=json.loads((BASE/'references/catalog.json').read_text())
@@ -66,11 +67,13 @@ def textplan(text):
                 if quote:dialog=quote[1]
             place=choose(part,[('pantai|beach','beach'),('kelas|school|sekolah','classroom'),('pasar|market','market'),('taman|park|kebun','park'),('studio','studio')],place)
             place=choose(desc,[(r'\bdesa\b','village'),('gunung','mountains'),(r'\bjalan(?: raya)?\b','street')],place)
+            place=choose(desc,[(r'\b(kamar tidur|kamar|bedroom)\b','bedroom'),(r'\b(dapur|kitchen)\b','kitchen'),(r'\b(kelas|classroom)\b','classroom'),(r'\b(sekolah|school)\b','school'),(r'\b(jalan raya|highway)\b','highway'),(r'\b(perkotaan|pusat kota|city|di kota)\b','city'),(r'\b(rumah|house)\b','house')],place)
+            if PRESETS.get(place,{}).get('indoor'):desc=re.sub(r'\bkamar tidur\b','kamar',desc,flags=re.I)
             vehicle=choose(desc,[(r'\bmotor(?:cycle)?\b','motorcycle'),('sepeda','bicycle'),(r'\bmobil\b','car'),(r'\bbus\b','bus'),('angkot','angkot')],None)
             weather=choose(desc,[(r'\bhujan\b','rain'),('salju','snow'),('kabut','fog'),('mendung','cloudy')],'clear')
             hour=choose(desc,[('pagi','morning'),('sore','evening'),('malam','night')],'noon')
             roles=[m.group().lower().replace('-','_').replace(' ','_') for m in re.finditer(r'\b(?:kakek|nenek|bapak|ibu|tante|om|adik laki[ -]laki|adik perempuan|bayi)\b',desc,re.I)]
-            names=roles[:2] or [x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan sepeda motor angkot bus mobil hujan desa gunung siang mendung jalan'.split()][:2] or [last]
+            names=roles[:2] or [x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan sepeda motor angkot bus mobil hujan desa gunung siang mendung jalan rumah kamar tidur dapur sekolah raya kota pusat perkotaan house bedroom school kitchen city highway'.split()][:2] or [last]
             last=names[0]
             action=choose(desc,[('lompat|loncat|jump','jump'),('lari|run','run'),('jalan|walk','walk'),('lambai|sapa|wave','wave'),('pikir|bingung|think','think'),('angguk|nod','nod')],'talk' if dialog else 'idle')
             action=choose(desc,[(r'balas|membalas|mengetik','replyWA'),(r'telepon|menelepon|menelpon','call'),(r'\bwa\b|whatsapp','readWA'),(r'(lihat|baca|cek).*?(hp|ponsel|handphone)','readPhone'),('menulis|tulis','write'),('tidur','sleep'),('baring|rebahan','lie'),('duduk','sit'),('ngobrol|berbincang','chat'),('angkat tangan','raise'),('menunjuk','point'),('jinjit','tiptoe'),('berbaris|tegap','march'),('jalan santai','stroll'),('joging|jogging|lari santai','jog'),('sprint|lari cepat','sprint'),('interval','interval')],action)
@@ -87,7 +90,7 @@ def textplan(text):
                     person['action']='idle'
                     if choreography=='handoff':person['prop']='none'
             shots[-1].update(weather=weather,time=hour)
-            if action=='walk' and place=='street' and not re.search('berjalan|walk',desc,re.I):
+            if action=='walk' and place in ('street','highway') and not re.search('berjalan|walk',desc,re.I):
                 for actor in shots[-1]['actors']:actor['action']='talk' if dialog else 'idle'
             if vehicle:
                 rider=shots[-1]['actors'][0]
@@ -181,6 +184,12 @@ def normalize(doc):
             p=a.setdefault('pose',2)
             if isinstance(p,str):a['pose']=next((i+1 for i,row in enumerate(POSES) if row[0].lower()==p.lower()),0)
             check(type(a['pose'])==int and 1<=a['pose']<=24,msg+'pose harus 1–24 atau nama preset')
+        if 'builder' in s:
+            b=s['builder']
+            check(s['world'] in PRESETS and isinstance(b,dict) and set(b)<=set(['sign','accent','overview']),msg+'builder tidak valid')
+            if 'accent' in b:check(re.fullmatch('#[a-fA-F0-9]{6}',str(b['accent'])),msg+'accent perlu warna hex')
+            if 'overview' in b:check(type(b['overview']) is bool,msg+'overview boolean')
+            if 'sign' in b:check(s['world'] in ('city','school','highway') and isinstance(b['sign'],str) and 0<len(b['sign'].strip())<=22,msg+'sign maks. 22 karakter pada city, school atau highway')
         if 'demoLabel' in s:
             check(isinstance(s['demoLabel'],str) and 0<len(s['demoLabel'].strip())<=48,msg+'demoLabel perlu 1–48 karakter')
         if 'motion' in s:

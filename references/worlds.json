@@ -1,0 +1,8 @@
+{
+  "house":{"name":"Rumah","accent":"#137D76","indoor":false},
+  "bedroom":{"name":"Kamar tidur","accent":"#367FA1","indoor":true},
+  "kitchen":{"name":"Dapur","accent":"#278677","indoor":true},
+  "school":{"name":"Sekolah","accent":"#B94439","indoor":false},
+  "highway":{"name":"Jalan raya","accent":"#007969","indoor":false},
+  "city":{"name":"Perkotaan","accent":"#C34539","indoor":false}
+}

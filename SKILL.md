@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # ariq-3d-animation
+
+Untuk latar rumah, kamar tidur, dapur, sekolah, jalan raya dan perkotaan, baca [World Builder](references/world-builder.md). Pertahankan pilihan lokasi eksplisit dan ulangi konfigurasi builder untuk kontinuitas antar-shot.
 
 Kerjakan cerita pengguna sampai MP4 dan pemeriksaan akhir jika pengguna meminta animasi. Jika permintaannya hanya analisis atau rencana, berhenti pada keluaran tersebut. Baca [format](references/format.md) dan [alur lima skill](references/integrasi.md). Gunakan folder skill sebagai direktori perintah. Gunakan direktori proyek baru di luar paket. PATH di bawah adalah jalur proyek yang sama pada semua tahap.
 

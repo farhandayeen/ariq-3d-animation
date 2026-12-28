@@ -58,6 +58,16 @@ class TestPlan(unittest.TestCase):
             with self.assertRaises(ValueError):normalize(d)
         source['shots'][-1]['set'][0]['at'][1]+=1
         with self.assertRaisesRegex(ValueError,'melayang'):normalize(source)
+    def test_world_builder(self):
+        story=json.loads(read('worlds.json'))
+        self.assertEqual(len(normalize(copy.deepcopy(story))['shots']),12)
+        for label,world in zip(['rumah','kamar tidur','dapur','sekolah','jalan raya','perkotaan','kelas','jalan'],['house','bedroom','kitchen','school','highway','city','classroom','street']):
+            shot=normalize(textplan('Nara berdiri di '+label+'.'))['shots'][0]
+            self.assertEqual(shot['world'],world)
+            self.assertNotEqual(shot['actors'][0]['action'],'sleep')
+        for bad in [dict(accent='red'),dict(overview=1),dict(sign='X'),dict(foo=1)]:
+            story['shots'][0]['builder']=bad
+            with self.assertRaises(ValueError):normalize(copy.deepcopy(story))
     def test_examples(self):
         for name,n in [('layang.json',120),('wisuda.json',177)]:
             self.assertEqual(normalize(json.loads(read(name)))['frames'],n)

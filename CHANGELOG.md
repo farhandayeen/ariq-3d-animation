@@ -1,3 +1,9 @@
+# ariq-3d-animation v1.4.0
+
+- Menambah enam lokasi prosedural, pengenalan naskah dan konfigurasi builder pada JSON.
+- Menyelaraskan kamera karakter dan latar baru, membatasi hujan interior pada jendela dan mencegah ranjang ganda saat tidur.
+- Menambahkan contoh 12 shot, pratinjau dan pengujian validasi. Delapan lokasi lama tetap tersedia.
+
 # ariq-3d-animation v1.3.0
 
 - Menambah pilihan motion untuk kontak kaki dan genggaman, perpindahan kendaraan, deteksi tabrakan, transisi pose, ayunan rambut dan pakaian serta interaksi dua karakter.

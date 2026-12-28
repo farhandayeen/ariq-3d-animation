@@ -27,6 +27,7 @@ function shape(parent,color,x,y,z,w,h,d,r){
 scene.add(new T.HemisphereLight(0xfff5ee,0xffcdba,1.68))
 join(scene,new T.DirectionalLight(0xffebd0,2.23),-3,5,4)
 join(scene,new T.DirectionalLight(0x9eeaff,3.45),4,2,-3)
+import {built,indoor,buildWorld} from './worlds.js'
 import {street} from './market.js'
 const doc=window.story
 function decorate(parent,objects=[]){
@@ -157,6 +158,7 @@ document.body.append(screen)
 function scenery(s){
  let world=new T.Scene(),type=s.world
  decorate(world,s.set)
+ if(built(s)){buildWorld(world,s);return world}
  if(type==='market'){street(world);return world}
  let beach=type==='beach',park=type==='park',room=type==='classroom'
  world.background=new T.Color(s.tint|| (beach?0x81dafa:park?0x9adbee:room?0xffdcaa:0x478995))
@@ -221,19 +223,30 @@ window.frame=(f,audit=false)=>{
  if(s.actors.some(a=>['raise','point','write','readWA','replyWA'].includes(a.action))){
   z=Math.max(z,pair?13:8.88*scale);y=pair?1.39:1.39*scale
  }
+ const custom=built(s)
+ if(custom&&!s.motion&&!vehicle&&!close){
+  z=Math.max(z,s.builder?.overview||!actor?14.5:indoor(s)?10.1:11.9)+(mode==='push'?.9*(1-q):mode==='pull'?1.1*q:0)
+  y=indoor(s)?1.74:2.03
+ }
  const rest=reclining(actor),floor=groundHeight(s.world)
  if(rest)angle=0
  function bedCamera(){
   cam.position.set(.53*scale,floor+7.14*scale,3.53*scale)
   cam.lookAt(0,floor+.32*scale,.21*scale);cam.updateMatrixWorld()
  }
- if(s.motion)framing(cam,s,u,scale)
+ function placeCamera(){
+  cam.position.set(z*sin(angle),y+(custom?1.17:.28)+(mode==='crane'?1.75*q:0),z*cos(angle));cam.lookAt(0,y,0);cam.updateMatrixWorld()
+  if(rest)bedCamera()
+  if(s.motion)framing(cam,s,u,scale)
+ }
+ if(custom||s.motion)placeCamera()
  if(current!==s){
- if(world)world.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
+ if(world)world.traverse(o=>{o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()})
  world=scenery(s);current=s
  if(s.motion)registerWorld(s,world)}
  if(!audit){
- if(s.motion){
+ if(s.motion||custom){
+ bg.shot=null
  renderer.render(world,cam);bg.filter='none';bg.drawImage(renderer.domElement,0,0)
  }else if(bg.shot!==s){
  bg.shot=s
@@ -246,13 +259,11 @@ window.frame=(f,audit=false)=>{
  let darken=s.tint||'#18485e'
  ctx.setTransform(W/1080,0,0,W/1080,0,0)
  let zoom=mode==='pull'?1-q:q
- if(rest||s.motion)ctx.drawImage(back,0,0,1080,1920)
+ if(rest||s.motion||custom)ctx.drawImage(back,0,0,1080,1920)
  else ctx.drawImage(back,-40-24*zoom+angle*99,-44-39*zoom,1160+48*zoom,2008+78*zoom)
- if(s.weather==='fog'){ctx.fillStyle='#d8e5ec66';ctx.fillRect(0,0,1080,1920)}
+ if(!indoor(s)&&s.weather==='fog'){ctx.fillStyle='#d8e5ec66';ctx.fillRect(0,0,1080,1920)}
  if(s.tint){ctx.fillStyle=darken+'38';ctx.fillRect(0,0,1080,1920)}
- cam.position.set(z*sin(angle),y+.28+(mode==='crane'?1.75*q:0),z*cos(angle));cam.lookAt(0,y,0);cam.updateMatrixWorld()
- if(rest)bedCamera()
- if(s.motion)framing(cam,s,u,scale)
+ placeCamera()
  }
  const bodies=[]
  cast.forEach(o=>o.root.visible=false)
@@ -296,7 +307,7 @@ window.frame=(f,audit=false)=>{
  if(audit)return true
  renderer.render(scene,cam);ctx.drawImage(renderer.domElement,0,0,1080,1920)
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
- sky(ctx,s,t)
+ sky(ctx,indoor(s)?{...s,weather:"clear"}:s,t)
  chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
  const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
  if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)
