@@ -3,6 +3,16 @@
 - Menambah pilihan motion untuk kontak kaki dan genggaman, perpindahan kendaraan, deteksi tabrakan, transisi pose, ayunan rambut dan pakaian serta interaksi dua karakter.
 - Menambahkan pemeriksaan geometri pada setiap frame motion dan lima sampel visual per shot.
 - Menyertakan examples/physics.json dan examples/interaksi.json. Naskah lama dapat dijalankan tanpa migrasi.
+- Bayangan kontak mengikuti posisi sepatu dan roda pada adegan motion. Kamera bergerak membentuk busur saat dua tokoh berinteraksi.
+- Kolom demoLabel menampilkan nama adegan dan indikator progres sesuai jumlah shot. Hapus kolom ini untuk video tanpa label.
+
+## Instalasi dan demo v1.3.0
+
+Ekstrak ariq-3d-animation-v1.3.0.skill.zip ke direktori skill. Ikuti docs/instalasi.md dan jalankan npm ci serta npm test di dalam folder ariq-3d-animation.
+
+Video ariq-3d-animation-demo-v1.3.0.mp4 memuat 14 adegan dari examples/physics.json. Durasi 24,2 detik, 1080 × 1920, 30 fps, tanpa audio. Panduan gerak tersedia di references/physics.md.
+
+Lisensi Apache-2.0 atas nama Farhan Ariq Fedayeen. Three.js mengikuti MIT dan Anton mengikuti SIL OFL 1.1.
 
 # ariq-3d-animation v1.2.1
 

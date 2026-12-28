@@ -41,6 +41,12 @@ class TestPlan(unittest.TestCase):
     def test_cabin(self):
         for text,field,val in [('Ari naik motor','helmet',True),('Ari naik motor tanpa helm','helmet',False),('Ari duduk di mobil terlihat dari jendela','view','window'),('Ari naik bus eksterior','view','exterior')]:
             self.assertEqual(normalize(textplan(text))['shots'][0]['actors'][0][field],val)
+    def test_demo_labels(self):
+        d=json.loads(read('physics.json'))
+        self.assertEqual(len({s['demoLabel'] for s in d['shots']}),14)
+        for value in ['', '  ', 1, 'a'*49]:
+            d['shots'][0]['demoLabel']=value
+            with self.assertRaisesRegex(ValueError,'demoLabel'):normalize(d)
     def test_physics(self):
         source=json.loads(read('physics.json'))
         self.assertEqual(normalize(source)['frames'],726)

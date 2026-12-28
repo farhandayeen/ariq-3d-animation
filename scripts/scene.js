@@ -279,7 +279,18 @@ window.frame=(f,audit=false)=>{
   }
   continue
  }
- let p=new T.Vector3(model.root.position.x,0,model.root.position.z).project(cam)
+ if(s.motion)model.root.traverseVisible(o=>{
+  if(!o.userData.wheel&&(!o.userData.sole||vehicle))return
+  const pos=o.getWorldPosition(new T.Vector3())
+  const alpha=o.userData.wheel?.74:Math.max(0,.67-(pos.y-floor-.075)*2.6)
+  pos.y=floor;pos.project(cam)
+  ctx.save();ctx.translate((1+pos.x)*540,(1-pos.y)*960)
+  ctx.scale(vehicle?.73:1,.29)
+  const contact=ctx.createRadialGradient(0,0,0,0,0,105)
+  contact.addColorStop(0,'rgba(32,19,35,'+alpha+')');contact.addColorStop(1,'rgba(32,19,35,0)')
+  ctx.fillStyle=contact;ctx.fillRect(-105,-105,210,210);ctx.restore()
+ })
+ let p=new T.Vector3(model.root.position.x,s.motion?floor:0,model.root.position.z).project(cam)
  ctx.save();ctx.translate((1+p.x)*540,(1-p.y)*960);ctx.scale(pair?.72:1,.145)
  let grad=ctx.createRadialGradient(0,0,0,0,0,252);grad.addColorStop(0,'#221b2f99');grad.addColorStop(1,'#221b2f00');ctx.fillStyle=grad;ctx.fillRect(-252,-252,504,504);ctx.restore()}
  if(audit)return true
@@ -296,6 +307,20 @@ window.frame=(f,audit=false)=>{
  let top=1853-lines.length*67
  ctx.fillStyle='#132038e3';ctx.beginPath();ctx.roundRect(53,top-25,974,lines.length*67+42,39);ctx.fill()
  ctx.fillStyle='#fff7d7';lines.forEach((l,i)=>ctx.fillText(l,540,top+46+i*67,914))}
+ if(s.demoLabel){
+ const idx=doc.shots.indexOf(s)
+ ctx.save()
+ ctx.fillStyle='#112233ee';ctx.beginPath();ctx.roundRect(64,1662,952,159,39);ctx.fill()
+ ctx.font='bold 49px sans-serif';ctx.textAlign='left'
+ ctx.fillStyle='#ffcc71';ctx.fillText(String(idx+1).padStart(2,'0'),111,1754)
+ ctx.fillStyle='#fffaf2';ctx.fillText(s.demoLabel,235,1754,728)
+ for(let n=0;n<doc.shots.length;n++){
+  const pitch=854/doc.shots.length,x=113+pitch*n
+  ctx.fillStyle=n<idx?'#ffc763':'#ffffff44';ctx.fillRect(x,1785,pitch*53/61,7)
+  if(n===idx){ctx.fillStyle='#ffc763';ctx.fillRect(x,1785,pitch*53/61*u,7)}
+ }
+ ctx.restore()
+ }
  if(renderer.getContext().getError()!==0)throw Error('WebGL')
  return screen.toDataURL('image/jpeg',.96).split(',')[1]
 }

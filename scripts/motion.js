@@ -91,6 +91,7 @@ function transport(g,type,b,node,model,outside){
  const bar=(a,c,d=.063,k=paint)=>segment(b(g,k,0,0,0,d,1,d,d*.42),V(...a),V(...c))
  for(const s of sides)for(const x of open?[0]:[-.83,.83]){
   const wheel=node(g,x,radius,open?s*.78:s<0&&bus?-1.97:s*.98)
+  wheel.userData.wheel=true
   wheels.push(wheel)
   ring(wheel,ink,0,0,0,radius-(bike?.044:.091),bike?.044:.091).rotation.y=PI/2
   for(let i=0;i<5;i++)b(wheel,steel,0,0,0,.04,.59,bike?.019:.057,.009).rotation.x=i*PI/5

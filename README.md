@@ -45,6 +45,10 @@ Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CL
 
 ## Gerak dan kontak 1.3
 
+[Unduh paket dan video demo 14 adegan](https://github.com/farhandayeen/ariq-3d-animation/releases/tag/v1.3.0) · [Changelog](CHANGELOG.md)
+
+Pada adegan motion, bayangan mengikuti sepatu dan roda. Kamera bergerak dalam busur pendek selama interaksi. Hapus demoLabel dari contoh untuk merender tanpa judul dan indikator progres.
+
 Baca [panduan motion](references/physics.md) untuk pijakan kaki, genggaman dinamis, kendaraan bergerak, tabrakan, peralihan pose, gerak rambut dan pakaian, interaksi dua tokoh, serta pemeriksaan geometri otomatis.
 
 ~~~sh

@@ -45,3 +45,7 @@ Sistem ini menghitung gerak kinematik di lantai datar dengan batas berbentuk kot
 Jalankan plan, qa, periksa gambar dan qa.json, lalu render dengan --reviewed. Browser menghitung setiap frame motion sebelum mengambil gambar. Nilai checked menghitung frame geometri dan done menghitung gambar. Lima waktu sampel per shot baru diperiksa secara visual, termasuk seperempat dan tiga perempat durasi. Hasil QA lama tidak berlaku setelah mengubah naskah, audio atau renderer.
 
 Pemeriksaan otomatis mencakup batas layar model, posisi terhadap lantai, jangkauan sendi, permukaan sepatu, perpotongan kepala dan badan antartokoh, serta hambatan lingkungan. Kursi yang ditinggalkan saat depart boleh keluar dari layar. Jika QA gagal, baca nomor frame dan penyebab dalam qa.json, perbaiki naskah atau geometri dan ulangi QA. Periksa secara manual kontak jari, pandangan, kain, dan teks.
+
+## Tampilan demo
+
+Tambahkan `"demoLabel": "Membawa kardus"` dalam shot untuk menampilkan nomor, judul (1–48 karakter), dan indikator progres per adegan. Hilangkan demoLabel untuk tampilan biasa. Jangan gabungkan dengan caption atau subtitle di bagian bawah. Pada motion, bayangan mengikuti titik kontak roda dan sepatu. Kamera interaksi bergerak dalam busur pendek selama shot.

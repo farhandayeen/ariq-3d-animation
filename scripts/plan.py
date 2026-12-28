@@ -181,6 +181,8 @@ def normalize(doc):
             p=a.setdefault('pose',2)
             if isinstance(p,str):a['pose']=next((i+1 for i,row in enumerate(POSES) if row[0].lower()==p.lower()),0)
             check(type(a['pose'])==int and 1<=a['pose']<=24,msg+'pose harus 1–24 atau nama preset')
+        if 'demoLabel' in s:
+            check(isinstance(s['demoLabel'],str) and 0<len(s['demoLabel'].strip())<=48,msg+'demoLabel perlu 1–48 karakter')
         if 'motion' in s:
             m=s['motion']
             for obj in s.get('set',[]):

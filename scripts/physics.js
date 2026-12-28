@@ -51,7 +51,7 @@ export function framing(cam,s,u,k){
  const pair=paired(s),drive=s.motion==='drive'
  const x=moving(s)?route(s,k).start+travel(s,u,k):0
  const z=(drive?(s.actors[0].vehicle==='bus'?18: ['car','angkot'].includes(s.actors[0].vehicle)?15:10):pair?11.8:s.motion==='depart'?10.2:9.5)*k
- const angle=drive?.51:pair?.08:.46
+ const angle=drive?.51:pair?.24+.35*(smooth(u)-.5):.46
  cam.position.set(x+z*sin(angle),k*(drive?2.48:2.08),z*cos(angle))
  cam.lookAt(x,1.39*k,0);cam.updateMatrixWorld()
 }

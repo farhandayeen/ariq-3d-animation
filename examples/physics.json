@@ -21,7 +21,8 @@
           "prop": "box"
         }
       ],
-      "distance": 2
+      "distance": 2,
+      "demoLabel": "Membawa kardus"
     },
     {
       "duration": 1.6,
@@ -32,7 +33,8 @@
           "name": "Nara",
           "pose": 4
         }
-      ]
+      ],
+      "demoLabel": "Duduk"
     },
     {
       "duration": 1.6,
@@ -43,7 +45,8 @@
           "name": "Nara",
           "pose": 4
         }
-      ]
+      ],
+      "demoLabel": "Berdiri"
     },
     {
       "duration": 1.6,
@@ -55,7 +58,8 @@
           "pose": 4
         }
       ],
-      "distance": 2
+      "distance": 2,
+      "demoLabel": "Berlari"
     },
     {
       "duration": 1.6,
@@ -70,7 +74,8 @@
           "name": "Adi",
           "pose": 4
         }
-      ]
+      ],
+      "demoLabel": "Berjabat tangan"
     },
     {
       "duration": 1.6,
@@ -85,7 +90,8 @@
           "name": "Adi",
           "pose": 4
         }
-      ]
+      ],
+      "demoLabel": "Serah terima kardus"
     },
     {
       "duration": 1.6,
@@ -100,7 +106,8 @@
           "name": "Adi",
           "pose": 4
         }
-      ]
+      ],
+      "demoLabel": "Berpelukan"
     },
     {
       "duration": 1.6,
@@ -113,7 +120,8 @@
           "vehicle": "bicycle"
         }
       ],
-      "distance": 6
+      "distance": 6,
+      "demoLabel": "Sepeda"
     },
     {
       "duration": 1.6,
@@ -126,7 +134,8 @@
           "vehicle": "motorcycle"
         }
       ],
-      "distance": 6
+      "distance": 6,
+      "demoLabel": "Sepeda motor"
     },
     {
       "duration": 1.6,
@@ -140,7 +149,8 @@
           "view": "window"
         }
       ],
-      "distance": 6
+      "distance": 6,
+      "demoLabel": "Mobil"
     },
     {
       "duration": 1.6,
@@ -154,7 +164,8 @@
           "view": "window"
         }
       ],
-      "distance": 6
+      "distance": 6,
+      "demoLabel": "Bus"
     },
     {
       "duration": 1.6,
@@ -168,7 +179,8 @@
           "view": "window"
         }
       ],
-      "distance": 6
+      "distance": 6,
+      "demoLabel": "Angkot"
     },
     {
       "duration": 3,
@@ -179,7 +191,8 @@
           "name": "Nara",
           "pose": 4
         }
-      ]
+      ],
+      "demoLabel": "Bangkit dan berjalan"
     },
     {
       "duration": 2,
@@ -207,7 +220,8 @@
           "color": "#BC6438",
           "grounded": true
         }
-      ]
+      ],
+      "demoLabel": "Berhenti sebelum peti"
     }
   ]
 }
