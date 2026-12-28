@@ -1,6 +1,7 @@
 // Copyright 2026 Farhan Ariq Fedayeen • Apache-2.0
 import * as T from 'three'
 import {groundHeight} from './behavior.js'
+import {advancedRig,sampleMotion} from './advanced.js'
 import {limb,item} from './motion.js'
 const V=(...args)=>new T.Vector3(...args)
 const {sin,cos,PI}=Math
@@ -17,7 +18,7 @@ export function registerWorld(s,world){
  world.traverse(o=>{
   if(!o.isMesh||o.userData.custom)return
   const bounds=new T.Box3().setFromObject(o)
-  if(bounds.max.y>groundHeight(s.world)+.06&&bounds.min.y<3.65&&bounds.min.z<1.15&&bounds.max.z> -1.15)boxes.push(bounds)
+  if(bounds.max.y>groundHeight(s.world)+.06&&bounds.min.y<3.65&&(s.advanced||bounds.min.z<1.15&&bounds.max.z> -1.15))boxes.push(bounds)
  })
  sceneryBoxes.set(s,boxes)
 }
@@ -48,6 +49,12 @@ export function travel(s,u,scale){
  return (end-start)*smooth(s.motion==='depart'?(u-.42)/.58:u)
 }
 export function framing(cam,s,u,k){
+ if(s.advanced){
+  const {x,lateral}=sampleMotion(s,k,u)
+  cam.position.set((x+5.8)*k,2.19*k,(lateral+8.32)*k)
+  cam.lookAt(x*k,groundHeight(s.world)+1.42*k,lateral*k);cam.updateMatrixWorld()
+  return
+ }
  const pair=paired(s),drive=s.motion==='drive'
  const x=moving(s)?route(s,k).start+travel(s,u,k):0
  const z=(drive?(s.actors[0].vehicle==='bus'?18: ['car','angkot'].includes(s.actors[0].vehicle)?15:10):pair?11.8:s.motion==='depart'?10.2:9.5)*k
@@ -55,7 +62,8 @@ export function framing(cam,s,u,k){
  cam.position.set(x+z*sin(angle),k*(drive?2.48:2.08),z*cos(angle))
  cam.lookAt(x,1.39*k,0);cam.updateMatrixWorld()
 }
-export function dynamics({root,torso,neck,arms,legs,hairGroup,blue,skin,box,node}){
+export function dynamics({ch,root,torso,neck,arms,legs,hairGroup,blue,skin,box,node}){
+ let advanced,wasAdvanced=false
  let rig,feet,hands,chair,parcel,hem,scarf,badge,small
  const k=root.scale.x
  function setup(){
@@ -83,6 +91,15 @@ export function dynamics({root,torso,neck,arms,legs,hairGroup,blue,skin,box,node
  return (a,s,u,t,i)=>{
   neck.position.x=0;hairGroup.rotation.set(0,0,0)
   if(rig)rig.visible=false
+  if(wasAdvanced){
+   torso.position.x=0;torso.rotation.z=0
+   if(!s.advanced)advanced(a,s,u,t)
+  }
+  wasAdvanced=!!s.advanced
+  if(s.advanced){
+   advanced??=advancedRig({ch,root,torso,neck,arms,legs,hairGroup,blue,skin,box,node})
+   return advanced(a,s,u,t)
+  }
   if(!s.motion)return
   const mode=s.motion,dir=i?-1:1,duo=paired(s),walk=['walk','run'].includes(mode)
   const depart=mode==='depart',seat=depart||['sitDown','standUp'].includes(mode)

@@ -1,3 +1,10 @@
+# ariq-3d-animation v2.2.0
+
+- Menambah opsi advanced untuk IK empat anggota gerak, pijakan tetap, transisi jalan dan lari, serta perpindahan beban.
+- Menambah gerak sekunder, tiga jenis pegangan dengan ukuran variabel, jalur menghindari properti statis dan enam gaya emosional.
+- Menyesuaikan ruang bebas siku, posisi kardus dalam jangkauan dua lengan, jari dan sepatu.
+- Menyertakan 12 adegan uji dan pemeriksaan otomatis terhadap kontak, pengulangan pose, batas beban dan jalur tertutup.
+
 # ariq-3d-animation v2.1.0
 
 - Menambah tiga kontur kepala, tujuh profil usia, identitas DNA lintas proyek dan generator deterministik.

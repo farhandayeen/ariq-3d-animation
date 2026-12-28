@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # ariq-3d-animation
+
+Untuk satu pemeran berjalan, berlari, berpindah ritme atau membawa benda, baca [Advanced Motion Engine](references/advanced-motion.md). Pilih advanced per shot. Pastikan telapak tidak bergeser dan genggaman tetap tepat saat berbelok. Tinjau QA seluruh shot sebelum render. Pertahankan motion lama saat tidak diminta mengubah gerakan.
 
 Untuk Character Evolution, baca [panduan DNA](references/evolution.md). Gunakan id unik, simpan cast.json lintas episode, dan periksa siluet, aksesori, tangan serta kontak kaki di QA. Pertahankan desain proyek lama kecuali diminta mengubahnya.
 

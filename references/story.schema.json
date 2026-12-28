@@ -633,6 +633,43 @@
               "cloudy"
             ]
           },
+          "advanced": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "to": {
+                "enum": [
+                  "walk",
+                  "run"
+                ]
+              },
+              "emotion": {
+                "enum": [
+                  "calm",
+                  "happy",
+                  "sad",
+                  "afraid",
+                  "angry",
+                  "tired"
+                ]
+              },
+              "load": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.75,
+                "maximum": 1.18
+              },
+              "secondary": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1.5
+              }
+            }
+          },
           "motion": {
             "enum": [
               "walk",

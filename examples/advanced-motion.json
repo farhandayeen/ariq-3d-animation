@@ -1,0 +1,258 @@
+{
+  "title": "Advanced Motion Engine",
+  "quality": "standard",
+  "characters": {
+    "Ari": {
+      "dna": {
+        "id": "ari_01",
+        "ageGroup": "child",
+        "cut": "messyFringe",
+        "outfit": {
+          "top": "tee"
+        }
+      }
+    },
+    "Mia": {
+      "dna": {
+        "id": "mia_01",
+        "ageGroup": "teen",
+        "cut": "braids",
+        "outfit": {
+          "top": "tee"
+        }
+      }
+    }
+  },
+  "shots": [
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "calm",
+        "secondary": 0
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "none",
+          "pose": 2
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Pijakan dan keseimbangan"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "happy",
+        "to": "run"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "none",
+          "pose": 4
+        }
+      ],
+      "distance": 3.4,
+      "demoLabel": "Jalan ke lari"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "run",
+      "advanced": {
+        "emotion": "tired",
+        "to": "walk"
+      },
+      "actors": [
+        {
+          "name": "Mia",
+          "prop": "none",
+          "pose": 9
+        }
+      ],
+      "distance": 3,
+      "demoLabel": "Lari ke jalan"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "happy",
+        "secondary": 1.4
+      },
+      "actors": [
+        {
+          "name": "Mia",
+          "prop": "none",
+          "pose": 4
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Langkah gembira"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "sad"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "none",
+          "pose": 10
+        }
+      ],
+      "distance": 1.45,
+      "demoLabel": "Langkah sedih"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "run",
+      "advanced": {
+        "emotion": "afraid"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "none",
+          "pose": 11
+        }
+      ],
+      "distance": 3.8,
+      "demoLabel": "Lari ketakutan"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "angry"
+      },
+      "actors": [
+        {
+          "name": "Mia",
+          "prop": "none",
+          "pose": 5
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Langkah marah"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "calm",
+        "size": 0.85
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "phone",
+          "pose": 2
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Membawa ponsel"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "happy"
+      },
+      "actors": [
+        {
+          "name": "Mia",
+          "prop": "flower",
+          "pose": 4
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Membawa bunga"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "calm",
+        "size": 0.78,
+        "load": 0.18
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "box",
+          "pose": 2
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Kardus kecil"
+    },
+    {
+      "duration": 2,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "tired",
+        "size": 1.12,
+        "load": 0.91
+      },
+      "actors": [
+        {
+          "name": "Mia",
+          "prop": "box",
+          "pose": 9
+        }
+      ],
+      "distance": 2.1,
+      "demoLabel": "Kardus berat"
+    },
+    {
+      "duration": 4,
+      "world": "studio",
+      "motion": "walk",
+      "advanced": {
+        "emotion": "calm"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "prop": "none",
+          "pose": 2
+        }
+      ],
+      "distance": 6,
+      "demoLabel": "Menghindari rintangan",
+      "set": [
+        {
+          "shape": "box",
+          "at": [
+            0,
+            0.33,
+            0
+          ],
+          "size": [
+            0.47,
+            0.66,
+            0.45
+          ],
+          "color": "#e78535",
+          "grounded": true
+        }
+      ]
+    }
+  ]
+}

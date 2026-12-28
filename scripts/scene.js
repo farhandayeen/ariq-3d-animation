@@ -172,7 +172,7 @@ if(dna)wardrobe(ch,head,hairGroup,torso,arms,shape,hair)
 const flex=profile&&limbs({ch,node,box:shape,arms,legs,skin})
 const animate=behavior({root,torso,head,neck,arms,legs,blue,skin,box:shape,node,hairGroup,limb})
 const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
-const solve=dynamics({root,torso,neck,arms,legs,hairGroup,blue,skin,box:shape,node})
+const solve=dynamics({ch,root,torso,neck,arms,legs,hairGroup,blue,skin,box:shape,node})
 return {root,head,pose(a,s,u,t,i,voice){
  let k=a.pose-1,twice=s.actors.length===2,side=twice?1-i*2:0
  const style=gait(a),rain=s.weather==='rain'
@@ -202,7 +202,7 @@ return {root,head,pose(a,s,u,t,i,voice){
  for(let [key,o] of Object.entries(props))o.visible=key===a.prop
  const outside=a.view==='exterior'||(['car','bus','angkot'].includes(a.vehicle)&&a.view!=='window'&&!s.caption&&a.action!=='talk'&&!doc.subtitles?.some(c=>c.start<s.end&&c.end>s.start))
  torso.visible=!outside
- perform((s.motion&&!a.vehicle)||['readPhone','readWA','replyWA','call'].includes(a.action)?{...a,prop:'none'}:a,t,outside,s.motion?travel(s,u,root.scale.x)/root.scale.x:undefined)
+ perform((s.motion&&!a.vehicle)||['readPhone','readWA','replyWA','call'].includes(a.action)?{...a,prop:'none'}:a,t,outside,s.motion&&!s.advanced?travel(s,u,root.scale.x)/root.scale.x:undefined)
  animate(s.motion?{...a,umbrella:false}:a,s,t,u,side,doc.speech?(cue?.energy?cue.speaker:null):s.speaker)
  if(umbrella(a,s)&&!twice)root.position.x=(.395+.22*(u-.5))*root.scale.x
  if(a.vehicle){

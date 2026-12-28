@@ -218,6 +218,15 @@ def normalize(doc):
             if 'sign' in b:check(s['world'] in ('city','school','highway','warung','minimarket','mosque','hospital','terminal') and isinstance(b['sign'],str) and 0<len(b['sign'].strip())<=22,msg+'sign maks. 22 karakter pada city, school atau highway')
         if 'demoLabel' in s:
             check(isinstance(s['demoLabel'],str) and 0<len(s['demoLabel'].strip())<=48,msg+'demoLabel perlu 1–48 karakter')
+        if 'advanced' in s:
+            cfg=s['advanced']
+            check(s.get('motion') in ('walk','run') and 'living' not in s,msg+'advanced perlu walk/run tanpa living')
+            check(isinstance(cfg,dict) and set(cfg)<=set('to emotion load size secondary'.split()),msg+'opsi advanced')
+            check(cfg.get('to','walk') in ('walk','run'),msg+'tujuan transisi')
+            check(cfg.get('emotion','calm') in ('calm','happy','sad','afraid','angry','tired'),msg+'emosi gerak')
+            for key,lo,hi in [('size',.75,1.18),('load',0,1),('secondary',0,1.5)]:
+                if key in cfg:check(type(cfg[key]) in (int,float) and lo<=cfg[key]<=hi,msg+key)
+            if 'size' in cfg:check(actors and actors[0]['prop']!='none',msg+'size perlu properti')
         if 'motion' in s:
             m=s['motion']
             for obj in s.get('set',[]):

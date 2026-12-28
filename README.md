@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Advanced Motion Engine 2.2.0
+
+Tambahkan `advanced` ke shot walk atau run untuk mengatur perpindahan beban, transisi dan rute di sekitar properti set. [Panduan](references/advanced-motion.md) · [12 contoh](examples/advanced-motion.json) · [Galeri](assets/advanced-motion.jpg)
+
 ## Character Evolution 2.1.0
 
 [Dokumentasi](references/evolution.md) · [Katalog 16 adegan](examples/character-evolution.json) · [Galeri karakter](assets/character-evolution.jpg)

@@ -58,19 +58,27 @@ export function limb(group,color,endColor,r,shoe,box){
  const upper=box(group,color,0,0,0,r,1,r,r*.42)
  const lower=box(group,endColor,0,0,0,r*.91,1,r*.91,r*.42)
  const joint=box(group,endColor,0,0,0,r,r,r,r*.49)
- const tip=shoe?box(group,0xf07839,0,0,0,.219,.15,.354,.064):box(group,endColor,0,0,0,.209,.207,.219,.1)
+ const shoes=group.userData.shoes
+ const palmColor=group.userData.skin??endColor
+ const tip=shoe?box(group,shoes?0xfff3da:0xf07839,0,0,0,shoes?.31:.219,.15,shoes?.46:.354,.064):box(group,palmColor,0,0,0,.209,.207,.219,.1)
+ if(shoe&&shoes){
+  const color={boots:0x88522d,school:0x212335,sneakers:0x296aa9}[shoes]
+  box(tip,color,0,.074,0,.312,.174,.465,.078)
+  if(shoes==='boots')box(tip,color,0,.17,-.042,.303,.197,.326,.074)
+  for(const z of [.095,.146])box(tip,0xfff6dc,0,.162,z,.155,.018,.022,.008)
+ }
  if(shoe)tip.userData.sole=true
- if(!shoe&&group.userData.grip){
+ if(!shoe&&(group.userData.grip||group.userData.freeSide)){
   const node=(p,x,y,z)=>{const o=new T.Group();p.add(o);o.position.set(x,y,z);return o}
-  const side=group.userData.gripSide||(group.userData.grip==="box"?-1:1)
+  const side=group.userData.freeSide||group.userData.gripSide||(group.userData.grip==="box"?-1:1)
   group.userData.gripSide=-side
   const grip=group.userData.grip
   const palm=node(tip,0,0,0)
   if(grip==='box'){
    palm.position.set(side*.019,0,.084)
    palm.rotation.set(-Math.PI/2,0,side*Math.PI/2,'ZXY')
-  }else palm.rotation.z=-side*.69
-  digits(palm,box,node,endColor,side)({box:.62,phone:.82,flower:1.24}[group.userData.grip]??1.07)
+  }else if(grip)palm.rotation.z=-side*.69
+  digits(palm,box,node,palmColor,side)(!grip?.36:({box:.62,phone:.82,flower:1.24}[group.userData.grip]??1.07))
  }
  return (a,b,pole,length)=>{
   const axis=b.clone().sub(a),d=axis.length()
@@ -79,6 +87,7 @@ export function limb(group,color,endColor,r,shoe,box){
   pole.addScaledVector(axis,-axis.dot(pole)).normalize()
   const mid=joint.position.lerpVectors(a,b,.5).addScaledVector(pole,Math.sqrt(length**2-d*d/4))
   segment(upper,a,mid);segment(lower,mid,b);tip.position.copy(b)
+  return tip
  }
 }
 export function item(group,kind,b){
