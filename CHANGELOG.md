@@ -1,3 +1,9 @@
+# ariq-3d-animation v3.0.0
+
+- Menambahkan produce, empat preset, doctor, antrean berurutan dan pemulihan per proyek.
+- Menambahkan dasbor offline, laporan QA gabungan dan pemeriksaan manifest paket melalui check-package.
+- Produce memeriksa geometri seluruh frame. Jalur CLI lama tetap tersedia.
+
 # ariq-3d-animation v2.9.0
 
 - Studio menambahkan pencarian, filter status, persetujuan per adegan, catatan per frame, penanda waktu dan pemutaran ulang adegan.

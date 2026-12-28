@@ -1,5 +1,9 @@
 # ariq-3d-animation
 
+## Studio Produksi Terpadu 3.0.0
+
+Setelah instalasi, jalankan `python3 scripts/ariq.py produce demo --queue examples/production.json` lalu buka `demo/index.html`. [Panduan](references/production.md) · [Contoh antrean](examples/production.json) · [Dasbor](assets/dashboard.jpg)
+
 Buat animasi kartun 3D vertikal dari prompt, dialog, naskah JSON, atau video referensi. Skill ini memakai karakter RONA dan menghasilkan MP4 H.264 **1080 × 1920 pada 30 fps**. Anda bisa mengedit setiap adegan sebelum merender.
 
 ![Ari mencari bintang, Rin menemukannya, lalu Ari melompat gembira di taman](assets/preview.jpg)

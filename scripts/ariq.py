@@ -33,7 +33,10 @@ def samples(doc):
 def main():
     ap=argparse.ArgumentParser(description='ariq-3d-animation')
     sub=ap.add_subparsers(dest='cmd',required=True)
+    from production import register,dispatch
+    register(sub)
     p=sub.add_parser('plan')
+    p.add_argument('--preset',choices=['original','draft','high','signature'],default='original')
     inp=p.add_mutually_exclusive_group(required=True)
     for key in ['prompt','text','json','video','beats']:inp.add_argument('--'+key)
     p.add_argument('--direct',action='store_true',help='Aktifkan arahan otomatis untuk tiap shot')
@@ -47,7 +50,9 @@ def main():
             q.add_argument('--reviewed',action='store_true',required=True)
             q.add_argument('--width',type=int,choices=[180,360,540,720,1080,2160],default=1080)
     p.add_argument('folder',type=Path)
-    args=ap.parse_args();d=args.folder.resolve();cmd=args.cmd
+    args=ap.parse_args()
+    if dispatch(args):return
+    d=args.folder.resolve();cmd=args.cmd
     src=d/'story.json';plan=d/'timeline.json';audio=d/'source.wav';out=d/'film.mp4';stamp=d/'review.sha256'
     if cmd=='plan':
         check(not d.exists() or not any(d.iterdir()),'Pilih folder proyek baru')
@@ -66,6 +71,10 @@ def main():
                     ref=ch.pop('dnaRef')
                     check(isinstance(ref,str) and ref in library and not ch and isinstance(library[ref],dict) and isinstance(library[ref].get('dna'),dict) and library[ref]['dna'].get('id')==ref,'dnaRef tidak sesuai')
                     doc['characters'][name]=library[ref]
+        if args.preset=='signature':doc.setdefault('cinema',{})
+        elif args.preset!='original':
+            doc.pop('cinema',None)
+            doc['quality']=args.preset
         if args.speech:doc.setdefault('audioSync',{})['mode']=args.speech
         if args.ambience:
             check('audioSync' in doc,'--ambience membutuhkan audioSync atau --speech')
