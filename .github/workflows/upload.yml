@@ -1,0 +1,16 @@
+name: Attach World Builder release files
+on:
+  push:
+    branches: [publish-worlds-140]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: gh release upload v1.4.0 CHANGELOG.md ariq-3d-animation-v1.4.0.skill.zip ariq-3d-animation-demo-v1.4.0.mp4
+        env:
+          GH_TOKEN: ${{ github.token }}
