@@ -1,0 +1,510 @@
+{
+  "title": "Ariq • Character Evolution",
+  "quality": "standard",
+  "characters": {
+    "Ari": {
+      "dna": {
+        "id": "ari_01",
+        "ageGroup": "child",
+        "seed": 200,
+        "cut": "messyFringe",
+        "gear": [
+          "backpack",
+          "watch"
+        ],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "schoolUniform",
+          "bottom": "shorts",
+          "shoes": "school"
+        }
+      }
+    },
+    "Mia": {
+      "dna": {
+        "id": "mia_01",
+        "ageGroup": "child",
+        "seed": 201,
+        "cut": "braids",
+        "gear": [],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "schoolUniform",
+          "bottom": "trousers",
+          "shoes": "school"
+        }
+      }
+    },
+    "Rara": {
+      "dna": {
+        "id": "rara_01",
+        "ageGroup": "baby",
+        "seed": 202,
+        "cut": "tuft",
+        "gear": [],
+        "head": {
+          "shape": "round"
+        },
+        "outfit": {
+          "top": "tee",
+          "bottom": "trousers",
+          "shoes": "sneakers"
+        }
+      }
+    },
+    "Dito": {
+      "dna": {
+        "id": "dito_01",
+        "ageGroup": "toddler",
+        "seed": 203,
+        "cut": "coils",
+        "gear": [],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "tee",
+          "bottom": "shorts",
+          "shoes": "sneakers"
+        }
+      }
+    },
+    "Dina": {
+      "dna": {
+        "id": "dina_01",
+        "ageGroup": "teen",
+        "seed": 204,
+        "cut": "layeredBob",
+        "gear": [
+          "glasses"
+        ],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "sweater",
+          "bottom": "trousers",
+          "shoes": "sneakers"
+        }
+      }
+    },
+    "Eka": {
+      "dna": {
+        "id": "eka_01",
+        "ageGroup": "youngAdult",
+        "seed": 205,
+        "cut": "waves",
+        "gear": [
+          "watch"
+        ],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "tee",
+          "bottom": "trousers",
+          "shoes": "sneakers"
+        }
+      }
+    },
+    "Ayah": {
+      "dna": {
+        "id": "ayah_01",
+        "ageGroup": "adult",
+        "seed": 206,
+        "cut": "sidepart",
+        "gear": [
+          "watch"
+        ],
+        "head": {
+          "shape": "square"
+        },
+        "outfit": {
+          "top": "sweater",
+          "bottom": "trousers",
+          "shoes": "boots"
+        }
+      }
+    },
+    "Ibu": {
+      "dna": {
+        "id": "ibu_01",
+        "ageGroup": "adult",
+        "seed": 207,
+        "cut": "bun",
+        "gear": [
+          "hijab"
+        ],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "sweater",
+          "bottom": "trousers",
+          "shoes": "sneakers"
+        }
+      }
+    },
+    "Opa": {
+      "dna": {
+        "id": "opa_01",
+        "ageGroup": "senior",
+        "seed": 208,
+        "cut": "receding",
+        "gear": [
+          "glasses"
+        ],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "tee",
+          "bottom": "trousers",
+          "shoes": "sneakers"
+        }
+      }
+    },
+    "Rio": {
+      "dna": {
+        "id": "rio_01",
+        "ageGroup": "teen",
+        "seed": 209,
+        "cut": "buzz",
+        "gear": [
+          "cap"
+        ],
+        "head": {
+          "shape": "softAngular"
+        },
+        "outfit": {
+          "top": "tee",
+          "bottom": "trousers",
+          "shoes": "sneakers"
+        }
+      }
+    }
+  },
+  "shots": [
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Kontur wajah",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none",
+          "turn": "front"
+        }
+      ],
+      "director": {
+        "size": "close",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Profil samping",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none",
+          "turn": "side"
+        }
+      ],
+      "director": {
+        "size": "close",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 3,
+      "world": "studio",
+      "demoLabel": "Rotasi 360°",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none",
+          "turn": "spin"
+        }
+      ],
+      "director": {
+        "size": "full",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Bayi dan balita",
+      "actors": [
+        {
+          "name": "Rara",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Dito",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Anak laki-laki",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "wave",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "full",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Anak perempuan",
+      "actors": [
+        {
+          "name": "Mia",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "full",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Remaja dan dewasa muda",
+      "actors": [
+        {
+          "name": "Dina",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Eka",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Dewasa",
+      "actors": [
+        {
+          "name": "Ayah",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "full",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Lansia",
+      "actors": [
+        {
+          "name": "Opa",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "medium",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Rambut ikal dan bergelombang",
+      "actors": [
+        {
+          "name": "Dito",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Eka",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Bob berlapis dan kepang",
+      "actors": [
+        {
+          "name": "Dina",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Mia",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "school",
+      "demoLabel": "Seragam sekolah",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Mia",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Hijab dan topi",
+      "actors": [
+        {
+          "name": "Ibu",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Rio",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "studio",
+      "demoLabel": "Genggaman dua tangan",
+      "actors": [
+        {
+          "name": "Eka",
+          "pose": 4,
+          "action": "idle",
+          "prop": "box"
+        }
+      ],
+      "director": {
+        "size": "medium",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "park",
+      "demoLabel": "Keluarga lintas generasi",
+      "actors": [
+        {
+          "name": "Opa",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        },
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "idle",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "two",
+        "move": "static"
+      }
+    },
+    {
+      "duration": 1.3,
+      "world": "park",
+      "demoLabel": "Ari di taman",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4,
+          "action": "wave",
+          "prop": "none"
+        }
+      ],
+      "director": {
+        "size": "full",
+        "move": "static"
+      }
+    }
+  ]
+}

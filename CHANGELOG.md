@@ -1,3 +1,10 @@
+# ariq-3d-animation v2.1.0
+
+- Menambah tiga kontur kepala, tujuh profil usia, identitas DNA lintas proyek dan generator deterministik.
+- Menambah potongan rambut berlapis, pakaian modular, aksesori dan lima jari beruas dengan pose genggaman.
+- Menyertakan katalog 16 adegan, rotasi karakter, galeri, pengujian identitas serta impor --cast.
+- Memperbaiki rambut bagian belakang, genggaman kardus dan komposisi lambaian tangan pada katalog.
+
 # ariq-3d-animation v2.0.0
 
 - Studio Produksi dengan perencanaan beat, pemeriksaan kontinuitas dan storyboard per shot.

@@ -43,6 +43,12 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Character Evolution 2.1.0
+
+[Dokumentasi](references/evolution.md) · [Katalog 16 adegan](examples/character-evolution.json) · [Galeri karakter](assets/character-evolution.jpg)
+
+Simpan pemeran dalam cast.json dan gunakan kembali lewat --cast. Profil DNA menambahkan tujuh usia, kepala dan rambut parametrik, pakaian, aksesori, serta jari beruas.
+
 ## Studio Produksi 2.0.0
 
 Susun [beat dan dialog](examples/studio.json), periksa kontinuitas dan putar storyboard bersuara secara offline. Jalankan `python3 scripts/ariq.py studio PATH` pada proyek hasil plan untuk membuat HTML, SRT dan ZIP proyek tanpa render MP4. Lihat [panduan Studio](references/studio.md).

@@ -60,6 +60,18 @@ export function limb(group,color,endColor,r,shoe,box){
  const joint=box(group,endColor,0,0,0,r,r,r,r*.49)
  const tip=shoe?box(group,0xf07839,0,0,0,.219,.15,.354,.064):box(group,endColor,0,0,0,.209,.207,.219,.1)
  if(shoe)tip.userData.sole=true
+ if(!shoe&&group.userData.grip){
+  const node=(p,x,y,z)=>{const o=new T.Group();p.add(o);o.position.set(x,y,z);return o}
+  const side=group.userData.gripSide||(group.userData.grip==="box"?-1:1)
+  group.userData.gripSide=-side
+  const grip=group.userData.grip
+  const palm=node(tip,0,0,0)
+  if(grip==='box'){
+   palm.position.set(side*.019,0,.084)
+   palm.rotation.set(-Math.PI/2,0,side*Math.PI/2,'ZXY')
+  }else palm.rotation.z=-side*.69
+  digits(palm,box,node,endColor,side)({box:.62,phone:.82,flower:1.24}[group.userData.grip]??1.07)
+ }
  return (a,b,pole,length)=>{
   const axis=b.clone().sub(a),d=axis.length()
   if(d>2*length)throw Error('Target di luar jangkauan')
@@ -180,8 +192,9 @@ function transport(g,type,b,node,model,outside){
   return seat+.0675
  }
 }
+import {age,digits} from './evolution.js'
 export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
- const scale=catalog.family[ch.role]?.[3]||1
+ const scale=ch.dna?age(ch.dna)[0]:catalog.family[ch.role]?.[3]||1
  root.scale.setScalar(scale)
  const cache=new Map()
  return (a,t,outside=false,distance)=>{
@@ -193,6 +206,7 @@ export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
   const key=[kind,a.model,outside].join('/')
   if(!cache.has(key)){
    const group=node(a.vehicle?root:torso)
+   if(ch.dna)group.userData.grip=kind
    const hands=outside?[]:sides.map((_,i)=>i>=2-count&&limb(group,blue,skin,.19,false,box))
    if(a.vehicle){
     const feet=outside?[]:sides.map(()=>limb(group,ink,ink,.188,true,box))

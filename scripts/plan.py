@@ -149,8 +149,12 @@ def normalize(doc):
     check(isinstance(doc,dict) and isinstance(doc.get('shots'),list) and doc['shots'],'shots harus berupa daftar berisi adegan')
     check('quality' not in doc or doc['quality'] in ('draft','standard','high','cinematic'),'quality tidak valid')
     cast=doc.get('characters');check(isinstance(cast,dict) and cast,'characters wajib diisi')
+    import evolution
+    ids=set()
     for name,ch in cast.items():
         check(isinstance(ch,dict) and name.strip() and name not in ('__proto__','constructor','prototype'),'Nama atau karakter tidak valid')
+        check('dnaRef' not in ch,'gunakan --cast saat plan')
+        if 'dna' in ch:evolution.resolve(ch,ids)
         geometry(ch.get('accessories',[]))
         if 'anatomy' in ch:check(ch['anatomy'] in ('soft','balanced','athletic'),'anatomy tidak valid')
         for field in ('hair','skin','shirt','iris'):
@@ -178,6 +182,9 @@ def normalize(doc):
         for a in actors:
             check(isinstance(a,dict) and isinstance(a.get('name'),str) and a['name'] in cast and a['name'] not in names,msg+'nama aktor')
             names.append(a['name'])
+            dna=cast[a['name']].get('dna')
+            if dna and a.get('vehicle'):check(dna['ageGroup'] not in ('baby','toddler'),msg+'usia pengendara')
+            if 'turn' in a:check(dna and a['turn'] in ('front','side','spin') and a.get('action','idle')=='idle' and not a.get('vehicle') and not s.get('motion'),msg+'turn perlu DNA dan idle')
             check(a.setdefault('prop','none') in PROPS and a.setdefault('action','idle') in ACTIONS,msg+'prop/action')
             behavior(a,s,cast,msg)
             if 'vehicle' in a:
@@ -224,7 +231,7 @@ def normalize(doc):
             check(m in MOTIONS,msg+'motion tidak dikenal')
             pair=m in ('hug','handoff','handshake')
             check(len(actors)==(2 if pair else 1),msg+'jumlah pemeran motion')
-            sizes=[CAT['family'][cast[n]['role']][3] if 'role' in cast[n] else 1 for n in names]
+            sizes=[evolution.scale(cast[n]) if 'dna' in cast[n] else CAT['family'][cast[n]['role']][3] if 'role' in cast[n] else 1 for n in names]
             check(max(sizes)==min(sizes),msg+'gunakan dua tokoh berskala sama')
             for a in actors:
                 check(('vehicle' in a)==(m=='drive') and not a.get('umbrella'),msg+'kombinasi kendaraan/payung')

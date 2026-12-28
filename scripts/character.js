@@ -105,37 +105,52 @@ export function proportions(ch){
  return {soft:{head:1.065,waist:1,shoulder:.985},balanced:{head:1,waist:.87,shoulder:1.01},
   athletic:{head:.963,waist:.89,shoulder:1.107}}[ch.anatomy]
 }
-export function limbs({node,box,arms,legs,skin}){
+import {age,digits} from './evolution.js'
+export function limbs({ch={},node,box,arms,legs,skin}){
+ const dna=ch.dna,o=dna?.outfit
+ const pants=o?.top==='schoolUniform'?0xa32339:0x343652
+ const shoes=o?{sneakers:0x296aa9,school:0x212335,boots:0x88522d}[o.shoes]:0xf07839
  const pairs=arms.map((arm,i)=>{
   const d=i?1:-1,leg=legs[i]
   const elbow=node(arm,0,-.293,0),palm=node(elbow,0,-.208,0)
-  box(arm,skin,0,-.253,0,.204,.216,.236,.096)
-  box(elbow,skin,0,-.097,0,.202,.289,.228,.098)
+  if(dna){
+   arm.scale.x=leg.scale.x=age(dna)[2]
+   if(i===0&&dna.gear.includes('watch')){
+    box(elbow,0x282439,0,-.158,0,.224,.062,.244,.029)
+    box(elbow,0x59d6ca,0,-.157,.13,.085,.082,.024,.011)
+   }
+  }
+  const sleeve=o?.top==='sweater'?ch.shirt:skin
+  box(arm,sleeve,0,-.253,0,.204,.216,.236,.096)
+  box(elbow,sleeve,0,-.097,0,.202,.289,.228,.098)
   box(palm,skin,0,-.048,.012,.219,.18,.213,.073)
-  box(palm,skin,-d*.091,-.066,.092,.082,.123,.092,.041).rotation.z=-d*.31
-  const fingers=Array.from({length:4},(_,j)=>{
+  const curl=dna&&digits(palm,box,node,skin,d)
+  if(!dna)box(palm,skin,-d*.091,-.066,.092,.082,.123,.092,.041).rotation.z=-d*.31
+  const fingers=dna?[]:Array.from({length:4},(_,j)=>{
    const joint=node(palm,(j-1.5)*.049,-.106,.021)
    const length=[.096,.113,.105,.084][j]
    box(joint,skin,0,-length/2,0,.047,length,.085,.023)
    return joint
   })
   const knee=node(leg,0,-.425,0),ankle=node(knee,0,-.401,0)
-  box(leg,0x343652,0,-.199,0,.325,.535,.405,.099)
-  box(knee,0x343652,0,-.18,0,.304,.51,.36,.092)
+  box(leg,pants,0,-.199,0,.325,.535,.405,.099)
+  box(knee,o?.bottom==='shorts'?skin:pants,0,-.18,0,.304,.51,.36,.092)
   box(knee,0x40435f,0,-.334,0,.313,.074,.37,.033)
-  box(ankle,0xf07839,0,.003,.039,.344,.211,.531,.085)
+  if(o?.shoes==='boots')box(ankle,shoes,0,.112,0,.331,.189,.39,.061)
+  box(ankle,shoes,0,.003,.039,.344,.211,.531,.085)
   box(ankle,0xfff3da,0,-.07,.042,.359,.096,.547,.039).userData.outsole=true
   box(ankle,0xffc571,d*.167,0,.03,.022,.049,.196,.01).rotation.x=-.24
   for(let j=0;j<2;j++)box(ankle,0xfff6dc,0,.075,.21+j*.048,.15,.027,.021,.01)
-  return {elbow,palm,fingers,knee,ankle,leg,d}
+  return {elbow,palm,fingers,curl,knee,ankle,leg,d}
  })
  return (a,s,u,t,cycle,index)=>{
   const free=!a.vehicle&&!s.motion&&!s.live?.route&&!s.live?.change&&!s.live?.activity&&a.prop==='none'
   const walking=free&&['walk','run'].includes(a.action)
-  for(const {elbow,palm,fingers,knee,ankle,leg,d} of pairs){
+  for(const {elbow,palm,fingers,curl,knee,ankle,leg,d} of pairs){
    const wave=free&&a.action==='wave'&&d===(s.actors.length===2&&index===0?-1:1)
    elbow.rotation.x=wave?-.27:walking?(a.action==='run'?-.91:-.32):free&&a.action==='idle'?-.11:0
    palm.rotation.z=wave?.41*sin(4*PI*u):0
+   curl?.(wave?.05:d===1&&a.prop!=='none'?.96:walking?.79:.31,wave)
    fingers.forEach((joint,j)=>{
     joint.rotation.x=wave?-.09:walking?-.94:-.39
     joint.rotation.z=(j-1.5)*(wave?.173:.019)

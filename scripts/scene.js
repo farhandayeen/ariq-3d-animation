@@ -46,19 +46,26 @@ function decorate(parent,objects=[]){
  }
 }
 import {portrait,articulate,sample,proportions,jaw,limbs} from './character.js'
+import {style as wardrobe,age,radius as headRadius,contour} from './evolution.js'
 function build(ch){
+const dna=ch.dna
 const profile=proportions(ch)
 let dark=ch.hair||0x261e32,blue=ch.shirt||0x239ed2,skin=ch.skin||0xffb178
 let root=node(scene),torso=node(root,0,.94,0),neck=node(torso,0,.873,0),head=node(neck,0,.42,0),arms=[]
-const skull=shape(head,skin,0,0,0,.82,.82,.72,fx?.218:.2)
+const skull=shape(head,skin,0,0,0,.82,.82,.72,dna?headRadius(dna):fx?.218:.2)
 skull.userData.body=true
 if(profile){
- jaw(skull.geometry,ch.anatomy)
+ if(dna)contour(skull.geometry,dna);else jaw(skull.geometry,ch.anatomy)
  head.scale.set(profile.head,profile.head,1)
+ if(dna){
+  const h=age(dna)[1]*profile.head
+  head.scale.set(h,h,1)
+  head.position.y+=.37*(h-1)
+ }
 }
 root.userData.skinColor=new T.Color(skin).getHex()
 const hairGroup=node(head)
-hair(hairGroup,ch,dark,shape)
+if(!dna)hair(hairGroup,ch,dark,shape)
 for(let s of [-1,1]){
  shape(head,skin,s*.412,-.053,.009,.141,.193,.164,.067)
  shape(head,0xf67f56,s*.437,-.055,.074,.066,.094,.043,.021)
@@ -101,11 +108,11 @@ function canvas(w,h){let e=document.createElement('canvas');e.width=w;e.height=h
 const mask=canvas(768,768),c=mask.getContext('2d'),map=new T.CanvasTexture(mask)
 map.colorSpace=T.SRGBColorSpace
 let patch=new T.PlaneGeometry(.702,.694,36,36),a=patch.attributes.position
-const radius=fx?.218:.2
+const radius=dna?headRadius(dna):fx?.218:.2
 for(let i=0;i<a.count;i++){
  let x=Math.max(0,Math.abs(a.getX(i))-(.41-radius)),y=Math.max(0,Math.abs(a.getY(i)-.025)-(.41-radius))
- a.setZ(i,(fx?.363-radius:.163)+Math.sqrt(Math.max(0,(fx?radius*radius:.04)-x*x-y*y)))}
-if(profile)jaw(patch,ch.anatomy,-.025)
+ a.setZ(i,(dna||fx?.363-radius:.163)+Math.sqrt(Math.max(0,(dna||fx?radius*radius:.04)-x*x-y*y)))}
+if(dna)contour(patch,dna,-.025);else if(profile)jaw(patch,ch.anatomy,-.025)
 join(head,new T.Mesh(patch,new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})),0,-.025,0)
 function face(id,u,still,prior,weight,voice,blinkScale,actor){
  let data=poses[id],old=poses[prior],mix=weight,v=i=>old[i]+(data[i]-old[i])*mix
@@ -161,7 +168,8 @@ shape(props.gift,0xce3955,0,0,.04,.36,.34,.34,.035)
 shape(props.gift,0xffda55,0,0,.04,.067,.356,.36,.02)
 join(props.ball,new T.Mesh(new T.SphereGeometry(.202,28,16),new T.MeshStandardMaterial({color:0xfc7333})),0,0,.07)
 let legs=root.children.slice(1,3)
-const flex=profile&&limbs({node,box:shape,arms,legs,skin})
+if(dna)wardrobe(ch,head,hairGroup,torso,arms,shape,hair)
+const flex=profile&&limbs({ch,node,box:shape,arms,legs,skin})
 const animate=behavior({root,torso,head,neck,arms,legs,blue,skin,box:shape,node,hairGroup,limb})
 const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
 const solve=dynamics({root,torso,neck,arms,legs,hairGroup,blue,skin,box:shape,node})
@@ -205,6 +213,10 @@ return {root,head,pose(a,s,u,t,i,voice){
   root.position.y=groundHeight(s.world)-.068*root.scale.y
  }
  solve(a,s,u,t,i)
+ if(dna&&a.turn){
+  root.rotation.y=a.turn==='spin'?2*PI*u:a.turn==='side'?PI/2:0
+  neck.rotation.y=0
+ }
  grip.quaternion.copy(arms[1].quaternion).invert()
 }}
 }
@@ -272,7 +284,7 @@ window.frame=(f,audit=false,probe=false)=>{
  let angle=mode==='arc'?.58*(q-.5):0
  const actor=s.actors[0],vehicle=actor?.vehicle
  if(close&&doc.characters[actor?.name]?.anatomy)z+=.62
- const scale=catalog.family[doc.characters[actor?.name]?.role]?.[3]||1
+ const scale=doc.characters[actor?.name]?.dna?age(doc.characters[actor.name].dna)[0]:catalog.family[doc.characters[actor?.name]?.role]?.[3]||1
  if(vehicle){
   const light=['bicycle','motorcycle'].includes(vehicle)
   if(!light)angle*=.32

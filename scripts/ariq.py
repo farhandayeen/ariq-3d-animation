@@ -33,6 +33,7 @@ def main():
     p.add_argument('--direct',action='store_true',help='Aktifkan arahan otomatis untuk tiap shot')
     p.add_argument('--speech',choices=['tts','source'])
     p.add_argument('--ambience')
+    p.add_argument('--cast',type=Path)
     p.add_argument('--audio');p.add_argument('--srt')
     for key in ['qa','studio','render','verify']:
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
@@ -51,6 +52,14 @@ def main():
             doc=compile_beats(load(Path(args.beats)))
         elif args.json:doc=load(Path(args.json))
         else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
+        if isinstance(doc,dict) and isinstance(doc.get('characters'),dict) and args.cast:
+            library=load(args.cast)
+            check(isinstance(library,dict),'cast harus objek')
+            for name,ch in doc.get('characters',{}).items():
+                if isinstance(ch,dict) and 'dnaRef' in ch:
+                    ref=ch.pop('dnaRef')
+                    check(isinstance(ref,str) and ref in library and not ch and isinstance(library[ref],dict) and isinstance(library[ref].get('dna'),dict) and library[ref]['dna'].get('id')==ref,'dnaRef tidak sesuai')
+                    doc['characters'][name]=library[ref]
         if args.speech:doc.setdefault('audioSync',{})['mode']=args.speech
         if args.ambience:
             check('audioSync' in doc,'--ambience membutuhkan audioSync atau --speech')
@@ -66,6 +75,8 @@ def main():
         normalize(doc)
         for s in doc['shots']:
             del s['start'],s['end']
+        library={ch['dna']['id']:ch for ch in doc['characters'].values() if 'dna' in ch}
+        if library:save(d/'cast.json',library)
         save(src,doc);print(src);return
     doc=normalize(load(src));n=doc['frames']
     if cmd=='studio':
