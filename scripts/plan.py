@@ -3,6 +3,7 @@ import json,re,subprocess as sp,math,array,sys
 from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
 POSES=json.loads((BASE/'references/poses.json').read_text())
+EMOTIONS=json.loads((BASE/'references/emotions.json').read_text())
 PRESETS=json.loads((BASE/'references/worlds.json').read_text())
 WORLDS='park beach classroom studio market street village mountains'.split()+list(PRESETS)
 CAMERAS='wide push pull arc crane close'.split()
@@ -151,7 +152,8 @@ def normalize(doc):
     for name,ch in cast.items():
         check(isinstance(ch,dict) and name.strip() and name not in ('__proto__','constructor','prototype'),'Nama atau karakter tidak valid')
         geometry(ch.get('accessories',[]))
-        for field in ('hair','skin','shirt'):
+        if 'anatomy' in ch:check(ch['anatomy'] in ('soft','balanced','athletic'),'anatomy tidak valid')
+        for field in ('hair','skin','shirt','iris'):
             if field in ch:check(re.fullmatch('#[a-fA-F0-9]{6}',str(ch[field])),field+' harus #RRGGBB')
         if 'role' in ch:
             check(isinstance(ch['role'],str) and ch['role'] in CAT['family'],'role tidak dikenal')
@@ -184,6 +186,20 @@ def normalize(doc):
                 check(a['prop']=='none' and a['action'] in ('idle','nod','talk') and cast[a['name']].get('role')!='bayi',msg+'pengendara harus bebas tangan, duduk, dan bukan bayi')
             if str(a['prop']) in CAT['hands']:
                 check(a['action'] not in ('wave','think'),msg+'tangan sudah dipakai properti')
+            if 'expression' in a:
+                keys=a['expression']
+                check(a['action']!='sleep' and isinstance(keys,list) and 0<len(keys)<=32,msg+'expression perlu 1–32 titik di luar aksi tidur')
+                prev=-1
+                for key in keys:
+                    check(isinstance(key,dict) and set(key)<={'at','emotion','intensity'},msg+'format expression')
+                    at=key.get('at');v=key.get('intensity',1);e=key.get('emotion')
+                    check(type(at) in (int,float) and 0<=at<=1 and at>prev,msg+'at harus naik dari 0 sampai 1')
+                    check(type(v) in (int,float) and 0<=v<=1,msg+'intensity harus 0–1')
+                    if isinstance(e,str) and e not in EMOTIONS:
+                        e=next((j+1 for j,row in enumerate(POSES) if row[0].casefold()==e.casefold()),0)
+                        key['emotion']=e
+                    check((type(e)==int and 1<=e<=24) or (isinstance(e,str) and e in EMOTIONS),msg+'emotion tidak dikenal')
+                    prev=at
             p=a.setdefault('pose',2)
             if isinstance(p,str):a['pose']=next((i+1 for i,row in enumerate(POSES) if row[0].lower()==p.lower()),0)
             check(type(a['pose'])==int and 1<=a['pose']<=24,msg+'pose harus 1–24 atau nama preset')

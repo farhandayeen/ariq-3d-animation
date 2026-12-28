@@ -16,6 +16,9 @@ def montage(paths,file):
 def samples(doc):
     ids={i for s in doc['shots'] for i in (s['start'],(s['start']+s['end'])//2,s['end']-1)}
     for s in doc['shots']:
+        for a in s['actors']:
+            for key in a.get('expression',[]):
+                ids.add(s['start']+round(key['at']*(s['end']-s['start']-1)))
         if s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])

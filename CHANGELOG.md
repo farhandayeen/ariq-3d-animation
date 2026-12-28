@@ -1,3 +1,9 @@
+# ariq-3d-animation v1.7.0
+
+- Menambah tiga profil anatomi opsional, bentuk rahang, siku, jari, lutut dan pergelangan.
+- Menambah 12 ekspresi, transisi bertahap, warna iris, gerak pupil dan kedipan. Semua nomor pose lama tetap berlaku.
+- Menambahkan galeri, naskah 18 adegan, pemeriksaan telapak dan pengujian interpolasi ekspresi.
+
 # ariq-3d-animation v1.6.0
 
 - Menambah enam lokasi, empat peran NPC, lalu lintas bersinyal dan alam bergerak.

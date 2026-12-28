@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # ariq-3d-animation
+
+Untuk karakter baru, baca [Advanced Character](references/character.md). Gunakan anatomy balanced sebagai titik awal dan pilih expression sesuai perubahan emosi. Pertahankan setelan karakter lama jika pengguna tidak meminta perubahan.
 
 Baca [Living World](references/living.md) untuk NPC, lalu lintas, interaksi furnitur, navigasi dan kontinuitas. Pisahkan interaksi per shot. Gunakan kembali id untuk lokasi yang sama.
 

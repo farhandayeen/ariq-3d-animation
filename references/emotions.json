@@ -1,0 +1,14 @@
+{
+  "Netral": {"base":2,"gaze":0,"tilt":0},
+  "Takjub": {"base":3,"eye":1.29,"jaw":19,"spark":1,"brow":-10},
+  "Terharu": {"base":4,"slope":8,"tear":0.84,"cheek":0.69,"smile":10},
+  "Menangis": {"base":7,"tear":1,"jaw":24,"smile":-12,"slope":11,"cheek":0.72},
+  "Kesal": {"base":5,"eye":0.61,"slope":-12,"cheek":0.84,"smile":-7},
+  "Curiga": {"base":15,"eye":0.61,"gaze":-8,"asym":7,"smile":-4,"tilt":-0.11},
+  "Mengedip": {"base":4,"wink":1,"smile":12,"cheek":0.83,"tilt":0.1},
+  "Terbahak": {"base":14,"jaw":34,"width":35,"smile":11,"cheek":0.94,"tilt":0.12},
+  "Takut": {"base":22,"slope":10,"smile":-9,"jaw":16,"sweat":1,"width":24},
+  "Gugup": {"base":12,"sweat":1,"gaze":7,"cheek":0.64,"asym":4},
+  "Mengantuk": {"base":9,"eye":0.28,"jaw":19,"width":11,"tilt":0.17},
+  "Bangga": {"base":6,"smile":11,"width":22,"cheek":0.48,"tilt":-0.08}
+}

@@ -45,10 +45,17 @@ function decorate(parent,objects=[]){
   piece.scale.set(...obj.size);piece.rotation.set(...(obj.rotation||[0,0,0]))
  }
 }
+import {portrait,sample,proportions,jaw,limbs} from './character.js'
 function build(ch){
+const profile=proportions(ch)
 let dark=ch.hair||0x261e32,blue=ch.shirt||0x239ed2,skin=ch.skin||0xffb178
 let root=node(scene),torso=node(root,0,.94,0),neck=node(torso,0,.873,0),head=node(neck,0,.42,0),arms=[]
-shape(head,skin,0,0,0,.82,.82,.72,fx?.218:.2).userData.body=true
+const skull=shape(head,skin,0,0,0,.82,.82,.72,fx?.218:.2)
+skull.userData.body=true
+if(profile){
+ jaw(skull.geometry,ch.anatomy)
+ head.scale.set(profile.head,profile.head,1)
+}
 root.userData.skinColor=new T.Color(skin).getHex()
 const hairGroup=node(head)
 hair(hairGroup,ch,dark,shape)
@@ -57,20 +64,31 @@ for(let s of [-1,1]){
  shape(head,0xf67f56,s*.437,-.055,.074,.066,.094,.043,.021)
 
  let leg=node(root,s*.176,.945,0)
+ if(!profile){
  shape(leg,0x343652,0,.533-.945,0,.329,.89,.407,.078)
  shape(leg,0xf07839,0,.122-.945,.039,.344,.211,.531,.085)
  shape(leg,0xfff3da,0,.049-.945,.042,.359,.096,.547,.039)
  for(let i=0;i<2;i++)shape(leg,0xfff6dc,0,.194-.945,.21+i*.048,.15,.027,.021,.01)
+ }
  let arm=node(torso,s*.378,.681,0);arms.push(arm)
  shape(arm,blue,0,-.075,0,.255,.325,.415,.109)
  shape(arm,0x76e1e4,0,-.196,0,.25,.059,.402,.028)
+ if(!profile){
  shape(arm,skin,0,-.367,0,.215,.345,.279,.106)
  shape(arm,skin,0,-.555,.022,.243,.25,.31,.11)
  shape(arm,skin,-s*.086,-.525,.142,.098,.126,.1,.048)
+ }
 }
 const shirt=shape(torso,blue,0,.367,0,.714,.869,.498,.119)
 shirt.userData.body=true
-if(fx){
+if(profile){
+ const p=shirt.geometry.attributes.position
+ for(let i=0;i<p.count;i++){
+  const h=p.getY(i)/.869+.5
+  p.setX(i,p.getX(i)*(profile.waist+(profile.shoulder-profile.waist)*h))
+ }
+ shirt.geometry.computeVertexNormals()
+}else if(fx){
  const p=shirt.geometry.attributes.position
  for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*(.96+.095*p.getY(i)))
  shirt.geometry.computeVertexNormals()
@@ -87,6 +105,7 @@ const radius=fx?.218:.2
 for(let i=0;i<a.count;i++){
  let x=Math.max(0,Math.abs(a.getX(i))-(.41-radius)),y=Math.max(0,Math.abs(a.getY(i)-.025)-(.41-radius))
  a.setZ(i,(fx?.363-radius:.163)+Math.sqrt(Math.max(0,(fx?radius*radius:.04)-x*x-y*y)))}
+if(profile)jaw(patch,ch.anatomy,-.025)
 join(head,new T.Mesh(patch,new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})),0,-.025,0)
 function face(id,u,still,prior,weight,voice,blinkScale,actor){
  let data=poses[id],old=poses[prior],mix=weight,v=i=>old[i]+(data[i]-old[i])*mix
@@ -123,8 +142,8 @@ if(fx){
  for(const side of [-1,1]){
   const i=side===1?1:0
   shape(head,0xffc18b,side*.448,-.09,.081,.047,.062,.027,.012)
-  for(let j=-1;j<=1;j++)shape(arms[i],skin,j*.062,-.611,.143,.061,.103,.054,.026)
-  shape(root.children[i+1],0xffd27c,side*.167,-.826,.05,.017,.039,.204,.008).rotation.x=-.24
+  if(!profile)for(let j=-1;j<=1;j++)shape(arms[i],skin,j*.062,-.611,.143,.061,.103,.054,.026)
+  if(!profile)shape(root.children[i+1],0xffd27c,side*.167,-.826,.05,.017,.039,.204,.008).rotation.x=-.24
   shape(torso,blue,side*.196,.083,.238,.206,.036,.026,.012).rotation.z=.18*side
  }
 }
@@ -142,6 +161,7 @@ shape(props.gift,0xce3955,0,0,.04,.36,.34,.34,.035)
 shape(props.gift,0xffda55,0,0,.04,.067,.356,.36,.02)
 join(props.ball,new T.Mesh(new T.SphereGeometry(.202,28,16),new T.MeshStandardMaterial({color:0xfc7333})),0,0,.07)
 let legs=root.children.slice(1,3)
+const flex=profile&&limbs({node,box:shape,arms,legs,skin})
 const animate=behavior({root,torso,head,neck,arms,legs,blue,skin,box:shape,node,hairGroup,limb})
 const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
 const solve=dynamics({root,torso,neck,arms,legs,hairGroup,blue,skin,box:shape,node})
@@ -150,10 +170,14 @@ return {root,pose(a,s,u,t,i,voice){
  const style=gait(a),rain=s.weather==='rain'
  let moving=!!style||['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
  let cycle=sin(t*(style?.[0]??(run?(rain?15:13):7))+i+(a.action==='interval'?1.9*sin(t*3):0)),breathe=sin(t*4+i)
- face(k,u,true,k,1,voice,1-.958*Math.exp(-Math.pow(((t+i*.68)%2.46-.64)/.052,2)),a)
+ const expression=(profile||a.expression||ch.iris)&&sample(a,u,t,i)
+ if(expression){
+  portrait(c,expression,voice,t,ch.iris)
+  map.needsUpdate=true
+ }else face(k,u,true,k,1,voice,1-.958*Math.exp(-Math.pow(((t+i*.68)%2.46-.64)/.052,2)),a)
  root.position.set(-side*.72+(!twice&&moving?.49*(u-.5):0),jump*.46+(moving?(style?.[3]??.056)*Math.abs(cycle):0),moving?.64*(u-.5):0)
  root.rotation.y=umbrella(a,s)?-.34:side*.31+(moving&&!twice?(style||rain)?.69:.37:.043*breathe)
- neck.rotation.set((a.action==='nod'?.163*sin(4*PI*u):.035*breathe),side*.135+.044*cos(t*4),poses[k][12]+.041*breathe)
+ neck.rotation.set((a.action==='nod'?.163*sin(4*PI*u):.035*breathe),side*.135+.044*cos(t*4),(expression?.tilt??poses[k][12])+.041*breathe)
  torso.position.z=0;torso.position.y=.94+.012*breathe;torso.rotation.x=style?.[2]??(run?(rain?.254:.164):-jump*.158)
  arms.forEach((arm,n)=>{
  let sign=n*2-1
@@ -172,13 +196,17 @@ return {root,pose(a,s,u,t,i,voice){
   root.rotation.y=(outside||['motorcycle','bicycle'].includes(a.vehicle)) ? .73 : .328
   neck.rotation.y-=.22
  }
+ if(flex?.(a,s,u,t,cycle,i)){
+  root.position.y=groundHeight(s.world)-.068*root.scale.y
+ }
  solve(a,s,u,t,i)
  grip.quaternion.copy(arms[1].quaternion).invert()
 }}
 }
 const cast=new Map(Object.entries(doc.characters).map(([n,ch])=>[n,build(ch)]))
 const screen=document.createElement('canvas');screen.width=W;screen.height=H
-const ctx=screen.getContext('2d'),back=screen.cloneNode(),bg=back.getContext('2d')
+const advancedCast=Object.values(doc.characters).some(ch=>ch.anatomy||ch.iris)||doc.shots.some(s=>s.actors.some(a=>a.expression))
+const ctx=screen.getContext('2d',advancedCast?{willReadFrequently:true}:undefined),back=screen.cloneNode(),bg=back.getContext('2d')
 document.body.append(screen)
 function scenery(s){
  let world=new T.Scene(),type=s.world
@@ -237,6 +265,7 @@ window.frame=(f,audit=false)=>{
  if(close){z=3.96-.27*q;y=2.065}
  let angle=mode==='arc'?.58*(q-.5):0
  const actor=s.actors[0],vehicle=actor?.vehicle
+ if(close&&doc.characters[actor?.name]?.anatomy)z+=.62
  const scale=catalog.family[doc.characters[actor?.name]?.role]?.[3]||1
  if(vehicle){
   const light=['bicycle','motorcycle'].includes(vehicle)
@@ -303,6 +332,14 @@ window.frame=(f,audit=false)=>{
   for(const l of parts)for(const r of bodies)if(l.clone().expandByScalar(-.039).intersectsBox(r))throw Error('Collision: dua karakter')
   bodies.push(...parts)
  }
+ if(audit&&doc.characters[a.name].anatomy&&!s.motion&&!a.vehicle&&!s.live?.route&&a.prop==='none'&&['idle','wave','walk','run'].includes(a.action)){
+  const feet=[]
+  model.root.updateMatrixWorld(true)
+  model.root.traverseVisible(o=>{
+   if(o.userData.outsole)feet.push(new T.Box3().setFromObject(o,true).min.y)
+  })
+  if(feet.length!==2||Math.abs(Math.min(...feet)-floor)>.036)throw Error('Kontak telapak kaki tidak valid')
+ }
  if(audit&&s.live)checkContact(world,model.root,s.live)
  if(audit)continue
  if(rest){
@@ -313,8 +350,19 @@ window.frame=(f,audit=false)=>{
     const p=new T.Vector3(x*(h?.31:.701)*scale,floor+h*scale,z*(h?1.32:1.63)*scale).project(cam)
     ctx.lineTo((1+p.x)*540,(1-p.y)*960)
    }
-   ctx.closePath();ctx.shadowBlur=W*.034;ctx.shadowOffsetX=W*.019;ctx.shadowOffsetY=W*.014
-   ctx.fillStyle='#22173299';ctx.shadowColor='#201529da';ctx.fill();ctx.restore()
+   ctx.closePath()
+   if(advancedCast){
+    // Fixed kernel avoids browser-specific shadow blur caching on random seeks.
+    ctx.fillStyle='#2015290c'
+    for(let j=0;j<24;j++){
+     const r=39*Math.sqrt((j+.5)/24)
+     ctx.save();ctx.translate(17+r*cos(j*2.4),13+r*sin(j*2.4));ctx.fill();ctx.restore()
+    }
+   }else{
+    ctx.shadowBlur=W*.034;ctx.shadowOffsetX=W*.019;ctx.shadowOffsetY=W*.014
+    ctx.shadowColor='#201529da'
+   }
+   ctx.fillStyle='#22173299';ctx.fill();ctx.restore()
   }
   continue
  }

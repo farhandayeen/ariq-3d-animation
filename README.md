@@ -43,6 +43,14 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Advanced Character 1.7.0
+
+Pilih profil tubuh dan atur intensitas emosi pada beberapa titik dalam satu adegan. Naskah lama tetap menggunakan wajah dan anatomi semula.
+
+![Ekspresi dan anatomi RONA](assets/character.jpg)
+
+[Panduan karakter](references/character.md) · [Contoh JSON](examples/character.json)
+
 ## Living World 1.6.0
 
 Tambahkan warga, kendaraan, alam bergerak dan interaksi ke lokasi World Builder. Contoh Kampung Nara mencakup enam lokasi baru serta interaksi di rumah, kamar, dapur dan sekolah.

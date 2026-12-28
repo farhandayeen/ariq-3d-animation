@@ -58,6 +58,19 @@ class TestPlan(unittest.TestCase):
             with self.assertRaises(ValueError):normalize(d)
         source['shots'][-1]['set'][0]['at'][1]+=1
         with self.assertRaisesRegex(ValueError,'melayang'):normalize(source)
+    def test_character(self):
+        doc=json.loads(read('character.json'))
+        self.assertEqual(normalize(copy.deepcopy(doc))['frames'],792)
+        for field,value in [('anatomy','other'),('iris','#fu0000')]:
+            bad=copy.deepcopy(doc)
+            bad['characters']['Nara'][field]=value
+            with self.assertRaises(ValueError):normalize(bad)
+        actor=doc['shots'][0]['actors'][0]
+        for bad in [[],[dict(at=.5,emotion='other')],[dict(at=-1,emotion=4)],[dict(at=.5,emotion=4)]*2,[dict(at=1,intensity=2,emotion=4)]]:
+            actor['expression']=bad
+            with self.assertRaises(ValueError):normalize(copy.deepcopy(doc))
+        actor['expression']=[dict(at=.5,emotion='Senyum ramah')]
+        self.assertEqual(normalize(doc)['shots'][0]['actors'][0]['expression'][0]['emotion'],4)
     def test_living(self):
         doc=json.loads(read('living.json'))
         self.assertEqual(len(normalize(copy.deepcopy(doc))['shots']),18)
