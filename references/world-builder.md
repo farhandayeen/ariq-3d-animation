@@ -27,7 +27,8 @@ Gunakan `classroom` untuk ruang kelas dan `street` untuk jalan lingkungan. Setia
 
 - `builder` opsional, khusus enam lokasi baru. `accent` mengubah warna detail utama dengan format #RRGGBB.
 - `sign` menerima 1–22 karakter untuk sekolah, rambu jalan raya atau toko pusat kota.
-- Tanpa pemain, kamera otomatis memperlihatkan latar lebar. Dengan pemain, gunakan `overview` untuk memperlebar komposisi biasa. Kamera khusus tidur, close-up, kendaraan dan motion memiliki prioritas.
+- Tanpa pemain, kamera otomatis memperlihatkan latar lebar.
+- Kamera mendekat perlahan pada shot tanpa pemain di enam lokasi baru. Tetapkan `"camera": "wide"` untuk tampilan tetap. Dengan pemain, gunakan `overview` untuk memperlebar komposisi biasa. Kamera khusus tidur, close-up, kendaraan dan motion memiliki prioritas.
 - Di kamar dan dapur, hujan muncul sebagai guratan di jendela. Payung otomatis dan efek hujan di depan kamera dinonaktifkan. Saat tidur atau rebahan, kasur aksi menggantikan ranjang dekoratif.
 - Untuk mempertahankan warna dan tulisan saat berganti shot, salin pengaturan builder ke shot berikutnya.
 

@@ -49,7 +49,7 @@ Pilih rumah, kamar tidur, dapur, sekolah, jalan raya atau perkotaan dari naskah 
 
 ![Enam lokasi sebelum dan sesudah karakter masuk](assets/worlds.jpg)
 
-[Panduan World Builder](references/world-builder.md) · [Contoh 12 shot](examples/worlds.json)
+[Rilis dan demo v1.4.0](https://github.com/farhandayeen/ariq-3d-animation/releases/tag/v1.4.0) · [Panduan World Builder](references/world-builder.md) · [Contoh 12 shot](examples/worlds.json)
 
 ## Gerak dan kontak 1.3
 

@@ -164,7 +164,7 @@ def normalize(doc):
         d=s.get('duration');check(type(d) in (float,int) and math.isfinite(d) and d>0,msg+'duration')
         total+=d;s['start']=frames;frames=round(total*30);s['end']=frames
         check(frames>s['start'],msg+'durasi < 1 frame')
-        check(s.setdefault('world','studio') in WORLDS and s.setdefault('camera','wide') in CAMERAS,msg+'world/camera')
+        check(s.setdefault('world','studio') in WORLDS and s.setdefault('camera','push' if s['world'] in PRESETS and s.get('actors')==[] else 'wide') in CAMERAS,msg+'world/camera')
         check(s.get('time','noon') in CAT['times'] and s.get('weather','clear') in CAT['weather'],msg+'time/weather')
         if 'tint'  in s:check(re.fullmatch('#[0-9a-fA-F]{6}',str(s['tint'])),msg+'tint')
         geometry(s.get('set',[]))

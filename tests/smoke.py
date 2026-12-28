@@ -58,6 +58,14 @@ class TestPlan(unittest.TestCase):
             with self.assertRaises(ValueError):normalize(d)
         source['shots'][-1]['set'][0]['at'][1]+=1
         with self.assertRaisesRegex(ValueError,'melayang'):normalize(source)
+    def test_world_camera(self):
+        story=json.loads(read('worlds.json'))
+        shots=normalize(copy.deepcopy(story))['shots']
+        self.assertEqual([s['camera'] for s in shots],['push','wide']*6)
+        story['shots'][0]['camera']='wide'
+        story['shots'][2]={'world':'park','actors':[],'duration':1}
+        shots=normalize(story)['shots']
+        self.assertEqual([shots[i]['camera'] for i in (0,2)],['wide','wide'])
     def test_world_builder(self):
         story=json.loads(read('worlds.json'))
         self.assertEqual(len(normalize(copy.deepcopy(story))['shots']),12)
