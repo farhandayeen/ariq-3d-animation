@@ -1,3 +1,9 @@
+# ariq-3d-animation v1.5.0
+
+- Menambahkan empat preset visual opsional dengan material prosedural, pencahayaan, detail karakter dan lingkungan.
+- Menambahkan pascaproses berbasis kedalaman, cuaca bergerak dan refleksi jalan hujan.
+- Menambahkan pemeriksaan visual, pembanding frame dan dua naskah contoh. Naskah tanpa quality memakai jalur v1.4.0.
+
 # ariq-3d-animation v1.4.0
 
 - Menambah enam lokasi prosedural, pengenalan naskah dan konfigurasi builder pada JSON.

@@ -29,7 +29,12 @@ join(scene,new T.DirectionalLight(0xffebd0,2.23),-3,5,4)
 join(scene,new T.DirectionalLight(0x9eeaff,3.45),4,2,-3)
 import {built,indoor,buildWorld} from './worlds.js'
 import {street} from './market.js'
-const doc=window.story
+import {visuals,weatherFX,validate} from './visual.js'
+const doc=window.story,fx=visuals(renderer,doc,W,H)
+if(fx){
+ const rim=new T.DirectionalLight(0xffd89f,1.7)
+ join(scene,rim,-3,3,-4)
+}
 function decorate(parent,objects=[]){
  for(const obj of objects){
   const geo={box:()=>new T.BoxGeometry(),sphere:()=>new T.SphereGeometry(.5,24,14),cone:()=>new T.ConeGeometry(.5,1,16),cylinder:()=>new T.CylinderGeometry(.5,.5,1,20)}[obj.shape]()
@@ -41,7 +46,8 @@ function decorate(parent,objects=[]){
 function build(ch){
 let dark=ch.hair||0x261e32,blue=ch.shirt||0x239ed2,skin=ch.skin||0xffb178
 let root=node(scene),torso=node(root,0,.94,0),neck=node(torso,0,.873,0),head=node(neck,0,.42,0),arms=[]
-shape(head,skin,0,0,0,.82,.82,.72,.2).userData.body=true
+shape(head,skin,0,0,0,.82,.82,.72,fx?.218:.2).userData.body=true
+root.userData.skinColor=new T.Color(skin).getHex()
 const hairGroup=node(head)
 hair(hairGroup,ch,dark,shape)
 for(let s of [-1,1]){
@@ -60,7 +66,13 @@ for(let s of [-1,1]){
  shape(arm,skin,0,-.555,.022,.243,.25,.31,.11)
  shape(arm,skin,-s*.086,-.525,.142,.098,.126,.1,.048)
 }
-shape(torso,blue,0,.367,0,.714,.869,.498,.119).userData.body=true
+const shirt=shape(torso,blue,0,.367,0,.714,.869,.498,.119)
+shirt.userData.body=true
+if(fx){
+ const p=shirt.geometry.attributes.position
+ for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*(.96+.095*p.getY(i)))
+ shirt.geometry.computeVertexNormals()
+}
 shape(torso,0x126399,0,.751,0,.477,.127,.495,.063)
 shape(torso,skin,0,.816,0,.329,.185,.341,.071)
 shape(torso,0x1979ad,.17,.447,.242,.199,.178,.033,.016)
@@ -69,9 +81,10 @@ function canvas(w,h){let e=document.createElement('canvas');e.width=w;e.height=h
 const mask=canvas(768,768),c=mask.getContext('2d'),map=new T.CanvasTexture(mask)
 map.colorSpace=T.SRGBColorSpace
 let patch=new T.PlaneGeometry(.702,.694,36,36),a=patch.attributes.position
+const radius=fx?.218:.2
 for(let i=0;i<a.count;i++){
- let x=Math.max(0,Math.abs(a.getX(i))-.21),y=Math.max(0,Math.abs(a.getY(i)-.025)-.21)
- a.setZ(i,.163+Math.sqrt(Math.max(0,.04-x*x-y*y)))}
+ let x=Math.max(0,Math.abs(a.getX(i))-(.41-radius)),y=Math.max(0,Math.abs(a.getY(i)-.025)-(.41-radius))
+ a.setZ(i,(fx?.363-radius:.163)+Math.sqrt(Math.max(0,(fx?radius*radius:.04)-x*x-y*y)))}
 join(head,new T.Mesh(patch,new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})),0,-.025,0)
 function face(id,u,still,prior,weight,voice,blinkScale,actor){
  let data=poses[id],old=poses[prior],mix=weight,v=i=>old[i]+(data[i]-old[i])*mix
@@ -90,7 +103,7 @@ function face(id,u,still,prior,weight,voice,blinkScale,actor){
  let h=(wide?26:type==='half'?9:20)*blink,w=wide?21:15
  c.save();oval(x,y,w+1,h+1,cocoa);oval(x,y,w,h,'#fffaf1');c.clip()
  let px=x+v(4)+s*(-1)+(actor.lookAt==='left'?-4:actor.lookAt==='right'?4:0),py=y+(['write','readWA','readPhone','replyWA'].includes(actor.action)?6:0)+(type==='down'?7:type==='up'?-7:0)
- oval(px,py,wide?6:10,wide?9:16,cocoa);oval(px+3,py-6,3.1,3.1,'white');c.restore()
+ oval(px,py,wide?6:10,wide?9:16,cocoa);oval(px+3,py-6,3.1,3.1,'white');if(fx)oval(px-3,py+5,2,2,'#ffe6bf');c.restore()
  if(type==='half')stroke(5,[x-17,y-8],[x+17,y-8])
  }}
  let w=v(8),b=v(10),k=v(11),h=v(9),y=183
@@ -103,6 +116,16 @@ function face(id,u,still,prior,weight,voice,blinkScale,actor){
 }
 decorate(head,ch.accessories)
 if(ch.style==='bun')shape(hairGroup,dark,0,.495,-.22,.469,.403,.452,.19)
+if(fx){
+ hairGroup.traverse(o=>{if(o.isMesh)o.userData.surface='hair'})
+ for(const side of [-1,1]){
+  const i=side===1?1:0
+  shape(head,0xffc18b,side*.448,-.09,.081,.047,.062,.027,.012)
+  for(let j=-1;j<=1;j++)shape(arms[i],skin,j*.062,-.611,.143,.061,.103,.054,.026)
+  shape(root.children[i+1],0xffd27c,side*.167,-.826,.05,.017,.039,.204,.008).rotation.x=-.24
+  shape(torso,blue,side*.196,.083,.238,.206,.036,.026,.012).rotation.z=.18*side
+ }
+}
 let grip=node(arms[1],0,-.55,.217)
 const props={star:node(grip),book:node(grip),gift:node(grip),ball:node(grip)}
 let star=new T.Shape()
@@ -158,7 +181,7 @@ document.body.append(screen)
 function scenery(s){
  let world=new T.Scene(),type=s.world
  decorate(world,s.set)
- if(built(s)){buildWorld(world,s);return world}
+ if(built(s)){buildWorld(world,s,fx?.level);return world}
  if(type==='market'){street(world);return world}
  let beach=type==='beach',park=type==='park',room=type==='classroom'
  world.background=new T.Color(s.tint|| (beach?0x81dafa:park?0x9adbee:room?0xffdcaa:0x478995))
@@ -241,18 +264,19 @@ window.frame=(f,audit=false)=>{
  }
  if(custom||s.motion)placeCamera()
  if(current!==s){
- if(world)world.traverse(o=>{o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()})
- world=scenery(s);current=s
+ if(world)world.traverse(o=>{o.shadow?.dispose();if(!o.material?.map?.userData.shared)o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()})
+ world=scenery(s);current=s;fx?.prepare(world,s)
  if(s.motion)registerWorld(s,world)}
  if(!audit){
  if(s.motion||custom){
  bg.shot=null
- renderer.render(world,cam);bg.filter='none';bg.drawImage(renderer.domElement,0,0)
+ if(fx)fx.background(world,cam,s,t);else renderer.render(world,cam)
+ bg.filter='none';bg.drawImage(renderer.domElement,0,0)
  }else if(bg.shot!==s){
  bg.shot=s
  cam.position.set(0,1.93,pair?9:6);cam.lookAt(0,1.48,0)
  if(rest)bedCamera()
- renderer.render(world,cam)
+ if(fx)fx.background(world,cam,s,t);else renderer.render(world,cam)
  if(rest){bg.filter='none';bg.drawImage(renderer.domElement,0,0)}
  else{bg.filter='blur('+W*(close?.008:.0028)+'px)';bg.drawImage(renderer.domElement,-10,-10,W+20,H+20)}
  }
@@ -290,7 +314,7 @@ window.frame=(f,audit=false)=>{
   }
   continue
  }
- if(s.motion)model.root.traverseVisible(o=>{
+ if(s.motion||fx)model.root.traverseVisible(o=>{
   if(!o.userData.wheel&&(!o.userData.sole||vehicle))return
   const pos=o.getWorldPosition(new T.Vector3())
   const alpha=o.userData.wheel?.74:Math.max(0,.67-(pos.y-floor-.075)*2.6)
@@ -305,9 +329,20 @@ window.frame=(f,audit=false)=>{
  ctx.save();ctx.translate((1+p.x)*540,(1-p.y)*960);ctx.scale(pair?.72:1,.145)
  let grad=ctx.createRadialGradient(0,0,0,0,0,252);grad.addColorStop(0,'#221b2f99');grad.addColorStop(1,'#221b2f00');ctx.fillStyle=grad;ctx.fillRect(-252,-252,504,504);ctx.restore()}
  if(audit)return true
- renderer.render(scene,cam);ctx.drawImage(renderer.domElement,0,0,1080,1920)
+ if(fx){
+  fx.actors(scene,s)
+  weatherFX(ctx,s,t,back)
+  if(window.visualQA)validate(scene,world,cam,s)
+ }
+ renderer.render(scene,cam)
+ if(fx&&s.weather==='rain'&&['city','highway','street'].includes(s.world)){
+  const p=new T.Vector3(0,floor,0).project(cam)
+  ctx.save();ctx.globalAlpha=.21;ctx.translate(0,(1-p.y)*1920);ctx.scale(1,-1)
+  ctx.drawImage(renderer.domElement,0,0,1080,1920);ctx.restore()
+ }
+ ctx.drawImage(renderer.domElement,0,0,1080,1920)
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
- sky(ctx,indoor(s)?{...s,weather:"clear"}:s,t)
+ sky(ctx,indoor(s)?{...s,weather:"clear"}:s,t,fx)
  chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
  const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
  if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)

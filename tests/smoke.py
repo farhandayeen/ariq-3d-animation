@@ -58,6 +58,13 @@ class TestPlan(unittest.TestCase):
             with self.assertRaises(ValueError):normalize(d)
         source['shots'][-1]['set'][0]['at'][1]+=1
         with self.assertRaisesRegex(ValueError,'melayang'):normalize(source)
+    def test_quality(self):
+        doc=json.loads(read('visual.json'))
+        for level in ('draft','standard','high','cinematic'):
+            self.assertEqual(normalize(dict(doc,quality=level))['quality'],level)
+        for bad in (None,'ultra',True,[]):
+            with self.assertRaises(ValueError):normalize(dict(doc,quality=bad))
+        self.assertNotIn('quality',normalize(json.loads(read('worlds.json'))))
     def test_world_camera(self):
         story=json.loads(read('worlds.json'))
         shots=normalize(copy.deepcopy(story))['shots']

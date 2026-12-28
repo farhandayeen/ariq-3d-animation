@@ -1,5 +1,7 @@
 # Kontrak naskah 1.0
 
+Properti opsional `quality` di akar JSON menerima draft, standard, high atau cinematic. Lihat [panduan visual](visual.md).
+
 ## Masukan
 
 - Prompt bebas melalui --prompt. Contoh di examples/prompt.txt. Alat memecah kalimat dan membaca kata kunci aksi dalam bahasa Indonesia dan beberapa kata Inggris. Agen menyempurnakan draf dengan bernalar tentang keseluruhan permintaan.

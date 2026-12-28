@@ -43,6 +43,14 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Visual Enhancement 1.5.0
+
+Tambahkan `"quality": "high"` pada akar JSON untuk mengaktifkan material, pencahayaan dan efek kedalaman. Tanpa quality, naskah lama mempertahankan tampilannya.
+
+![Perbandingan enam lokasi sebelum dan sesudah](assets/visual.jpg)
+
+[Panduan preset](references/visual.md) · [12 adegan cinematic](examples/visual.json) · [Hujan dan kabut](examples/visual-weather.json)
+
 ## World Builder 1.4.0
 
 Pilih rumah, kamar tidur, dapur, sekolah, jalan raya atau perkotaan dari naskah atau JSON. Sesuaikan warna aksen, tulisan papan dan komposisi kamera per adegan.

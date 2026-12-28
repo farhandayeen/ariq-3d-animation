@@ -6,7 +6,7 @@ export const built=s=>Object.hasOwn(worlds,s.world)
 export const indoor=s=>built(s)&&worlds[s.world].indoor
 const {PI,sin,cos}=Math
 const white=0xfff1ce,wood=0x985337,ink=0x25374e,gold=0xffae33,leaf=0x419367
-export function buildWorld(scene,s){
+export function buildWorld(scene,s,level=0){
  const type=s.world,opts=s.builder||{},accent=opts.accent||worlds[type].accent
  const night=s.time==='night',late=s.time==='evening',rain=s.weather==='rain',glass=night?0xffce72:0x71bace
  const sky=night?0x22336a:rain?0x819cb7:late?0xffb47b:0x8bd8f1
@@ -53,7 +53,7 @@ export function buildWorld(scene,s){
  function tree(x,z,k=1){
   cylinder(wood,x,k,z,.097*k,2*k,.15*k)
   shade(x,z,.66*k,.368*k)
-  for(let j=-1;j<=1;j++)orb([leaf,0x6aac4c,0x469551][j+1],x+j*.45*k,(2.5-.414*Math.abs(j))*k,z,.637*k,.789*k,.678*k)
+  for(let j=-1;j<=1;j++)orb([leaf,0x6aac4c,0x469551][j+1],x+j*.45*k,(2.5-.414*Math.abs(j))*k,z,.637*k,.789*k,.678*k).userData.wind=true
  }
  function pane(x,y,z,w,h,frame=white){
   box(frame,x,y,z,w,h,.106,.028)
@@ -74,7 +74,7 @@ export function buildWorld(scene,s){
   for(let j=-4;j<=4;j++){
    const x=j*3.6
    if(night){for(let i=0;i<7;i++)orb(white,x+sin(i*5+j),4+3*cos(i*7+j),-11,.028)}
-   else for(let i=-1;i<=1;i++)orb(white,x+i*.62,5.72+sin(j*5)-.21*Math.abs(i),-10,.806,.465,.62)
+   else for(let i=-1;i<=1;i++)orb(white,x+i*.62,5.72+sin(j*5)-.21*Math.abs(i),-10,.806,.465,.62).userData.cloud=true
   }
  }
  function building(school){
@@ -121,7 +121,7 @@ export function buildWorld(scene,s){
    box(0xa67958,0,.001,i*.52,30,.002,.014)
    for(let j=-3;j<4;j++)box(0xa67958,j*2.1+(i%2)*1.05,.001,i*.52+.26,.016,.002,.51)
   }
-  box(kitchen?0xffe3b3:0x9fc6c2,0,3,-3.82,36,6,.2)
+  box(kitchen?0xffe3b3:0x9fc6c2,0,level?5:3,-3.82,36,level?10:6,.2)
   box(white,0,.138,-3.66,36,.276,.12)
   const wx=kitchen?0:-.84
   pane(wx,2.48,-3.61,1.914,1.834)
@@ -214,6 +214,30 @@ export function buildWorld(scene,s){
    for(let i=-12;i<=12;i++)box(ink,i*1.204,.452,-2.586,.087,.57,.114)
    for(const i of [-1,1])box(ink,i*1.24,1.932,-3.565,.091,3.68,.124)
    sign(opts.sign||'KOTA   ↑',accent,0,3.571,-3.49,2.92,.833)
+  }
+ }
+ if(level>=2){
+  for(const side of [-1,1]){
+   if(type==='school')box(0x745039,side*2.22,.044,-1.38,1.25,.088,1.46,.042)
+   if(type==='house'||type==='school')for(let i=0;i<16;i++){
+    const x=side*((type==='school'?1.67:1.89)+i*.069),z=-1.38+.53*sin(i*8)
+    orb(i%3?leaf:0x9ccc51,x,.112,z,.063,.18,.043).rotation.z=.5*cos(i)
+    if(i%3===0)orb(i%2?gold:0xff6470,x,.254,z,.079)
+    if(i%4===0)orb(0x938476,x,type==='school'?.11:.044,z+.158,.122,.07,.083)
+   }
+   if(type==='highway'||type==='city'){
+    cylinder(wood,side*2.12,2.56,-3.82,.044,5.12)
+    for(let i=0;i<14;i++){
+     const x=(i+.5)*.152
+     box(ink,x*side,4.74+.082*x*x,-3.82,.16,.018,.019).rotation.z=side*.162*x
+    }
+   }
+  }
+  if(type==='bedroom'||type==='kitchen'){
+   const x=type==='bedroom'?1.24:-1.48
+   box(wood,x,3.61,-3.51,1.25,.074,.36)
+   for(let j=0;j<4;j++)box([accent,gold,white,0xcb6654][j],x-.45+j*.129,3.83,-3.48,.118,.353,.18)
+   plant(x+.317,3.65,-3.48,.53)
   }
  }
  clouds()

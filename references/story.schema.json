@@ -3,6 +3,7 @@
   "title": "ariq-3d-animation",
   "type": "object",
   "properties": {
+    "quality": {"enum": ["draft", "standard", "high", "cinematic"]},
     "title": {
       "type": "string"
     },

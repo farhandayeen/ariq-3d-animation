@@ -145,6 +145,7 @@ def geometry(data):
 MOTIONS=['depart','walk','run','sitDown','standUp','handshake','handoff','hug','drive']
 def normalize(doc):
     check(isinstance(doc,dict) and isinstance(doc.get('shots'),list) and doc['shots'],'shots harus berupa daftar berisi adegan')
+    check('quality' not in doc or doc['quality'] in ('draft','standard','high','cinematic'),'quality tidak valid')
     cast=doc.get('characters');check(isinstance(cast,dict) and cast,'characters wajib diisi')
     for name,ch in cast.items():
         check(isinstance(ch,dict) and name.strip() and name not in ('__proto__','constructor','prototype'),'Nama atau karakter tidak valid')

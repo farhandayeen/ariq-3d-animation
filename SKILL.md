@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # ariq-3d-animation
+
+Baca [Visual Enhancement](references/visual.md) untuk kualitas visual. Gunakan high untuk animasi baru kecuali pengguna menentukan pilihan lain. Saat merevisi naskah lama, pertahankan quality yang ada atau biarkan tanpa quality.
 
 Untuk latar rumah, kamar tidur, dapur, sekolah, jalan raya dan perkotaan, baca [World Builder](references/world-builder.md). Pertahankan pilihan lokasi eksplisit dan ulangi konfigurasi builder untuk kontinuitas antar-shot.
 

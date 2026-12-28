@@ -13,7 +13,7 @@ fs.mkdirSync(folder,{recursive:true})
  p.on('pageerror',e=>errors.push(e.message)).on('requestfailed',r=>errors.push(r.url()))
  p.on('console',m=>{if(m.type()==='error'||/fatal|INVALID_|context_lost|failed to compile/i.test(m.text()))errors.push(m.text());else if(m.type()==='warning')warnings.push(m.text())})
  await p.route('**/*',route=>route.abort())
- await p.evaluate(([s,w])=>{window.story=s;window.WIDTH=w},[story,Number(width)])
+ await p.evaluate(([s,w])=>{window.story=s;window.visualQA=true;window.WIDTH=w},[story,Number(width)])
  await p.addScriptTag({path:path.join(__dirname,'../assets/scene.js')})
  if(story.subtitleStyle==='telolet'){
   const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
@@ -28,6 +28,7 @@ fs.mkdirSync(folder,{recursive:true})
  const ids=qa?story.qaFrames:Array.from({length:story.frames},(_,i)=>i)
  for(let i of ids){
  let data=await p.evaluate(f=>window.frame(f),i)
+ if(qa&&story.quality)await p.evaluate(()=>{const c=document.querySelector("canvas"),d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let sum=0,n=0;for(let j=0;j<d.length;j+=68){sum+=.2126*d[j]+.7152*d[j+1]+.0722*d[j+2];n++}if(sum/n<14||sum/n>246)throw Error("Eksposur di luar batas")})
  if(errors.length||!data)throw Error(errors.join('\n')||'Canvas kosong')
  fs.writeFileSync(path.join(folder,String(i).padStart(8,'0')+'.jpg'),Buffer.from(data,'base64'));done++
  }

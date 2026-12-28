@@ -1,7 +1,7 @@
 // Copyright 2026 Farhan Ariq Fedayeen • Apache-2.0
-export function sky(ctx,s,t){
+export function sky(ctx,s,t,fx){
  const wash=color=>{if(color){ctx.fillStyle=color;ctx.fillRect(0,0,1080,1920)}}
- wash({night:'#0a144682',morning:'#fff1b122',evening:'#ea652636'}[s.time])
+ wash({night:fx?'#17205850':'#0a144682',morning:'#fff1b122',evening:'#ea652636'}[s.time])
  wash({rain:'#29456444',cloudy:'#54586c40',fog:'#d8e5ec38'}[s.weather])
  const rain=s.weather==='rain'
  if(!rain&&s.weather!=='snow')return
