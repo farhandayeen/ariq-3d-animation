@@ -1,0 +1,22 @@
+{
+  "done": 30,
+  "checked": 384,
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x16d4001d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x16d4001d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x16d4001d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x16d4001d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "version": "2.8.0",
+  "reverseSeekIdentical": 8,
+  "mp4": false,
+  "studioOffline": true,
+  "webvttCuesVerified": 7,
+  "legacy270": {
+    "samples": 47,
+    "changed": []
+  },
+  "npmAuditVulnerabilities": 0,
+  "cleanBuild": true
+}

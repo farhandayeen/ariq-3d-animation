@@ -1,3 +1,8 @@
+# ariq-3d-animation v2.8.0
+
+- Menambah judul, label nama, lokasi, efek ketik, sorotan kata, warna pembicara dan tata letak yang memperhitungkan letterbox.
+- Studio mengekspor dialog.vtt bersama SRT dan menyertakannya dalam paket proyek.
+
 # ariq-3d-animation v2.7.0
 
 - Menambahkan dissolve, fade warna, wipe, iris, slide, zoom, flash dan letterbox animasi per adegan.

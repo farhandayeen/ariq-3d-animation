@@ -787,6 +787,16 @@
               "city", "warung", "minimarket", "mosque", "hospital", "terminal", "ricefield"
             ]
           },
+          "typography": {
+            "type":"object",
+            "additionalProperties":false,
+            "properties":{
+              "mode":{"enum":["plain","type","highlight"]},
+              "title":{"type":"string","minLength":1,"maxLength":48},
+              "location":{"type":"string","minLength":1,"maxLength":40},
+              "name":{"type":"string","minLength":1,"maxLength":32}
+            }
+          },
           "caption": {
             "type": "string",
             "maxLength": 96
@@ -1118,6 +1128,7 @@
     "needsReview": {
       "type": "boolean"
     },
+    "speakerColors": {"type":"object","additionalProperties":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"}},
     "subtitleStyle": {
       "enum": [
         "classic",
@@ -1134,6 +1145,7 @@
           "text"
         ],
         "properties": {
+          "speaker":{"type":"string"},
           "start": {
             "type": "integer",
             "minimum": 0

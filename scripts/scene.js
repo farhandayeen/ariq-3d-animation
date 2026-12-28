@@ -296,6 +296,7 @@ function scenery(s){
 }
 import {direct,resetLens,prepareCamera} from './director.js'
 let current,world
+import {typography} from './typography.js'
 import {editor} from './edit.js'
 const edit=doc.shots.some(s=>s.transition||s.letterbox)?editor(screen):null
 window.frame=(f,audit=false,probe=false,raw=false)=>{
@@ -500,7 +501,8 @@ window.frame=(f,audit=false,probe=false,raw=false)=>{
  edit?.draw(ctx,s,f)
  chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
  const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
- if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)
+ if(s.typography)typography(ctx,doc,s,f)
+ else if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)
  else if(caption){
  ctx.font='bold 53px sans-serif';ctx.textAlign='center'
  let lines=['']

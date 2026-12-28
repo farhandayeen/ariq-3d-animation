@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "2.7.0"
+  version: "2.8.0"
 ---
 
 # ariq-3d-animation
+Untuk judul, label, lokasi dan subtitle animasi, baca [panduan teks](references/typography.md). Periksa kontras, wajah dan area letterbox. Pertahankan subtitleStyle proyek lama jika tidak diminta mengubah tampilan. Gunakan Studio untuk ekspor WebVTT.
+
 Untuk penyuntingan sinematik, ikuti [panduan transisi](references/edit.md). Pasang transition pada shot masuk setelah shot pertama. Periksa framing letterbox, puncak efek, subtitle dan putar mundur sebelum render. Pertahankan potongan lama jika tidak diminta mengubahnya.
 
 Untuk hujan berlapis, percikan, riak, kabut bergerak, daun, debu, kunang-kunang dan angin, ikuti [panduan efek lingkungan](references/atmosphere.md). Gunakan atmosphere per shot dan periksa kontak dengan lantai. Pertahankan cuaca lama saat merevisi proyek tanpa permintaan efek baru.

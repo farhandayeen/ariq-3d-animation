@@ -1,0 +1,157 @@
+{
+  "title": "Surat dari Mia",
+  "characters": {
+    "Ari": {
+      "dna": {
+        "id": "ari_01",
+        "ageGroup": "child",
+        "cut": "messyFringe",
+        "gear": [
+          "backpack",
+          "watch"
+        ],
+        "outfit": {
+          "top": "schoolUniform",
+          "bottom": "shorts",
+          "shoes": "school"
+        }
+      },
+      "skin": "#F5AD78"
+    },
+    "Mia": {
+      "dna": {
+        "id": "mia_01",
+        "cut": "braids",
+        "gear": [
+          "glasses"
+        ]
+      },
+      "shirt": "#148E86"
+    }
+  },
+  "shots": [
+    {
+      "duration": 1.6,
+      "world": "village",
+      "actors": [],
+      "caption": "",
+      "typography": {
+        "title": "Surat dari Mia"
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "caption": "Ada surat untukku?",
+      "typography": {
+        "name": "Ari"
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "house",
+      "actors": [
+        {
+          "name": "Mia",
+          "pose": 4
+        }
+      ],
+      "caption": "Coba lihat di depan pintu.",
+      "typography": {
+        "location": "Rumah Mia"
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "house",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "caption": "Untuk Ari, sahabatku...",
+      "typography": {
+        "mode": "type"
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Mia",
+          "pose": 4
+        }
+      ],
+      "caption": "Ikuti jejak daun kuning.",
+      "typography": {
+        "mode": "highlight"
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "caption": "Aku tahu tempatnya!",
+      "typography": {
+        "name": "Ari",
+        "mode": "highlight"
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "city",
+      "actors": [
+        {
+          "name": "Mia",
+          "pose": 4
+        }
+      ],
+      "caption": "Di dekat halte, ada kejutan kecil yang sudah lama ingin kutunjukkan padamu.",
+      "typography": {
+        "name": "Mia",
+        "mode": "highlight",
+        "location": "Halte Merdeka"
+      },
+      "letterbox": {
+        "height": 0.08,
+        "frames": 8
+      }
+    },
+    {
+      "duration": 1.6,
+      "world": "park",
+      "actors": [
+        {
+          "name": "Ari",
+          "pose": 4
+        }
+      ],
+      "caption": "Terima kasih, Mia!",
+      "typography": {
+        "name": "Ari",
+        "mode": "highlight"
+      },
+      "transition": {
+        "type": "wipe",
+        "frames": 13
+      }
+    }
+  ],
+  "speakerColors": {
+    "Ari": "#ffcc61",
+    "Mia": "#74edda"
+  }
+}

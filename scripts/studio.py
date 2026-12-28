@@ -17,6 +17,14 @@ def captions(doc):
     return ''.join(f"{i}\n{timestamp(c['start'])} --> {timestamp(c['end'])}\n{c['text']}\n\n"
                    for i,c in enumerate(cues,1))
 
+def webvtt(doc):
+    from html import escape
+    cues=doc.get('subtitles')
+    if cues is None:
+        cues=[dict(start=s['start'],end=s['end'],text=s['caption']) for s in doc['shots'] if s['caption'].strip()]
+    def stamp(f):return timestamp(f).replace(',','.')
+    return 'WEBVTT\n\n'+''.join(f"{stamp(c['start'])} --> {stamp(c['end'])}\n{escape(' '.join(c['text'].split()),quote=False)}\n\n" for c in cues)
+
 def breakdown(doc):
     rows=[];notes=[];previous={}
     for i,s in enumerate(doc['shots'],1):
@@ -63,6 +71,7 @@ def publish(d):
         (stage/'studio.html').write_text(html,encoding='utf8')
         save(stage/'storyboard.json',board)
         (stage/'dialog.srt').write_text(captions(doc),encoding='utf8')
+        (stage/'dialog.vtt').write_text(webvtt(doc),encoding='utf8')
         names=['story.json','timeline.json','qa.json','review.sha256']
         if any('worldPro' in s for s in doc['shots']):names.append('world-state.json')
         if 'audioSync' in doc:names+=['audio-report.json','mix.wav','dialogue.wav']
@@ -75,7 +84,7 @@ def publish(d):
         with zipfile.ZipFile(stage/'project.zip','w') as z:
             for p in files+[stage/'manifest.json']:
                 z.writestr(zipfile.ZipInfo(p.name),p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
-        for name in ('studio.html','storyboard.json','dialog.srt','project.zip'):
+        for name in ('studio.html','storyboard.json','dialog.srt','dialog.vtt','project.zip'):
             (stage/name).replace(d/name)
     print(d/'studio.html',d/'project.zip')
 

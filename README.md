@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Teks dan subtitle 2.8.0
+
+Aktifkan `typography` per shot. Studio mengekspor dialog WebVTT dan SRT. [Panduan](references/typography.md) · [Contoh](examples/typography.json) · [Galeri](assets/typography.jpg)
+
 ## Penyuntingan sinematik 2.7.0
 
 Gunakan tujuh transisi dan letterbox animasi per shot. [Panduan](references/edit.md) · [Contoh JSON](examples/edit.json) · [Galeri](assets/edit.jpg)

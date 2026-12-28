@@ -159,6 +159,8 @@ def normalize(doc):
             if k in opts:check(type(opts[k]) in (float,int) and lo<=opts[k]<=hi,'cinema '+k)
     check('quality' not in doc or doc['quality'] in ('draft','standard','high','cinematic'),'quality tidak valid')
     cast=doc.get('characters');check(isinstance(cast,dict) and cast,'characters wajib diisi')
+    colors=doc.get('speakerColors',{})
+    check(isinstance(colors,dict) and all(k in cast and isinstance(v,str) and re.fullmatch('#[0-9a-fA-F]{6}',v) for k,v in colors.items()),'speakerColors tidak valid')
     import evolution
     ids=set()
     for name,ch in cast.items():
@@ -183,6 +185,12 @@ def normalize(doc):
         d=s.get('duration');check(type(d) in (float,int) and math.isfinite(d) and d>0,msg+'duration')
         total+=d;s['start']=frames;frames=round(total*30);s['end']=frames
         check(frames>s['start'],msg+'durasi < 1 frame')
+        if 'typography' in s:
+            opt=s['typography']
+            check(isinstance(opt,dict) and set(opt)<=set('title location name mode'.split()),msg+'typography')
+            check(opt.get('mode','plain') in ('plain','type','highlight'),msg+'typography.mode')
+            for key,limit in [('title',48),('name',32),('location',40)]:
+                if key in opt:check(isinstance(opt[key],str) and opt[key].strip() and len(opt[key])<=limit,msg+'typography.'+key)
         length=frames-s['start']
         for key in ('transition','letterbox'):
             if key not in s:continue
@@ -314,6 +322,8 @@ def normalize(doc):
         last=0
         for cue in doc['subtitles']:
             check(isinstance(cue,dict) and all(type(cue.get(k))==int for k in ('start','end')) and last<=cue['start']<cue['end']<=frames and isinstance(cue.get('text'),str) and 0<len(cue['text'].strip())<=96,'Subtitle tidak valid, tumpang tindih atau di luar durasi')
+            if 'speaker' in cue and any(x.get('typography') is not None for x in doc['shots']):
+                check(isinstance(cue['speaker'],str) and cue['speaker'] in cast,'subtitle speaker')
             last=cue['end']
     if any('worldPro' in s or 'siteState' in s for s in doc['shots']):
         from worldpro import resolve
