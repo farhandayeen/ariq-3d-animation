@@ -1,0 +1,24 @@
+{
+ "places":{
+  "rumah":["RUMAH KITA","#237D79","home"],
+  "sekolah":["SD NUSANTARA","#BD4933","school"],
+  "kantin":["KANTIN SEKOLAH","#D45B35","food"],
+  "perpustakaan":["TAMAN BACA","#5265A0","books"],
+  "warteg":["WARTEG IBU SARI","#198668","food"],
+  "bakso":["BAKSO MAS ARI","#BB4334","food"],
+  "kelontong":["TOKO MAKMUR","#D17429","shop"],
+  "puskesmas":["PUSKESMAS","#168E95","clinic"],
+  "polsek":["POLSEK","#354966","office"],
+  "musala":["MUSALA","#197755","prayer"],
+  "stasiun":["STASIUN KOTA","#254A87","station"],
+  "halte":["HALTE MERDEKA","#186A95","road"],
+  "spbu":["SPBU","#C23436","fuel"],
+  "simpang":["JL. MERDEKA","#177B63","road"],
+  "kompleks":["GRAHA ASRI","#257973","road"],
+  "sawah":["DESA SUKAMAJU","#588438","field"],
+  "sungai":["KALI ASRI","#247B91","river"],
+  "taman":["TAMAN CERIA","#AA543E","play"]
+ },
+ "rooms":["living","bath","garage","class","books","shop","food","clinic","office","prayer","station"],
+ "vehicles":["sedan","mpv","pickup","angkot","schoolBus","coach","truck","ambulance","bajaj","becak","scooter","sport","bebek","bike","kidsBike"]
+}

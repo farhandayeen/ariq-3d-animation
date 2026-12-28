@@ -27,6 +27,7 @@ function shape(parent,color,x,y,z,w,h,d,r){
 scene.add(new T.HemisphereLight(0xfff5ee,0xffcdba,1.68))
 join(scene,new T.DirectionalLight(0xffebd0,2.23),-3,5,4)
 join(scene,new T.DirectionalLight(0x9eeaff,3.45),4,2,-3)
+import {stateAt} from './worldpro.js'
 import {built,indoor,buildWorld} from './worlds.js'
 import {street} from './market.js'
 import {visuals,weatherFX,validate} from './visual.js'
@@ -317,6 +318,10 @@ window.frame=(f,audit=false,probe=false)=>{
  if(custom&&!s.motion&&!vehicle&&!close){
   z=Math.max(z,s.builder?.overview||!actor?14.5:indoor(s)?10.1:11.9)+(mode==='push'?.9*(1-q):mode==='pull'?1.1*q:0)
   y=indoor(s)?1.74:2.03
+  if(s.siteState&&!actor&&!indoor(s)){
+   z+=3.5*(s.siteState.floors-1)
+   y=2.18+1.05*(s.siteState.floors-1)
+  }
  }
  const rest=reclining(actor),floor=groundHeight(s.world)
  if(rest)angle=0
@@ -446,7 +451,7 @@ window.frame=(f,audit=false,probe=false)=>{
  if(audit)return true
  if(fx){
   fx.actors(scene,s)
-  weatherFX(ctx,s,t,back)
+  if(!s.siteState)weatherFX(ctx,s,t,back)
   if(window.visualQA)validate(scene,world,cam,s)
  }
  renderer.render(scene,cam)
@@ -457,7 +462,21 @@ window.frame=(f,audit=false,probe=false)=>{
  }
  ctx.drawImage(renderer.domElement,0,0,1080,1920)
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
- sky(ctx,indoor(s)?{...s,weather:"clear"}:s,t,fx)
+ if(s.siteState&&!indoor(s)){
+  const v=stateAt(s.siteState,u)
+  sky(ctx,{...s,weather:['rain','clear'].includes(s.weather)?'clear':s.weather},t,fx)
+  if(v.rain>0){
+   ctx.save();ctx.globalAlpha=v.rain
+   ctx.fillStyle='#29456444';ctx.fillRect(0,0,1080,1920)
+   ctx.strokeStyle='#e4f6ffad';ctx.lineWidth=2;ctx.beginPath()
+   for(let i=0;i<220*v.rain;i++){
+    const y=(i*743+t*1260+i*i)%1980-30
+    const x=(i*317+2000+v.wind*y*.28)%1080
+    ctx.moveTo(x,y);ctx.lineTo(x+7*v.wind,y+25)
+   }
+   ctx.stroke();ctx.restore()
+  }
+ }else sky(ctx,indoor(s)?{...s,weather:"clear"}:s,t,fx)
  chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
  const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
  if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)

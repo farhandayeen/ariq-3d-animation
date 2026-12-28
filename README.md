@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## World Builder Pro 2.4.0
+
+Bangun lokasi Indonesia dengan 18 preset, 11 pilihan interior dan 15 model lalu lintas latar. Simpan keadaan setiap lokasi sepanjang cerita. [Panduan](references/world-pro.md) · [Demo 24 adegan](examples/world-pro.json) · [Galeri](assets/world-pro.jpg)
+
 ## Facial Intelligence 2.3.0
 
 Aktifkan `"facial": {}` per aktor untuk gerakan wajah 3D, kombinasi emosi, kedipan, arah mata dan reaksi dialog. [Galeri 48 ekspresi](assets/facial.jpg) · [Panduan](references/facial.md) · [Dialog dua karakter](examples/facial-dialogue.json)

@@ -3,12 +3,13 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {populate,district,places} from './living.js'
 import worlds from '../references/worlds.json'
-export const built=s=>Object.hasOwn(worlds,s.world)
-export const indoor=s=>built(s)&&worlds[s.world].indoor
+import {buildPro} from './worldpro.js'
+export const built=s=>!!s.siteState||Object.hasOwn(worlds,s.world)
+export const indoor=s=>s.siteState?s.siteState.view!=="outside":built(s)&&worlds[s.world].indoor
 const {PI,sin,cos}=Math
 const white=0xfff1ce,wood=0x985337,ink=0x25374e,gold=0xffae33,leaf=0x419367
 export function buildWorld(scene,s,level=0){
- const type=s.world,opts=s.builder||{},accent=opts.accent||worlds[type].accent
+ const type=s.world,opts=s.builder||{},accent=s.siteState?.accent||opts.accent||worlds[type].accent
  const night=s.time==='night',late=s.time==='evening',rain=s.weather==='rain',glass=night?0xffce72:0x71bace
  const sky=night?0x22336a:rain?0x819cb7:late?0xffb47b:0x8bd8f1
  scene.background=new T.Color(sky)
@@ -220,6 +221,11 @@ export function buildWorld(scene,s,level=0){
    for(const i of [-1,1])box(ink,i*1.24,1.932,-3.565,.091,3.68,.124)
    sign(opts.sign||'KOTA   ↑',accent,0,3.571,-3.49,2.92,.833)
   }
+ }
+ if(s.siteState){
+  if(!indoor(s))clouds()
+  buildPro(scene,s,{box,orb,cylinder,sign,tree,plant,pane,shade})
+  return
  }
  if(level>=2){
   for(const side of [-1,1]){

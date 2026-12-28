@@ -593,6 +593,130 @@
               "props": {"type":"object","propertyNames":{"enum":["plant","crate"]},"additionalProperties":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}}
             }
           },
+          "worldPro": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,48}$"
+              },
+              "place": {
+                "enum": [
+                  "rumah",
+                  "sekolah",
+                  "kantin",
+                  "perpustakaan",
+                  "warteg",
+                  "bakso",
+                  "kelontong",
+                  "puskesmas",
+                  "polsek",
+                  "musala",
+                  "stasiun",
+                  "halte",
+                  "spbu",
+                  "simpang",
+                  "kompleks",
+                  "sawah",
+                  "sungai",
+                  "taman"
+                ]
+              },
+              "view": {
+                "enum": [
+                  "outside",
+                  "living",
+                  "bath",
+                  "garage",
+                  "class",
+                  "books",
+                  "shop",
+                  "food",
+                  "clinic",
+                  "office",
+                  "prayer",
+                  "station"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "floors": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "roof": {
+                "enum": [
+                  "tile",
+                  "flat"
+                ]
+              },
+              "sign": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 22
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "traffic": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "enum": [
+                    "sedan",
+                    "mpv",
+                    "pickup",
+                    "angkot",
+                    "schoolBus",
+                    "coach",
+                    "truck",
+                    "ambulance",
+                    "bajaj",
+                    "becak",
+                    "scooter",
+                    "sport",
+                    "bebek",
+                    "bike",
+                    "kidsBike"
+                  ]
+                }
+              },
+              "wind": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "rain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "reset": {
+                "type": "boolean"
+              },
+              "door": {
+                "type": "boolean"
+              },
+              "fan": {
+                "type": "boolean"
+              },
+              "lamp": {
+                "type": "boolean"
+              },
+              "awning": {
+                "type": "boolean"
+              }
+            }
+          },
           "world": {
             "enum": [
               "park",

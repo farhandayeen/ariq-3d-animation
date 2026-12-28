@@ -1,3 +1,10 @@
+# ariq-3d-animation v2.4.0
+
+- World Builder Pro menambah bangunan modular, perpindahan luar dan dalam melalui potongan kamera, blok kota deterministik dan 18 preset Indonesia.
+- Menambah 15 model kendaraan latar, siklus lampu lalu lintas, perubahan angin dan hujan, serta animasi pintu, lampu, kipas dan kanopi.
+- Menyimpan keadaan per ID lokasi di world-state.json dan menyertakannya di paket Studio. Label Studio menampilkan tempat dan ruangan.
+- Memperbaiki sudut kipas saat melambat, kontak roda dengan jalan, posisi bendera dan keterbacaan papan kelas.
+
 # ariq-3d-animation v2.3.0
 
 - Menambah deformasi wajah 3D, pencampuran emosi, ekspresi mikro dan pengaturan intensitas komedi.

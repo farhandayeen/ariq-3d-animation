@@ -36,7 +36,7 @@ def breakdown(doc):
                         if old!=new:notes.append(dict(shot=i,actor=name,change=field,old=old,new=new))
         previous=actors
         lens=s.get('lens',{})
-        rows.append(dict(shot=i,start=s['start'],end=s['end'],world=s['world'],
+        rows.append(dict(shot=i,start=s['start'],end=s['end'],world=(s['siteState']['place']+' / '+s['siteState']['view']) if 'siteState' in s else s['world'],
             move=lens.get('move',s['camera']),size=lens.get('size',''),
             beat=lens.get('beat',s.get('direction','')),actions={k:a['action'] for k,a in actors.items()},
             frames=[f for f in doc['qaFrames'] if s['start']<=f<s['end']]))
@@ -64,12 +64,13 @@ def publish(d):
         save(stage/'storyboard.json',board)
         (stage/'dialog.srt').write_text(captions(doc),encoding='utf8')
         names=['story.json','timeline.json','qa.json','review.sha256']
+        if any('worldPro' in s for s in doc['shots']):names.append('world-state.json')
         if 'audioSync' in doc:names+=['audio-report.json','mix.wav','dialogue.wav']
         if any('lens' in s for s in doc['shots']):names.append('shotlist.json')
         names+=[x for x in ('source.wav','transcript.srt','ambience.wav') if (d/x).is_file()]
         for name in names:shutil.copyfile(d/name,stage/name)
         files=sorted(stage.iterdir())
-        save(stage/'manifest.json',dict(version='2.0.0',sha256={
+        save(stage/'manifest.json',dict(version=json.loads((BASE/'package.json').read_text())['version'],sha256={
             p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}))
         with zipfile.ZipFile(stage/'project.zip','w') as z:
             for p in files+[stage/'manifest.json']:

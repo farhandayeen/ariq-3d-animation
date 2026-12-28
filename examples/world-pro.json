@@ -1,0 +1,347 @@
+{
+  "title": "Jelajah Nusantara",
+  "quality": "standard",
+  "characters": {
+    "Ari": {
+      "dna": {
+        "id": "ari_01",
+        "cut": "messyFringe"
+      }
+    }
+  },
+  "shots": [
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "home",
+        "door": true,
+        "awning": true,
+        "place": "rumah"
+      },
+      "actors": [],
+      "demoLabel": "Rumah • pintu terbuka",
+      "time": "morning"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "home",
+        "view": "living",
+        "lamp": true,
+        "fan": true
+      },
+      "actors": [],
+      "demoLabel": "Ruang tamu • kipas"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "home",
+        "view": "bath",
+        "fan": false
+      },
+      "actors": [],
+      "demoLabel": "Kamar mandi"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "home",
+        "view": "garage"
+      },
+      "actors": [],
+      "demoLabel": "Garasi"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "home",
+        "view": "outside",
+        "wind": 0.84,
+        "door": false
+      },
+      "actors": [],
+      "demoLabel": "Hujan turun • pintu tertutup",
+      "weather": "rain"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "sd",
+        "floors": 2,
+        "door": true,
+        "place": "sekolah"
+      },
+      "actors": [],
+      "demoLabel": "Sekolah dua lantai"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "sd",
+        "view": "class"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "action": "wave",
+          "pose": 4
+        }
+      ],
+      "demoLabel": "Ruang kelas"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "sd",
+        "view": "books",
+        "lamp": true
+      },
+      "actors": [],
+      "demoLabel": "Perpustakaan"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "sd",
+        "view": "food"
+      },
+      "actors": [],
+      "demoLabel": "Kantin sekolah"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "makan",
+        "awning": true,
+        "door": true,
+        "place": "warteg"
+      },
+      "actors": [],
+      "demoLabel": "Warung makan"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "bakso",
+        "place": "bakso"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "action": "wave",
+          "pose": 4
+        }
+      ],
+      "demoLabel": "Kedai bakso"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "toko",
+        "floors": 2,
+        "roof": "flat",
+        "place": "kelontong"
+      },
+      "actors": [],
+      "demoLabel": "Toko kelontong"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "klinik",
+        "roof": "flat",
+        "place": "puskesmas"
+      },
+      "actors": [],
+      "demoLabel": "Puskesmas"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "polisi",
+        "roof": "flat",
+        "place": "polsek"
+      },
+      "actors": [],
+      "demoLabel": "Kantor polisi"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "ibadah",
+        "place": "musala"
+      },
+      "actors": [],
+      "demoLabel": "Musala",
+      "time": "evening"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "kereta",
+        "place": "stasiun"
+      },
+      "actors": [],
+      "demoLabel": "Stasiun",
+      "time": "morning"
+    },
+    {
+      "duration": 5,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "halte",
+        "seed": 47,
+        "traffic": [
+          "schoolBus",
+          "angkot",
+          "coach",
+          "mpv"
+        ],
+        "place": "halte"
+      },
+      "actors": [],
+      "demoLabel": "Halte bus"
+    },
+    {
+      "duration": 4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "pom",
+        "traffic": [
+          "truck",
+          "pickup",
+          "ambulance",
+          "sedan"
+        ],
+        "place": "spbu"
+      },
+      "actors": [],
+      "demoLabel": "SPBU",
+      "time": "night"
+    },
+    {
+      "duration": 5,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "kota",
+        "seed": 28,
+        "traffic": [
+          "bajaj",
+          "becak",
+          "scooter",
+          "sport"
+        ],
+        "place": "simpang"
+      },
+      "actors": [],
+      "demoLabel": "Persimpangan kota",
+      "time": "evening"
+    },
+    {
+      "duration": 4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "jalan",
+        "traffic": [
+          "bike",
+          "kidsBike",
+          "bebek"
+        ],
+        "place": "kompleks"
+      },
+      "actors": [],
+      "demoLabel": "Kompleks perumahan"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "desa",
+        "wind": 0.94,
+        "place": "sawah"
+      },
+      "actors": [],
+      "demoLabel": "Sawah • angin",
+      "time": "morning"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "air",
+        "place": "sungai"
+      },
+      "actors": [],
+      "demoLabel": "Sungai dan jembatan"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "main",
+        "wind": 0.5,
+        "place": "taman"
+      },
+      "actors": [],
+      "demoLabel": "Taman bermain"
+    },
+    {
+      "duration": 1.4,
+      "world": "studio",
+      "camera": "push",
+      "worldPro": {
+        "id": "home"
+      },
+      "actors": [
+        {
+          "name": "Ari",
+          "action": "wave",
+          "pose": 4
+        }
+      ],
+      "demoLabel": "Kembali ke rumah",
+      "time": "night",
+      "weather": "clear"
+    }
+  ]
+}

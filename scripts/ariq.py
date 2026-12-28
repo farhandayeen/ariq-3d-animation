@@ -19,7 +19,7 @@ def samples(doc):
         for a in s['actors']:
             for key in a.get('expression',[]):
                 ids.add(s['start']+round(key['at']*(s['end']-s['start']-1)))
-        if 'director' in s or s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
+        if 'worldPro' in s or 'director' in s or s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
     ids.update(doc.get('speechPeaks',[]))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
@@ -86,6 +86,9 @@ def main():
         return
     if cmd=='qa':
         stamp.unlink(missing_ok=True)
+        if any('worldPro' in s for s in doc['shots']):
+            from worldpro import resolve
+            save(d/'world-state.json',resolve(doc,True))
         if 'audioSync' in doc:
             from dialogue import prepare
             save(d/'audio-report.json',prepare(doc,d))
