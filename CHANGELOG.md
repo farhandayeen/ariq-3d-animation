@@ -1,3 +1,10 @@
+# ariq-3d-animation v2.3.0
+
+- Menambah deformasi wajah 3D, pencampuran emosi, ekspresi mikro dan pengaturan intensitas komedi.
+- Menambah pelacakan arah mata, kedipan dinamis, reaksi pendengar serta enam viseme baru dengan transisi antarbentuk.
+- Menyertakan galeri 48 ekspresi, dua contoh proyek, validasi konfigurasi dan pengujian pemulihan geometri.
+- Memperbaiki senyum pada pose marah dan menjaga jadwal kedipan tetap stabil selama pergantian emosi.
+
 # ariq-3d-animation v2.2.0
 
 - Menambah opsi advanced untuk IK empat anggota gerak, pijakan tetap, transisi jalan dan lari, serta perpindahan beban.

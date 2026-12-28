@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # ariq-3d-animation
+
+Untuk Facial Intelligence, baca [panduan wajah](references/facial.md). Aktifkan facial per aktor. Pilih expression dari galeri dan tinjau arah mata, kedipan, penutupan bibir serta reaksi pendengar. Pertahankan perilaku proyek lama tanpa facial.
 
 Untuk satu pemeran berjalan, berlari, berpindah ritme atau membawa benda, baca [Advanced Motion Engine](references/advanced-motion.md). Pilih advanced per shot. Pastikan telapak tidak bergeser dan genggaman tetap tepat saat berbelok. Tinjau QA seluruh shot sebelum render. Pertahankan motion lama saat tidak diminta mengubah gerakan.
 

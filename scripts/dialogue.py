@@ -5,7 +5,7 @@ from pathlib import Path
 
 RATE=48000
 STEP=RATE//30
-SHAPES=('rest','MBP','FV','A','E','I','O','U','L','S')
+SHAPES=('rest','MBP','FV','A','E','I','O','U','L','S','CH','TH','R','KG','N','W')
 def require(ok,why):
     if not ok:raise ValueError('audioSync — '+why)
 
@@ -50,9 +50,14 @@ def validate(doc,emotions):
                 require(isinstance(mark,list) and len(mark)==2 and type(mark[0]) is int and prev<mark[0]<last-c['start'] and mark[1] in SHAPES,'marks perlu [offset frame, viseme] berurutan')
                 prev=mark[0]
 
-def viseme(phone):
+def viseme(phone,rich=False):
     p=phone.strip("'%,:").lower()
     if not p or p.startswith('_'):return 'rest'
+    if rich:
+        if p.startswith(('tʃ','ts','dʒ','ch','sh','c','j')):return 'CH'
+        if p.startswith(('th','θ','ð','t','d')):return 'TH'
+        for chars,key in [('r','R'),('kgq','KG'),('nŋ','N'),('w','W')]:
+            if p[0] in chars:return key
     for letters,key in [('mbp','MBP'),('fv','FV'),('a','A'),('e@','E'),('iy','I'),('o','O'),('uw','U'),('lrntd','L')]:
         if p[0] in letters:return key
     return 'S'
@@ -65,7 +70,7 @@ def pcm(raw):
     if sys.byteorder!='little':a.byteswap()
     return a
 
-def synth(c,settings):
+def synth(c,settings,rich=False):
     args=dict(voice='id',pitch=50,speed=155,text=c['text'])
     args.update(settings)
     proc=subprocess.run([sys.executable,str(Path(__file__).with_name('speech_local.py'))],
@@ -81,21 +86,21 @@ def synth(c,settings):
     if len(audio)>limit:
         require(max(map(abs,audio[limit:]),default=0)<500,'ujung dialog terpotong, perpanjang cue')
         del audio[limit:]
-    return audio,[(ms*.03/tempo,viseme(ph)) for ms,ph in events]
+    return audio,[(ms*.03/tempo,viseme(ph,rich)) for ms,ph in events]
 
 def levels(a,n):
     return [math.sqrt(sum(x*x for x in a[i*STEP:(i+1)*STEP])/STEP) for i in range(n)]
 
-def estimated(text,energy):
+def estimated(text,energy,rich=False):
     # Allocate graphemes over voiced time only. Silences do not consume letters.
-    phones=[viseme(x) for x in text if x.isalpha()]
+    phones=[viseme(x,rich) for x in text if x.isalpha()]
     voiced=[i for i,x in enumerate(energy) if x]
     if not phones or not voiced:return [(0,'A')]
     return [(voiced[j*len(voiced)//len(phones)],shape) for j,shape in enumerate(phones)]
 
-def analyse(c,energy,marks):
+def analyse(c,energy,marks,rich=False):
     if 'marks' in c:marks=c['marks']
-    if not marks:marks=estimated(c.get('text',''),energy)
+    if not marks:marks=estimated(c.get('text',''),energy,rich)
     times=[k for k,_ in marks]
     voiced=[j for j,e in enumerate(energy) if e]
     first,last=voiced[0],voiced[-1]
@@ -118,6 +123,9 @@ def prepare(doc,d):
     source=d/'source.wav';bed=d/'ambience.wav';cues=turns(doc)
     require((opt['mode']=='source')==source.exists(),'source membutuhkan rekaman, tts membutuhkan proyek tanpa source.wav')
     voice=array.array('h',[0])*length
+    def rich(c):
+        return any('facial' in actor and actor['name']==c['speaker'] for shot in doc['shots']
+                   if shot.get('start',0)<c['end'] and shot.get('end',n)>c['start'] for actor in shot['actors'])
     spans=[]
     if source.exists():
         decoded=pcm(ff('-i',source,'-ac',1,'-ar',RATE,'-f','s16le','-'))
@@ -126,7 +134,7 @@ def prepare(doc,d):
     for c in cues:
         marks=None
         if opt['mode']=='tts':
-            clip,marks=synth(c,opt.get('voices',{}).get(c['speaker'],{}))
+            clip,marks=synth(c,opt.get('voices',{}).get(c['speaker'],{}),rich(c))
             start=c['start']*STEP
             voice[start:start+len(clip)]=clip
         spans.append(marks)
@@ -143,7 +151,7 @@ def prepare(doc,d):
         if not max(segment) and opt['mode']=='source' and 'cues' not in opt and not c.get('text'):
             continue
         require(max(segment)>0,'tidak ada suara untuk '+c['speaker']+' pada frame '+str(a))
-        track[a:b]=analyse(c,segment,marks)
+        track[a:b]=analyse(c,segment,marks,rich(c))
         peak=max(range(a,b),key=lambda i:(track[i]['shape'] not in ('rest','MBP'),rms[i]))
         summary.append(dict(speaker=c['speaker'],start=a,end=b,peak=peak,
           method='manual' if 'marks' in c else 'phoneme' if marks else 'estimated'))

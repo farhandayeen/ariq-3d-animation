@@ -47,6 +47,7 @@ function decorate(parent,objects=[]){
 }
 import {portrait,articulate,sample,proportions,jaw,limbs} from './character.js'
 import {style as wardrobe,age,radius as headRadius,contour} from './evolution.js'
+import {makeRig,performanceFace,trackEyes} from './facial.js'
 function build(ch){
 const dna=ch.dna
 const profile=proportions(ch)
@@ -156,6 +157,7 @@ if(fx){
 }
 let grip=node(arms[1],0,-.55,.217)
 const props={star:node(grip),book:node(grip),gift:node(grip),ball:node(grip)}
+for(const prop of Object.values(props))prop.userData.eyeTarget=true
 let star=new T.Shape()
 for(let i=0;i<10;i++){
  let r=i%2?.117:.239,theta=PI*.5+i*PI/5
@@ -173,18 +175,34 @@ const flex=profile&&limbs({ch,node,box:shape,arms,legs,skin})
 const animate=behavior({root,torso,head,neck,arms,legs,blue,skin,box:shape,node,hairGroup,limb})
 const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
 const solve=dynamics({ch,root,torso,neck,arms,legs,hairGroup,blue,skin,box:shape,node})
-return {root,head,pose(a,s,u,t,i,voice){
+let deform,drawFace
+return {root,head,finish(partner){drawFace?.(partner)},pose(a,s,u,t,i,voice){
  let k=a.pose-1,twice=s.actors.length===2,side=twice?1-i*2:0
  const style=gait(a),rain=s.weather==='rain'
  let moving=!!style||['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
  let cycle=sin(t*(style?.[0]??(run?(rain?15:13):7))+i+(a.action==='interval'?1.9*sin(t*3):0)),breathe=sin(t*4+i)
- let expression=(profile||a.expression||ch.iris||doc.speech)&&sample(a,u,t,i)
+ let expression=(a.facial||profile||a.expression||ch.iris||doc.speech)&&sample(a,u,t,i)
  const cue=doc.speech?.[Math.round(t*30)]
+ drawFace=null
+ if(a.facial){
+  expression=performanceFace(expression,a,s,t,i,doc.speech,articulate)
+  deform??=makeRig(skull.geometry,patch)
+  deform(expression)
+ }else{
+  if(deform){deform(null);deform=null}
+  if(doc.speech)expression=articulate(expression,cue,a.name)
+ }
  if(doc.speech){
-  expression=articulate(expression,cue,a.name)
   if(window.visualQA&&(!Number.isFinite(expression.jaw)||((cue?.speaker!==a.name||!cue.energy||cue.shape==='MBP')&&expression.jaw!==0)))throw Error('Lip-sync tidak valid')
  }
- if(expression){
+ if(a.facial){
+  drawFace=partner=>{
+   trackEyes(expression,a.facial,head,partner,cam,a,root)
+   if(window.visualQA&&!Object.values(expression).every(Number.isFinite))throw Error('Rig wajah tidak valid')
+   portrait(c,expression,voice,t,ch.iris)
+   map.needsUpdate=true
+  }
+ }else if(expression){
   portrait(c,expression,voice,t,ch.iris)
   map.needsUpdate=true
  }else face(k,u,true,k,1,voice,1-.958*Math.exp(-Math.pow(((t+i*.68)%2.46-.64)/.052,2)),a)
@@ -423,6 +441,8 @@ window.frame=(f,audit=false,probe=false)=>{
  let p=new T.Vector3(model.root.position.x,s.live?.route?model.root.position.y:s.motion?floor:0,model.root.position.z).project(cam)
  ctx.save();ctx.translate((1+p.x)*540,(1-p.y)*960);ctx.scale(pair?.72:1,.145)
  let grad=ctx.createRadialGradient(0,0,0,0,0,252);grad.addColorStop(0,'#221b2f99');grad.addColorStop(1,'#221b2f00');ctx.fillStyle=grad;ctx.fillRect(-252,-252,504,504);ctx.restore()}
+ for(const [i,a] of s.actors.entries())if(a.facial&&cast.get(a.name).root.visible)
+  cast.get(a.name).finish(cast.get(s.actors[1-i]?.name)?.head)
  if(audit)return true
  if(fx){
   fx.actors(scene,s)

@@ -91,6 +91,7 @@ export function limb(group,color,endColor,r,shoe,box){
  }
 }
 export function item(group,kind,b){
+ group.userData.eyeTarget=true
  if(kind==='box'){
   b(group,0xc18a50,0,0,0,.78,.58,.54,.018)
   b(group,0xe7be7d,0,0,0,.138,.594,.555,.006)

@@ -1,5 +1,6 @@
 // Copyright 2026 Farhan Ariq Fedayeen • Apache-2.0
 import poses from '../references/poses.json'
+import extra from '../references/facial.json'
 import emotions from '../references/emotions.json'
 const {sin,cos,PI,exp}=Math
 const clamp=(a,l=0,r=1)=>Math.max(l,Math.min(r,a))
@@ -12,7 +13,7 @@ function features(p){
   cheek:type==='arc'?.78:.29,tear:0,spark:0,sweat:0,wink:0}
 }
 const presets=poses.map(features)
-const moods=Object.fromEntries(Object.entries(emotions).map(([name,{base,...fields}])=>[name,{...presets[base-1],...fields}]))
+const moods=Object.fromEntries(Object.entries({...emotions,...extra}).map(([name,{base,...fields}])=>[name,{...presets[base-1],...fields}]))
 function blend(a,b,t){
  const result={}
  for(const k in a)result[k]=lerp(a[k],b[k],t)
@@ -23,7 +24,9 @@ export function sample(actor,u,t,index){
  const base=presets[actor.pose-1]
  let state=base,start=0
  for(const key of keys){
-  const next=blend(moods.Netral,moods[key.emotion]||presets[key.emotion-1],key.intensity??1)
+  const primary=moods[key.emotion]||presets[key.emotion-1]
+  const mix=key.secondary?blend(primary,moods[key.secondary],key.blend??.5):primary
+  const next=blend(moods.Netral,mix,key.intensity??1)
   if(u<key.at){
    const p=(u-start)/(key.at-start)
    state=blend(state,next,p*p*(3-2*p));break
@@ -172,7 +175,7 @@ export function limbs({ch={},node,box,arms,legs,skin}){
 }
 
 // Audio Intelligence: keep expression and eye animation, drive mouth from one voice.
-const mouths={MBP:[16,0],FV:[18,4],A:[23,32],E:[25,16],I:[27,9],O:[14,27],U:[10,19],L:[20,13],S:[21,6]}
+const mouths={CH:[16,8],TH:[20,5],R:[13,12],KG:[21,19],N:[19,7],W:[9,12],MBP:[16,0],FV:[18,4],A:[23,32],E:[25,16],I:[27,9],O:[14,27],U:[10,19],L:[20,13],S:[21,6]}
 export function articulate(base,cue,name){
  const active=cue?.speaker===name
  const face=active&&cue.emotion?blend(base,{...base,...moods[cue.emotion]},cue.weight):{...base}

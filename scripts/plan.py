@@ -4,6 +4,7 @@ from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
 POSES=json.loads((BASE/'references/poses.json').read_text())
 EMOTIONS=json.loads((BASE/'references/emotions.json').read_text())
+FACIAL={**EMOTIONS,**json.loads((BASE/'references/facial.json').read_text())}
 PRESETS=json.loads((BASE/'references/worlds.json').read_text())
 WORLDS='park beach classroom studio market street village mountains'.split()+list(PRESETS)
 CAMERAS='wide push pull arc crane close'.split()
@@ -193,19 +194,32 @@ def normalize(doc):
                 check(a['prop']=='none' and a['action'] in ('idle','nod','talk') and cast[a['name']].get('role')!='bayi',msg+'pengendara harus bebas tangan, duduk, dan bukan bayi')
             if str(a['prop']) in CAT['hands']:
                 check(a['action'] not in ('wave','think'),msg+'tangan sudah dipakai properti')
+            if 'facial' in a:
+                opt=a['facial']
+                check(isinstance(opt,dict) and set(opt)<=set('micro blink listen gaze exaggeration'.split()) and a['action']!='sleep',msg+'facial tidak valid')
+                for key in ('listen','blink'):check(type(opt.get(key,True)) is bool,msg+key)
+                for key,lo,hi in [('micro',0,1),('exaggeration',.5,1.6)]:
+                    value=opt.get(key,1)
+                    check(type(value) in (int,float) and lo<=value<=hi,msg+key)
+                check(opt.get('gaze','auto') in ('auto','free','partner','camera','prop'),msg+'gaze')
+                check(opt.get('gaze')!='partner' or len(actors)==2,msg+'partner perlu dua aktor')
             if 'expression' in a:
                 keys=a['expression']
                 check(a['action']!='sleep' and isinstance(keys,list) and 0<len(keys)<=32,msg+'expression perlu 1–32 titik di luar aksi tidur')
                 prev=-1
                 for key in keys:
-                    check(isinstance(key,dict) and set(key)<={'at','emotion','intensity'},msg+'format expression')
+                    check(isinstance(key,dict) and set(key)<={'at','emotion','intensity','secondary','blend'},msg+'format expression')
                     at=key.get('at');v=key.get('intensity',1);e=key.get('emotion')
                     check(type(at) in (int,float) and 0<=at<=1 and at>prev,msg+'at harus naik dari 0 sampai 1')
                     check(type(v) in (int,float) and 0<=v<=1,msg+'intensity harus 0–1')
-                    if isinstance(e,str) and e not in EMOTIONS:
+                    if 'secondary' in key or 'blend' in key:
+                        mix=key.get('blend',.5)
+                        check('facial' in a and isinstance(key.get('secondary'),str) and key['secondary'] in FACIAL and type(mix) in (int,float) and 0<=mix<=1,msg+'secondary/blend')
+                    allowed=FACIAL if 'facial' in a else EMOTIONS
+                    if isinstance(e,str) and e not in allowed:
                         e=next((j+1 for j,row in enumerate(POSES) if row[0].casefold()==e.casefold()),0)
                         key['emotion']=e
-                    check((type(e)==int and 1<=e<=24) or (isinstance(e,str) and e in EMOTIONS),msg+'emotion tidak dikenal')
+                    check((type(e)==int and 1<=e<=24) or (isinstance(e,str) and e in allowed),msg+'emotion tidak dikenal')
                     prev=at
             p=a.setdefault('pose',2)
             if isinstance(p,str):a['pose']=next((i+1 for i,row in enumerate(POSES) if row[0].lower()==p.lower()),0)
@@ -267,5 +281,5 @@ def normalize(doc):
     check('speech' not in doc and 'speechPeaks' not in doc,'speech dihitung otomatis')
     if 'audioSync' in doc:
         from dialogue import validate
-        validate(doc,EMOTIONS)
+        validate(doc,FACIAL)
     return doc

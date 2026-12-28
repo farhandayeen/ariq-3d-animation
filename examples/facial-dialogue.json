@@ -1,0 +1,143 @@
+{
+  "title": "Pagi di sekolah",
+  "quality": "standard",
+  "characters": {
+    "Nara": {
+      "style": "ponytail",
+      "anatomy": "balanced",
+      "shirt": "#C44050"
+    },
+    "Adi": {
+      "style": "sidepart",
+      "anatomy": "athletic"
+    }
+  },
+  "audioSync": {
+    "mode": "tts",
+    "voices": {
+      "Nara": {
+        "voice": "id+f3",
+        "pitch": 58,
+        "speed": 155
+      },
+      "Adi": {
+        "voice": "id+m3",
+        "pitch": 41,
+        "speed": 150
+      }
+    },
+    "cues": [
+      {
+        "speaker": "Adi",
+        "start": 6,
+        "end": 66,
+        "text": "Nara, kamu siap?",
+        "emotion": "Curiga"
+      },
+      {
+        "speaker": "Nara",
+        "start": 71,
+        "end": 123,
+        "text": "Siap, Adi!",
+        "emotion": "Bangga"
+      },
+      {
+        "speaker": "Nara",
+        "start": 131,
+        "end": 206,
+        "text": "Wah, ada kupu-kupu!",
+        "emotion": "Terpukau"
+      },
+      {
+        "speaker": "Adi",
+        "start": 215,
+        "end": 286,
+        "text": "Ayo kita lihat!",
+        "emotion": "Mengedip"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "duration": 4.2,
+      "world": "school",
+      "speaker": "Adi",
+      "director": {
+        "size": "two",
+        "move": "static"
+      },
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "chat",
+          "pose": 4,
+          "facial": {
+            "gaze": "partner",
+            "micro": 0.72,
+            "exaggeration": 1.17
+          },
+          "expression": [
+            {
+              "at": 0.35,
+              "emotion": "Penasaran",
+              "secondary": "Gugup",
+              "blend": 0.32
+            }
+          ]
+        },
+        {
+          "name": "Adi",
+          "action": "chat",
+          "pose": 4,
+          "facial": {
+            "gaze": "partner",
+            "micro": 0.72,
+            "exaggeration": 1.17
+          }
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "world": "school",
+      "speaker": "Nara",
+      "director": {
+        "size": "close",
+        "move": "push"
+      },
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "talk",
+          "pose": 4,
+          "facial": {
+            "gaze": "camera",
+            "micro": 0.72,
+            "exaggeration": 1.17
+          }
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "world": "school",
+      "speaker": "Adi",
+      "director": {
+        "size": "medium",
+        "move": "static"
+      },
+      "actors": [
+        {
+          "name": "Adi",
+          "action": "talk",
+          "pose": 4,
+          "facial": {
+            "gaze": "camera",
+            "micro": 0.72,
+            "exaggeration": 1.17
+          }
+        }
+      ]
+    }
+  ]
+}

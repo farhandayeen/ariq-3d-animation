@@ -1,0 +1,31 @@
+{
+  "facial-230": {
+    "frames": 768,
+    "samples": 72,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "facial-dialogue-230": {
+    "frames": 294,
+    "samples": 36,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "back230": {
+    "frames": 60,
+    "samples": 18,
+    "errors": [],
+    "readPixelsWarnings": 4
+  },
+  "legacy": [
+    {
+      "samples": 66,
+      "changed": []
+    },
+    {
+      "samples": 35,
+      "changed": []
+    }
+  ],
+  "mp4": false
+}

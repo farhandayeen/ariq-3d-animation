@@ -83,7 +83,43 @@
                   "Takut",
                   "Gugup",
                   "Mengantuk",
-                  "Bangga"
+                  "Bangga",
+                  "Sukacita",
+                  "Gembira",
+                  "Puas",
+                  "Lega",
+                  "Kecewa",
+                  "Pilu",
+                  "Merajuk",
+                  "Putus Asa",
+                  "Geram",
+                  "Mengomel",
+                  "Frustrasi",
+                  "Jengkel",
+                  "Murka",
+                  "Panik",
+                  "Khawatir",
+                  "Waswas",
+                  "Ngeri",
+                  "Kaget",
+                  "Melongo",
+                  "Terpukau",
+                  "Tidak Percaya",
+                  "Tercengang",
+                  "Cemberut",
+                  "Menyeringai",
+                  "Memutar Mata",
+                  "Tersipu",
+                  "Usil",
+                  "Heran Sekali",
+                  "Konsentrasi",
+                  "Penasaran",
+                  "Merenung",
+                  "Kelelahan",
+                  "Kepanasan",
+                  "Kedinginan",
+                  "Menguap",
+                  "Pusing"
                 ]
               },
               "marks": {
@@ -109,7 +145,7 @@
                         "O",
                         "U",
                         "L",
-                        "S"
+                        "S", "CH", "TH", "R", "KG", "N", "W"
                       ]
                     }
                   ]
@@ -368,11 +404,44 @@
                   "type": "string"
                 },
                 "turn": {"enum":["front","side","spin"]},
+                "facial": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gaze": {
+                      "enum": [
+                        "auto",
+                        "free",
+                        "partner",
+                        "camera",
+                        "prop"
+                      ]
+                    },
+                    "micro": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "blink": {
+                      "type": "boolean"
+                    },
+                    "listen": {
+                      "type": "boolean"
+                    },
+                    "exaggeration": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 1.6
+                    }
+                  }
+                },
                 "expression": {
                   "type":"array","minItems":1,"maxItems":32,
                   "items":{"type":"object","additionalProperties":false,"required":["at","emotion"],
                     "properties":{
                       "at":{"type":"number","minimum":0,"maximum":1},
+                      "secondary":{"type":"string"},
+                      "blend":{"type":"number","minimum":0,"maximum":1},
                       "emotion":{"oneOf":[{"type":"string"},{"type":"integer","minimum":1,"maximum":24}]},
                       "intensity":{"type":"number","minimum":0,"maximum":1}
                     }

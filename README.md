@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Facial Intelligence 2.3.0
+
+Aktifkan `"facial": {}` per aktor untuk gerakan wajah 3D, kombinasi emosi, kedipan, arah mata dan reaksi dialog. [Galeri 48 ekspresi](assets/facial.jpg) · [Panduan](references/facial.md) · [Dialog dua karakter](examples/facial-dialogue.json)
+
 ## Advanced Motion Engine 2.2.0
 
 Tambahkan `advanced` ke shot walk atau run untuk mengatur perpindahan beban, transisi dan rute di sekitar properti set. [Panduan](references/advanced-motion.md) · [12 contoh](examples/advanced-motion.json) · [Galeri](assets/advanced-motion.jpg)

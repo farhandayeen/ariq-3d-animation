@@ -160,6 +160,7 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
    neck.rotation.y=call?.09:.13
    use(act,torso,g=>{
     const phone=node(g,call?.507:.098,call?1.207:.766,call?.095:.567)
+    phone.userData.eyeTarget=true
     phone.rotation.y=call?PI/2:0;phone.rotation.x=call?0:-.339
     b(phone,0x172038,0,0,0,.222,.393,.056,.023)
     b(phone,0x417678,-.053,.13,.03,.071,.079,.015,.007)
