@@ -4,6 +4,8 @@ Properti opsional `quality` di akar JSON menerima draft, standard, high atau cin
 
 Lihat [Advanced Character](character.md) untuk anatomy dan iris per karakter serta expression per aktor dalam shot.
 
+Objek opsional director per shot mengatur sudut, komposisi, gerak dan sasaran kamera. Lihat [Cinematic Director](director.md).
+
 ## Masukan
 
 - Prompt bebas melalui --prompt. Contoh di examples/prompt.txt. Alat memecah kalimat dan membaca kata kunci aksi dalam bahasa Indonesia dan beberapa kata Inggris. Agen menyempurnakan draf dengan bernalar tentang keseluruhan permintaan.

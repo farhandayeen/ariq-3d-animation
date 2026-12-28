@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # ariq-3d-animation
+
+Untuk penyutradaraan kamera, baca [Cinematic Director](references/director.md). Gunakan director pada shot pilihan atau --direct saat plan untuk arahan seluruh proyek. Pertahankan kamera proyek lama kecuali diminta mengubahnya. Periksa shotlist.json dan kesinambungan pandangan setelah QA.
 
 Untuk karakter baru, baca [Advanced Character](references/character.md). Gunakan anatomy balanced sebagai titik awal dan pilih expression sesuai perubahan emosi. Pertahankan setelan karakter lama jika pengguna tidak meminta perubahan.
 

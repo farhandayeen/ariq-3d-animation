@@ -247,6 +247,23 @@
               ]
             }
           },
+          "director": {
+            "type":"object","additionalProperties":false,
+            "properties":{
+              "beat":{"enum":["auto","reveal","dialogue","reaction","tension","action","resolve"]},
+              "move":{"enum":["auto","static","push","pull","arc","crane","tilt","track","pan","dollyZoom"]},
+              "size":{"enum":["auto","establish","full","medium","close","two"]},
+              "angle":{"enum":["eye","low","high","overhead"]},
+              "ease":{"enum":["smooth","linear","in","out"]},
+              "target":{"type":"string"},
+              "side":{"enum":["left","right"]},
+              "power":{"type":"number","minimum":0.1,"maximum":1.5},
+              "margin":{"type":"number","minimum":0.03,"maximum":0.15},
+              "fov":{"type":"number","minimum":24,"maximum":52},
+              "hold":{"type":"number","minimum":0,"maximum":0.4},
+              "resetAxis":{"type":"boolean"}
+            }
+          },
           "camera": {
             "enum": [
               "wide",

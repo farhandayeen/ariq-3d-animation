@@ -43,16 +43,16 @@ export function visuals(renderer,doc,w,h){
  renderer.shadowMap.enabled=fine
  renderer.shadowMap.type=T.PCFSoftShadowMap
  const target=fine&&new T.WebGLRenderTarget(w,h,{depthTexture:new T.DepthTexture(w,h),samples:level===4?4:0})
- const uniforms={rgb:{value:target.texture},depthMap:{value:target.depthTexture},focus:{value:10},amount:{value:level===4?1:.58},mist:{value:0},rays:{value:0},sun:{value:new T.Vector2()}}
+ const uniforms={farPlane:{value:25},rgb:{value:target.texture},depthMap:{value:target.depthTexture},focus:{value:10},amount:{value:level===4?1:.58},mist:{value:0},rays:{value:0},sun:{value:new T.Vector2()}}
  const mat=new T.ShaderMaterial({uniforms,vertexShader:`
  varying vec2 v;
  void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
  fragmentShader:`
  varying vec2 v;
  uniform sampler2D rgb,depthMap;
- uniform float focus,amount,mist,rays;
+ uniform float focus,amount,mist,rays,farPlane;
  uniform vec2 sun;
- float z(vec2 p){return .75/(25.-texture2D(depthMap,p).r*24.97);}
+ float z(vec2 p){return farPlane==25.?.75/(25.-texture2D(depthMap,p).r*24.97):(.03*farPlane)/(farPlane-texture2D(depthMap,p).r*(farPlane-.03));}
  void main(){
  float d=z(v),blur=amount*smoothstep(1.4,9.,abs(d-focus));
  vec3 c=texture2D(rgb,v).rgb,soft=c*4.,glow=vec3(0.);
@@ -110,7 +110,8 @@ export function visuals(renderer,doc,w,h){
  function background(world,cam,s,t){
   for(const [o,x] of world.userData.moving)o.position.x=x+(o.userData.cloud?.36*sin(.64*t):.065*sin(2*t+o.position.z))
   if(!fine){renderer.render(world,cam);return}
-  uniforms.focus.value=cam.position.length()
+  uniforms.farPlane.value=cam.far
+  uniforms.focus.value=cam.userData.focus??cam.position.length()
   uniforms.mist.value=s.weather==='fog'?.55:0
   uniforms.rays.value=!indoor(s)&&['morning','evening'].includes(s.time)&&(!s.weather||s.weather==='clear')?1:0
   uniforms.sun.value.set(.17,.89)
@@ -176,6 +177,6 @@ export function validate(scene,world,cam,s){
  })
  for(const {box} of parts){
   const b=box.clone().applyMatrix4(cam.matrixWorldInverse).applyMatrix4(cam.projectionMatrix)
-  if(s.camera!=='close'&&(b.min.x< -1.04||b.max.x>1.04||b.max.y>1.04||b.min.y< -1.04))throw Error('Badan terpotong')
+  if(!s.lens&&s.camera!=='close'&&(b.min.x< -1.04||b.max.x>1.04||b.max.y>1.04||b.min.y< -1.04))throw Error('Badan terpotong')
  }
 }

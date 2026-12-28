@@ -58,6 +58,21 @@ class TestPlan(unittest.TestCase):
             with self.assertRaises(ValueError):normalize(d)
         source['shots'][-1]['set'][0]['at'][1]+=1
         with self.assertRaisesRegex(ValueError,'melayang'):normalize(source)
+    def test_director(self):
+        from director import resolve
+        doc=normalize(json.loads(read('director.json')))
+        shots=doc['shots']
+        self.assertEqual([resolve(s)['move'] for s in shots[:3]],['crane','track','arc'])
+        self.assertEqual(resolve(shots[4])['target'],'Adi')
+        self.assertEqual(resolve(shots[5])['target'],'Nara')
+        for invalid in [dict(move='bad'),dict(target='Adi'),dict(margin=.3),dict(size='two'),dict(fov=True),dict(hold=-1),dict(unknown=1)]:
+            bad=copy.deepcopy(doc);bad['shots'][2]['director']=invalid
+            with self.assertRaises(ValueError):normalize(bad)
+        shots[5]['actors'].reverse()
+        with self.assertRaisesRegex(ValueError,'urutan aktor'):normalize(doc)
+        shots[5]['director']['resetAxis']=True
+        normalize(doc)
+        self.assertNotIn('director',normalize(json.loads(read('worlds.json')))['shots'][0])
     def test_character(self):
         doc=json.loads(read('character.json'))
         self.assertEqual(normalize(copy.deepcopy(doc))['frames'],792)

@@ -19,7 +19,7 @@ def samples(doc):
         for a in s['actors']:
             for key in a.get('expression',[]):
                 ids.add(s['start']+round(key['at']*(s['end']-s['start']-1)))
-        if s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
+        if 'director' in s or s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
     return sorted(i for i in ids if 0<=i<doc['frames'])
@@ -29,6 +29,7 @@ def main():
     p=sub.add_parser('plan')
     inp=p.add_mutually_exclusive_group(required=True)
     for key in ['prompt','text','json','video']:inp.add_argument('--'+key)
+    p.add_argument('--direct',action='store_true',help='Aktifkan arahan otomatis untuk tiap shot')
     p.add_argument('--audio');p.add_argument('--srt')
     for key in ['qa','render','verify']:
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
@@ -44,6 +45,8 @@ def main():
         if args.video:doc=video(Path(args.video),d)
         elif args.json:doc=load(Path(args.json))
         else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
+        if args.direct:
+            for shot in doc['shots']:shot.setdefault('director',{})
         if args.srt:
             shutil.copyfile(args.srt,d/'transcript.srt')
             doc['subtitles']=subtitle_track(d/'transcript.srt')
@@ -62,9 +65,19 @@ def main():
             if sys.byteorder!='little':data.byteswap()
             def rms(a):return round(min(1,math.sqrt(sum(x*x for x in a)/800)/5200),3)
             doc['levels']=[rms(data[f*800:(f+1)*800]) for f in range(n)]
+        from director import resolve
+        for s in doc['shots']:
+            if 'director' in s:s['lens']=resolve(s)
         doc['qaFrames']=samples(doc)
         save(plan,doc)
         sp.run(['node',BASE/'scripts/browser.cjs',d,'qa','360'],check=True)
+        if any('lens' in s for s in doc['shots']):
+            frames=load(d/'director.json')
+            save(d/'shotlist.json',[
+                dict(shot=j+1,world=s['world'],start=s['start'],end=s['end'],**s['lens'],
+                     safetyScale=frames[str(s['start'])]['ratio'],
+                     minBorder=round((1-max(frames[str(i)]['edge'] for i in range(s['start'],s['end'])))/2,5) if s['actors'] else None)
+                for j,s in enumerate(doc['shots']) if 'lens' in s])
         ids=samples(doc)
         for i in range(0,len(ids),60):montage([d/'qa'/f'{x:08}.jpg' for x in ids[i:i+60]],d/f'qa-{i//60:03}.jpg')
     sig=digest(src,plan,BASE/'assets/scene.js',BASE/'assets/Anton.ttf',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))

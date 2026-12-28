@@ -233,7 +233,11 @@ def normalize(doc):
         if 'living' in s:
             from living import validate
             validate(s,sites,cast,PRESETS,msg)
+        check('lens' not in s,msg+'lens dihitung otomatis')
         check(s.setdefault('speaker',names[0] if names else '') in (names or ['']),msg+'speaker')
+        if 'director' in s:
+            from director import validate
+            validate(s['director'],s,doc['shots'][i-1] if i else None,msg)
         check(isinstance(s.setdefault('caption',''),str) and len(s['caption'])<=96,msg+'caption maks. 96 karakter')
     check(doc.get('referenceFrames',frames)==frames,'Durasi berubah dari referensi')
     check(doc.get('subtitleStyle','classic') in ('classic','telolet'),'subtitleStyle tidak dikenal')

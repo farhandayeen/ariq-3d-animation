@@ -1,0 +1,51 @@
+{
+  "version": "1.8.0",
+  "baseline": "2443787",
+  "mp4": false,
+  "direct180": {
+    "screenshots": 60,
+    "frames": 576,
+    "errors": [],
+    "warnings": [
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "physics18": {
+    "screenshots": 70,
+    "frames": 726,
+    "errors": [],
+    "warnings": [
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "mix180": {
+    "screenshots": 18,
+    "frames": 129,
+    "errors": [],
+    "warnings": [
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "seek180": {
+    "screenshots": 15,
+    "frames": 576,
+    "errors": [],
+    "warnings": [
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "character": {
+    "samples": 66,
+    "changed": []
+  },
+  "living": {
+    "samples": 78,
+    "changed": []
+  },
+  "reverseMatches": 15,
+  "minBorder": 0.07538
+}

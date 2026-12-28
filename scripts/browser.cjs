@@ -19,11 +19,15 @@ fs.mkdirSync(folder,{recursive:true})
   const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
   await p.evaluate(async data=>document.fonts.add(await new FontFace('Anton','url(data:font/ttf;base64,'+data+')').load()),font)
  }
- if(qa)for(const s of story.shots.filter(x=>x.motion||x.living||x.actors.some(a=>a.expression||story.characters[a.name].anatomy))){
+ if(qa)for(const s of story.shots.filter(x=>x.lens||x.motion||x.living||x.actors.some(a=>a.expression||story.characters[a.name].anatomy))){
   await p.evaluate(([a,b])=>{
    for(let i=a;i<b;i++)try{window.frame(i,true)}catch(e){throw Error('Frame '+i+' '+e.message)}
   },[s.start,s.end])
   checked+=s.end-s.start
+ }
+ if(qa&&story.shots.some(s=>s.lens)){
+  const report=await p.evaluate(()=>window.directorReport)
+  fs.writeFileSync(path.join(dir,'director.json'),JSON.stringify(report))
  }
  const ids=qa?story.qaFrames:Array.from({length:story.frames},(_,i)=>i)
  for(let i of ids){

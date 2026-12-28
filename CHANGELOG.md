@@ -1,3 +1,10 @@
+# ariq-3d-animation v1.8.0
+
+- Menambahkan arahan per shot dan pemilihan otomatis lewat --direct.
+- Menambahkan sembilan mode kamera, framing berdasarkan geometri, perpindahan fokus dialog, pengaturan lensa dan ritme gerak.
+- Menambahkan pemeriksaan urutan aktor, laporan kamera per frame dan daftar shot.
+- Menyertakan contoh Surat untuk Nara serta pengujian kontinuitas lensa dan kompatibilitas.
+
 # ariq-3d-animation v1.7.0
 
 - Menambah tiga profil anatomi opsional, bentuk rahang, siku, jari, lutut dan pergelangan.

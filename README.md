@@ -43,6 +43,14 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Cinematic Director 1.8.0
+
+Atur komposisi dan gerak kamera per shot dengan director. Gunakan --direct pada tahap plan untuk memilih kamera otomatis. Naskah tanpa opsi ini tetap memakai kamera lama.
+
+![Surat untuk Nara, awal dan akhir gerakan kamera](assets/director.jpg)
+
+[Panduan kamera](references/director.md) · [Contoh 12 shot](examples/director.json)
+
 ## Advanced Character 1.7.0
 
 Pilih profil tubuh dan atur intensitas emosi pada beberapa titik dalam satu adegan. Naskah lama tetap menggunakan wajah dan anatomi semula.

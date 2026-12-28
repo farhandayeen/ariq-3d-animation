@@ -1,0 +1,231 @@
+{
+  "quality": "standard",
+  "title": "Surat untuk Nara",
+  "characters": {
+    "Nara": {
+      "style": "ponytail",
+      "anatomy": "balanced",
+      "shirt": "#C64050"
+    },
+    "Adi": {
+      "style": "sidepart",
+      "anatomy": "athletic"
+    }
+  },
+  "shots": [
+    {
+      "world": "school",
+      "actors": [],
+      "duration": 1.6,
+      "director": {},
+      "time": "morning"
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {},
+      "motion": "walk",
+      "distance": 1.4
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "wave",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "move": "arc",
+        "angle": "low"
+      }
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "chat",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "action": "chat",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {},
+      "speaker": "Adi",
+      "caption": "Nara, ada kabar!"
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "chat",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "action": "chat",
+          "pose": 20
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "size": "medium"
+      },
+      "speaker": "Adi",
+      "caption": "Suratmu sudah dibalas."
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "chat",
+          "pose": 3
+        },
+        {
+          "name": "Adi",
+          "action": "chat",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "beat": "reaction"
+      },
+      "speaker": "Nara",
+      "caption": "Benarkah?"
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 11
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "beat": "tension"
+      }
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 3,
+          "prop": "book"
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "move": "tilt",
+        "size": "full"
+      }
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4,
+          "expression": [
+            {
+              "at": 0,
+              "emotion": "Takjub"
+            },
+            {
+              "at": 1,
+              "emotion": "Terharu"
+            }
+          ]
+        }
+      ],
+      "duration": 1.6,
+      "director": {}
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "chat",
+          "pose": 13
+        },
+        {
+          "name": "Adi",
+          "action": "chat",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "move": "pan",
+        "size": "two",
+        "side": "left"
+      },
+      "caption": "Aku diterima!"
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "move": "arc",
+        "size": "two",
+        "angle": "high"
+      },
+      "motion": "handshake"
+    },
+    {
+      "world": "school",
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "wave",
+          "pose": 1
+        },
+        {
+          "name": "Adi",
+          "action": "wave",
+          "pose": 4
+        }
+      ],
+      "duration": 1.6,
+      "director": {
+        "beat": "resolve",
+        "hold": 0.12
+      },
+      "time": "evening"
+    }
+  ]
+}

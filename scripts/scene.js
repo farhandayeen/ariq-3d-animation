@@ -165,7 +165,7 @@ const flex=profile&&limbs({node,box:shape,arms,legs,skin})
 const animate=behavior({root,torso,head,neck,arms,legs,blue,skin,box:shape,node,hairGroup,limb})
 const perform=rig({root,torso,arms,legs,blue,skin,ch,box:shape,node})
 const solve=dynamics({root,torso,neck,arms,legs,hairGroup,blue,skin,box:shape,node})
-return {root,pose(a,s,u,t,i,voice){
+return {root,head,pose(a,s,u,t,i,voice){
  let k=a.pose-1,twice=s.actors.length===2,side=twice?1-i*2:0
  const style=gait(a),rain=s.weather==='rain'
  let moving=!!style||['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
@@ -255,8 +255,9 @@ function scenery(s){
  }else if(!s.set?.length)for(let i=-5;i<=5;i++)box(i*.88,1.2,-4,.78,2+.73*cos(i*3),.4,i%2?0x287e84:0x5da9a5)
  return world
 }
+import {direct,resetLens,prepareCamera} from './director.js'
 let current,world
-window.frame=(f,audit=false)=>{
+window.frame=(f,audit=false,probe=false)=>{
  let s=doc.shots.find(a=>f<a.end),t=f/30,u=(f-s.start)/Math.max(1,s.end-s.start-1),q=(1-cos(PI*u))/2
  let pair=s.actors.length>1,mode=s.camera,close=mode==='close'&&!pair
  let z=pair?10.32:7.21,y=1.39
@@ -277,7 +278,7 @@ window.frame=(f,audit=false)=>{
  if(s.actors.some(a=>['raise','point','write','readWA','replyWA'].includes(a.action))){
   z=Math.max(z,pair?13:8.88*scale);y=pair?1.39:1.39*scale
  }
- const custom=built(s)
+ const custom=built(s)||!!s.lens
  if(custom&&!s.motion&&!vehicle&&!close){
   z=Math.max(z,s.builder?.overview||!actor?14.5:indoor(s)?10.1:11.9)+(mode==='push'?.9*(1-q):mode==='pull'?1.1*q:0)
   y=indoor(s)?1.74:2.03
@@ -289,9 +290,27 @@ window.frame=(f,audit=false)=>{
   cam.lookAt(0,floor+.32*scale,.21*scale);cam.updateMatrixWorld()
  }
  function placeCamera(){
+  if(s.lens)return
   cam.position.set(z*sin(angle),y+(custom?1.17:.28)+(mode==='crane'?1.75*q:0),z*cos(angle));cam.lookAt(0,y,0);cam.updateMatrixWorld()
   if(rest)bedCamera()
   if(s.motion)framing(cam,s,u,scale)
+ }
+ resetLens(cam)
+ function poseActor(a,i){
+  const model=cast.get(a.name)
+  const voice=s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||['talk','chat','call'].includes(a.action)?9*Math.abs(sin(14*t)):0)):0
+  model.pose(a,s,u,t,i,voice)
+ }
+ if(s.lens){
+  if(!probe)prepareCamera(s,i=>window.frame(i,true,true))
+  for(const a of s.actors)cast.get(a.name).root.visible=true
+  s.actors.forEach(poseActor)
+  const view=direct(cam,s,cast,u)
+  if(probe)return true
+  if(audit){
+   window.directorReport??={}
+   window.directorReport[f]=view
+  }
  }
  if(custom||s.motion)placeCamera()
  if(current!==s){
@@ -303,7 +322,12 @@ window.frame=(f,audit=false)=>{
  if(s.motion||custom){
  bg.shot=null
  if(fx)fx.background(world,cam,s,t);else renderer.render(world,cam)
- bg.filter='none';bg.drawImage(renderer.domElement,0,0)
+ if(s.lens&&['medium','close'].includes(s.lens.size)){
+  bg.filter='none';bg.drawImage(renderer.domElement,0,0)
+  bg.filter='blur('+W*(s.lens.size==='close'?.019:.009)+'px)'
+  bg.drawImage(renderer.domElement,-W*.03,-H*.03,W*1.06,H*1.06)
+  bg.filter='none'
+ }else{bg.filter='none';bg.drawImage(renderer.domElement,0,0)}
  }else if(bg.shot!==s){
  bg.shot=s
  cam.position.set(0,1.93,pair?9:6);cam.lookAt(0,1.48,0)
@@ -325,8 +349,10 @@ window.frame=(f,audit=false)=>{
  cast.forEach(o=>o.root.visible=false)
  for(let [i,a] of s.actors.entries()){
  let model=cast.get(a.name);model.root.visible=true
- let voice=s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||['talk','chat','call'].includes(a.action)?9*Math.abs(sin(14*t)):0)):0
- model.pose(a,s,u,t,i,voice)
+ if(!s.lens)poseActor(a,i)
+ else if(['close','medium'].includes(s.lens.size)&&s.lens.target!==a.name){
+  model.root.visible=false;continue
+ }
  if(s.motion){
   const parts=inspect(model.root,cam,s)
   for(const l of parts)for(const r of bodies)if(l.clone().expandByScalar(-.039).intersectsBox(r))throw Error('Collision: dua karakter')
