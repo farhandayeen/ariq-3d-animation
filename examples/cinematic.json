@@ -1,0 +1,18 @@
+{
+ "title":"Ariq Signature",
+ "cinema":{"style":"ariq-signature","shadowSize":1024},
+ "characters":{
+  "Ari":{"dna":{"id":"ari_01","ageGroup":"child","cut":"messyFringe","gear":["backpack","watch"],"outfit":{"top":"schoolUniform","bottom":"shorts","shoes":"school"}},"skin":"#F5AD78"},
+  "Mia":{"dna":{"id":"mia_01","cut":"braids","gear":["glasses"]},"shirt":"#148E86"}
+ },
+ "shots":[
+  {"duration":1.4,"world":"park","time":"morning","camera":"close","actors":[{"name":"Ari","pose":4,"facial":{}}],"demoLabel":"Cahaya pagi • kulit"},
+  {"duration":1.6,"worldPro":{"id":"sd","place":"sekolah","door":true},"actors":[{"name":"Ari","action":"wave","pose":4}],"demoLabel":"Bayangan di halaman"},
+  {"duration":1.5,"worldPro":{"id":"sd","view":"books","lamp":true},"actors":[{"name":"Mia","pose":13,"prop":"book"}],"demoLabel":"Interior • pantulan warna"},
+  {"duration":1.5,"world":"kitchen","set":[{"shape":"sphere","size":[0.48,0.48,0.48],"at":[0,0.24,0],"color":"#e56635","surface":"plastic"}],"actors":[],"demoLabel":"Kayu, logam dan keramik"},
+  {"duration":1.6,"world":"park","time":"evening","actors":[{"name":"Mia","action":"wave","pose":4}],"demoLabel":"Sinar sore"},
+  {"duration":1.4,"world":"city","time":"night","weather":"rain","actors":[{"name":"Ari","pose":3}],"demoLabel":"Jalan basah • malam"},
+  {"duration":1.5,"worldPro":{"id":"kota","place":"halte","traffic":["schoolBus","angkot"]},"time":"night","actors":[],"demoLabel":"Lampu kota"},
+  {"duration":1.6,"world":"house","time":"morning","actors":[{"name":"Mia","pose":4,"facial":{"blink":false}}],"director":{"size":"close","move":"push"},"demoLabel":"Fokus dan warna"}
+ ]
+}

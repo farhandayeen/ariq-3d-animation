@@ -43,6 +43,7 @@ function decorate(parent,objects=[]){
   const geo={box:()=>new T.BoxGeometry(),sphere:()=>new T.SphereGeometry(.5,24,14),cone:()=>new T.ConeGeometry(.5,1,16),cylinder:()=>new T.CylinderGeometry(.5,.5,1,20)}[obj.shape]()
   const piece=join(parent,new T.Mesh(geo,new T.MeshStandardMaterial({color:obj.color,roughness:.68})),...obj.at)
   piece.userData.custom=true
+  if(window.story.cinema&&obj.surface)piece.userData.surface=piece.userData.signatureSurface=obj.surface
   piece.scale.set(...obj.size);piece.rotation.set(...(obj.rotation||[0,0,0]))
  }
 }
@@ -358,7 +359,10 @@ window.frame=(f,audit=false,probe=false)=>{
  world=scenery(s);current=s;fx?.prepare(world,s)
  if(s.motion)registerWorld(s,world)}
  world.userData.tick?.(t,u)
- if(!audit){
+ if(!audit&&fx?.cinema){
+  ctx.setTransform(W/1080,0,0,W/1080,0,0)
+  placeCamera()
+ }else if(!audit){
  if(s.motion||custom){
  bg.shot=null
  if(fx)fx.background(world,cam,s,t);else renderer.render(world,cam)
@@ -407,7 +411,7 @@ window.frame=(f,audit=false,probe=false)=>{
   if(feet.length!==2||Math.abs(Math.min(...feet)-floor)>.036)throw Error('Kontak telapak kaki tidak valid')
  }
  if(audit&&s.live)checkContact(world,model.root,s.live)
- if(audit)continue
+ if(audit||fx?.cinema)continue
  if(rest){
   // Project both contact shadows with exactly the same camera as the floor.
   for(const h of [0,.305]){
@@ -451,16 +455,18 @@ window.frame=(f,audit=false,probe=false)=>{
  if(audit)return true
  if(fx){
   fx.actors(scene,s)
-  if(!s.siteState)weatherFX(ctx,s,t,back)
+  if(!s.siteState&&!fx.cinema)weatherFX(ctx,s,t,back)
   if(window.visualQA)validate(scene,world,cam,s)
  }
- renderer.render(scene,cam)
- if(fx&&s.weather==='rain'&&['city','highway','street'].includes(s.world)){
+ if(fx?.cinema)fx.cinema.render(world,scene,cam,s,t)
+ else renderer.render(scene,cam)
+ if(fx&&!fx.cinema&&s.weather==='rain'&&['city','highway','street'].includes(s.world)){
   const p=new T.Vector3(0,floor,0).project(cam)
   ctx.save();ctx.globalAlpha=.21;ctx.translate(0,(1-p.y)*1920);ctx.scale(1,-1)
   ctx.drawImage(renderer.domElement,0,0,1080,1920);ctx.restore()
  }
  ctx.drawImage(renderer.domElement,0,0,1080,1920)
+ if(fx?.cinema&&s.tint){ctx.fillStyle=s.tint+'38';ctx.fillRect(0,0,1080,1920)}
  let g=ctx.createRadialGradient(540,950,445,540,950,1120);g.addColorStop(0,'#28132a00');g.addColorStop(1,'#21123655');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)
  if(s.siteState&&!indoor(s)){
   const v=stateAt(s.siteState,u)

@@ -137,10 +137,11 @@ def video(path,folder):
         try:run('ffmpeg','-loglevel','error','-y','-i',path,'-map','0:s:0',folder/'transcript.srt')
         except sp.CalledProcessError:print('Subtitle gambar tidak dapat diekstrak')
     return dict(title=path.stem,characters={'Ari':{}},shots=shots,referenceFrames=end,needsReview=True)
-def geometry(data):
+def geometry(data,cinema=False):
     check(isinstance(data,list) and len(data)<=160,'Maksimum 160 objek per daftar')
     for obj in data:
         check(isinstance(obj,dict) and obj.get('shape') in ('box','sphere','cone','cylinder'),'shape tidak valid')
+        if cinema:check(obj.get('surface','plastic') in ('plastic','skin','wood','metal','glass','fabric','ceramic','brick','road','roof','hair'),'surface tidak valid')
         check(re.fullmatch('#[0-9a-fA-F]{6}',str(obj.get('color',''))),'Warna objek tidak valid')
         for key in ['at','size','rotation']:
             vec=obj.get(key,[0,0,0] if key=='rotation' else None)
@@ -148,6 +149,14 @@ def geometry(data):
 MOTIONS=['depart','walk','run','sitDown','standUp','handshake','handoff','hug','drive']
 def normalize(doc):
     check(isinstance(doc,dict) and isinstance(doc.get('shots'),list) and doc['shots'],'shots harus berupa daftar berisi adegan')
+    if 'cinema' in doc:
+        opts=doc['cinema']
+        ranges=dict(ao=(0,1),rays=(0,1.5),bloom=(0,1),dof=(0,1.5),warmth=(-1,1),exposure=(.45,1.8),focus=(.1,100))
+        check(isinstance(opts,dict) and set(opts)<=set(ranges)|{'style','shadowSize'},'opsi cinema tidak dikenal')
+        check(opts.get('style','ariq-signature')=='ariq-signature','style cinema')
+        check(type(opts.get('shadowSize',1024)) is int and opts.get('shadowSize',1024) in (512,1024,2048),'shadowSize')
+        for k,(lo,hi) in ranges.items():
+            if k in opts:check(type(opts[k]) in (float,int) and lo<=opts[k]<=hi,'cinema '+k)
     check('quality' not in doc or doc['quality'] in ('draft','standard','high','cinematic'),'quality tidak valid')
     cast=doc.get('characters');check(isinstance(cast,dict) and cast,'characters wajib diisi')
     import evolution
@@ -156,7 +165,7 @@ def normalize(doc):
         check(isinstance(ch,dict) and name.strip() and name not in ('__proto__','constructor','prototype'),'Nama atau karakter tidak valid')
         check('dnaRef' not in ch,'gunakan --cast saat plan')
         if 'dna' in ch:evolution.resolve(ch,ids)
-        geometry(ch.get('accessories',[]))
+        geometry(ch.get('accessories',[]),'cinema' in doc)
         if 'anatomy' in ch:check(ch['anatomy'] in ('soft','balanced','athletic'),'anatomy tidak valid')
         for field in ('hair','skin','shirt','iris'):
             if field in ch:check(re.fullmatch('#[a-fA-F0-9]{6}',str(ch[field])),field+' harus #RRGGBB')
@@ -177,7 +186,7 @@ def normalize(doc):
         check(s.setdefault('world','studio') in WORLDS and s.setdefault('camera','push' if s['world'] in PRESETS and s.get('actors')==[] else 'wide') in CAMERAS,msg+'world/camera')
         check(s.get('time','noon') in CAT['times'] and s.get('weather','clear') in CAT['weather'],msg+'time/weather')
         if 'tint'  in s:check(re.fullmatch('#[0-9a-fA-F]{6}',str(s['tint'])),msg+'tint')
-        geometry(s.get('set',[]))
+        geometry(s.get('set',[]),'cinema' in doc)
         actors=s.get('actors');check(isinstance(actors,list) and 0<=len(actors)<=2,msg+'perlu 0 hingga 2 aktor')
         names=[]
         for a in actors:

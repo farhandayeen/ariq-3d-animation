@@ -1,3 +1,9 @@
+# ariq-3d-animation v2.5.0
+
+- Ariq Signature opsional menambahkan PBR prosedural, toon-PBR, simulasi hamburan kulit dan refleksi lingkungan.
+- Aktor berbagi bayangan dengan dunia. Tambahan efek mencakup oklusi ambien, berkas cahaya dan pascaproses sinematik.
+- Menambah validasi cinema dan surface, contoh delapan adegan, QA eksposur dan opsi lebar 2160 eksperimental. Jalur quality lama tetap tersedia.
+
 # ariq-3d-animation v2.4.0
 
 - World Builder Pro menambah bangunan modular, perpindahan luar dan dalam melalui potongan kamera, blok kota deterministik dan 18 preset Indonesia.

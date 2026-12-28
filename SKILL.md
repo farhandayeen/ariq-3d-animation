@@ -4,10 +4,12 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # ariq-3d-animation
+Untuk tampilan sinematik, ikuti [Ariq Signature](references/cinematic.md). Tambahkan cinema hanya bila diminta. Periksa eksposur, fokus dan kontak bayangan melalui QA sebelum render.
+
 
 Untuk lokasi modular Indonesia, baca [World Builder Pro](references/world-pro.md). Gunakan worldPro dengan ID stabil dan periksa world-state.json setelah QA. Buka pintu sebelum berpindah antara luar dan dalam. Pertahankan builder dan living lama di shot yang sudah ada.
 

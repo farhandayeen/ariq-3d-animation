@@ -39,7 +39,7 @@ def main():
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
         if key=='render':
             q.add_argument('--reviewed',action='store_true',required=True)
-            q.add_argument('--width',type=int,choices=[180,360,540,720,1080],default=1080)
+            q.add_argument('--width',type=int,choices=[180,360,540,720,1080,2160],default=1080)
     p.add_argument('folder',type=Path)
     args=ap.parse_args();d=args.folder.resolve();cmd=args.cmd
     src=d/'story.json';plan=d/'timeline.json';audio=d/'source.wav';out=d/'film.mp4';stamp=d/'review.sha256'

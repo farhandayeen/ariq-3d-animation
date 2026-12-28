@@ -14,7 +14,7 @@ function tile(kind){
    hair:12+10*sin(x*1.57+2*sin(y*.049))+grain*8,
    brick:y%16===0||(x+(y>>4)%2*16)%32===0?40:grain*10,
    roof:y%16<2?56:15+13*cos(x*.3927),
-   skin:grain*6,road:grain*55,ceramic:x%32===0||y%32===0?30:grain*4
+    plastic:grain*5,skin:grain*6,road:grain*55,ceramic:x%32===0||y%32===0?30:grain*4
   }[kind]
   data.set([255-pattern,255-pattern,255-pattern,255],4*(y*n+x))
  }
@@ -36,13 +36,15 @@ function finish(m,kind,level){
  }
  m.needsUpdate=true
 }
+import {signature} from './signature.js'
 export function visuals(renderer,doc,w,h){
- const level=['','draft','standard','high','cinematic'].indexOf(doc.quality)
+ const cinema=doc.cinema&&signature(renderer,doc.cinema,w,h)
+ const level=cinema?3:['','draft','standard','high','cinematic'].indexOf(doc.quality)
  if(level<1)return null
  const fine=level>=3
  renderer.shadowMap.enabled=fine
  renderer.shadowMap.type=T.PCFSoftShadowMap
- const target=fine&&new T.WebGLRenderTarget(w,h,{depthTexture:new T.DepthTexture(w,h),samples:level===4?4:0})
+ const target=fine&&!cinema&&new T.WebGLRenderTarget(w,h,{depthTexture:new T.DepthTexture(w,h),samples:level===4?4:0})
  const uniforms={farPlane:{value:25},rgb:{value:target.texture},depthMap:{value:target.depthTexture},focus:{value:10},amount:{value:level===4?1:.58},mist:{value:0},rays:{value:0},sun:{value:new T.Vector2()}}
  const mat=new T.ShaderMaterial({uniforms,vertexShader:`
  varying vec2 v;
@@ -93,12 +95,13 @@ export function visuals(renderer,doc,w,h){
    if(o.userData.wind||o.userData.cloud)moving.push([o,o.position.x])
    if(!m.isMeshStandardMaterial)return
    o.receiveShadow=fine;o.castShadow=fine&&o.position.y>.04&&!o.userData.cloud
-   const kind=({0x985337:'wood',0xd4a26e:'wood',0x495465:'road',0x71bace:'glass',0x304c6d:'glass',0xffce72:'glass',0x25374e:'metal',0x87969f:'metal',0xffcd82:'brick',0xffdfa2:'brick',0xffe3b3:'ceramic'})[k]
-   if(o.geometry.type==='ConeGeometry'){o.material=m.clone();finish(o.material,'roof',level)}
+   const kind=o.userData.signatureSurface||({0x985337:'wood',0xd4a26e:'wood',0x495465:'road',0x71bace:'glass',0x304c6d:'glass',0xffce72:'glass',0x25374e:'metal',0x87969f:'metal',0xffcd82:'brick',0xffdfa2:'brick',0xffe3b3:'ceramic'})[k]
+   if(!o.userData.signatureSurface&&o.geometry.type==='ConeGeometry'){o.material=m.clone();finish(o.material,'roof',level)}
    else if(kind)finish(m,kind,level)
    if(night&&[0xffcb5a,0xffce72,0xffdb76].includes(k)){m.emissive.setHex(k);m.emissiveIntensity=1.3}
    if(kind==='road'&&rain)m.roughness=.19
   })
+  cinema?.prepare(world,s)
   world.userData.moving=moving
   if(s.weather==='fog')world.fog=new T.FogExp2(0xc3daeb,.043)
   if(indoor(s)&&!night){
@@ -129,7 +132,7 @@ export function visuals(renderer,doc,w,h){
    else m.emissive.setHex(o.userData.baseGlow)
   })
  }
- return {level,prepare,background,actors}
+ return {level,prepare,background,actors,cinema}
 }
 export function weatherFX(ctx,s,t,back){
  if(indoor(s)||s.weather!=='rain')return

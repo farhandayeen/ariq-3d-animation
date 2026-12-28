@@ -1,0 +1,31 @@
+{
+  "version": "2.5.0",
+  "mp4": false,
+  "studioOffline": "passed",
+  "cleanInstallTestsAndRebuild": "passed",
+  "npmAuditVulnerabilities": 0,
+  "strictComparison": {
+    "legacy16-visual": 40,
+    "old210": 66,
+    "changed": 0
+  },
+  "demo": {
+    "geometryFrames": 363,
+    "screenshots": 32,
+    "errors": [],
+    "warnings": [
+      "[.WebGL-0x3994001f0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3994001f0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3994001f0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3994001f0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "1080x1920": {
+    "geometryFrames": 363,
+    "screenshots": 1,
+    "errors": [],
+    "warnings": [
+      "[.WebGL-0x3c1c001ebc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    ]
+  }
+}

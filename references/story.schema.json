@@ -3,6 +3,57 @@
   "title": "ariq-3d-animation",
   "type": "object",
   "properties": {
+    "cinema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "const": "ariq-signature"
+        },
+        "shadowSize": {
+          "enum": [
+            512,
+            1024,
+            2048
+          ]
+        },
+        "ao": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rays": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "bloom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dof": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "warmth": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0.45,
+          "maximum": 1.8
+        },
+        "focus": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        }
+      }
+    },
     "audioSync": {
       "type": "object",
       "additionalProperties": false,
@@ -317,6 +368,7 @@
             "items": {
               "type": "object",
               "properties": {
+                "surface": {"enum":["plastic","skin","wood","metal","glass","fabric","ceramic","brick","road","roof","hair"]},
                 "shape": {
                   "enum": [
                     "box",
@@ -755,6 +807,7 @@
             "items": {
               "type": "object",
               "properties": {
+                "surface": {"enum":["plastic","skin","wood","metal","glass","fabric","ceramic","brick","road","roof","hair"]},
                 "shape": {
                   "enum": [
                     "box",
