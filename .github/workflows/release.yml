@@ -1,0 +1,19 @@
+name: Publish Studio Produksi 2.0.0
+on:
+  push:
+    branches: [publish-studio-200]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish audited assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c checksums
+          gh release create v2.0.0 --target 418e0c36404f6aa5d623c6b82f37b94dee3b9e0e --latest --title 'ariq-3d-animation v2.0.0 — Studio Produksi' --notes-file notes.md CHANGELOG.md *.zip *.html

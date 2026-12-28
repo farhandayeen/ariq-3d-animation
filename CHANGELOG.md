@@ -1,0 +1,92 @@
+# ariq-3d-animation v2.0.0
+
+- Studio Produksi dengan perencanaan beat, pemeriksaan kontinuitas dan storyboard per shot.
+- Pratinjau HTML offline dengan audio, navigasi sampel dan ekspor catatan revisi.
+- Subtitle SRT, QA otomatis dan ZIP proyek dengan manifest SHA-256.
+- Perintah plan, qa, render dan verify lama tetap tersedia.
+
+# ariq-3d-animation v1.9.0
+
+- Audio Intelligence opsional dengan dialog multi-karakter, sintesis lokal dan masukan vokal.
+- Sinkronisasi fonem, emosi, subtitle, serta penurunan volume latar otomatis.
+- QA per frame dan pemeriksaan pergantian pembicara. Lihat [panduan](references/audio.md).
+
+# ariq-3d-animation v1.8.0
+
+- Menambahkan arahan per shot dan pemilihan otomatis lewat --direct.
+- Menambahkan sembilan mode kamera, framing berdasarkan geometri, perpindahan fokus dialog, pengaturan lensa dan ritme gerak.
+- Menambahkan pemeriksaan urutan aktor, laporan kamera per frame dan daftar shot.
+- Menyertakan contoh Surat untuk Nara serta pengujian kontinuitas lensa dan kompatibilitas.
+
+# ariq-3d-animation v1.7.0
+
+- Menambah tiga profil anatomi opsional, bentuk rahang, siku, jari, lutut dan pergelangan.
+- Menambah 12 ekspresi, transisi bertahap, warna iris, gerak pupil dan kedipan. Semua nomor pose lama tetap berlaku.
+- Menambahkan galeri, naskah 18 adegan, pemeriksaan telapak dan pengujian interpolasi ekspresi.
+
+# ariq-3d-animation v1.6.0
+
+- Menambah enam lokasi, empat peran NPC, lalu lintas bersinyal dan alam bergerak.
+- Menambah panel interaktif, sofa, aksi makan dan integrasi ranjang.
+- Menambah tiga jalur navigasi, kontinuitas lokasi, pemeriksaan pijakan dan kontak tangan.
+- Menyertakan contoh 18 shot dan uji regresi kamera serta keadaan dunia.
+
+# ariq-3d-animation v1.5.0
+
+- Menambahkan empat preset visual opsional dengan material prosedural, pencahayaan, detail karakter dan lingkungan.
+- Menambahkan pascaproses berbasis kedalaman, cuaca bergerak dan refleksi jalan hujan.
+- Menambahkan pemeriksaan visual, pembanding frame dan dua naskah contoh. Naskah tanpa quality memakai jalur v1.4.0.
+
+# ariq-3d-animation v1.4.0
+
+- Menambah enam lokasi prosedural, pengenalan naskah dan konfigurasi builder pada JSON.
+- Kamera mendekat perlahan pada shot tanpa pemain di enam lokasi baru. Tetapkan `"camera": "wide"` untuk tampilan tetap.
+- Menyelaraskan kamera karakter dan latar baru, membatasi hujan interior pada jendela dan mencegah ranjang ganda saat tidur.
+- Menambahkan contoh 12 shot, pratinjau dan pengujian validasi. Delapan lokasi lama tetap tersedia.
+
+# ariq-3d-animation v1.3.0
+
+- Menambah pilihan motion untuk kontak kaki dan genggaman, perpindahan kendaraan, deteksi tabrakan, transisi pose, ayunan rambut dan pakaian serta interaksi dua karakter.
+- Menambahkan pemeriksaan geometri pada setiap frame motion dan lima sampel visual per shot.
+- Menyertakan examples/physics.json dan examples/interaksi.json. Naskah lama dapat dijalankan tanpa migrasi.
+- Bayangan kontak mengikuti posisi sepatu dan roda pada adegan motion. Kamera bergerak membentuk busur saat dua tokoh berinteraksi.
+- Kolom demoLabel menampilkan nama adegan dan indikator progres sesuai jumlah shot. Hapus kolom ini untuk video tanpa label.
+
+## Instalasi dan demo v1.3.0
+
+Ekstrak ariq-3d-animation-v1.3.0.skill.zip ke direktori skill. Ikuti docs/instalasi.md dan jalankan npm ci serta npm test di dalam folder ariq-3d-animation.
+
+Video ariq-3d-animation-demo-v1.3.0.mp4 memuat 14 adegan dari examples/physics.json. Durasi 24,2 detik, 1080 × 1920, 30 fps, tanpa audio. Panduan gerak tersedia di references/physics.md.
+
+Lisensi Apache-2.0 atas nama Farhan Ariq Fedayeen. Three.js mengikuti MIT dan Anton mengikuti SIL OFL 1.1.
+
+# ariq-3d-animation v1.2.1
+
+Rilis stabil ini mencakup seluruh perubahan sejak v1.0.0.
+
+## Perbaikan v1.2.1
+
+- Saat tidur dan rebahan, dasar kasur mengikuti permukaan lantai bawaan dan ukuran pemeran. Punggung bertumpu pada kasur dan kepala pada bantal. Kamera lantai dan karakter kini menggunakan proyeksi yang sama.
+- Payung memakai 12 panel simetris. Pegangan, batang, rusuk, dan ujung atas mengikuti satu sumbu.
+- Pengujian tambahan memeriksa kontak pada 72 kombinasi pemeran, lokasi, dan pose serta kesimetrisan payung.
+
+## Fitur v1.2.0
+
+- Animation Behavior Library menambahkan variasi jalan dan lari, duduk, menulis, membaca dan membalas pesan, menelepon, berbincang, menunjuk, mengangkat tangan, tidur, dan rebahan.
+- Empat model motor, helm otomatis, dan pilihan tampilan kabin melalui jendela atau dari luar.
+- Payung otomatis saat berjalan dalam hujan jika tangan tersedia.
+
+## Fitur v1.1.0
+
+- Sembilan anggota keluarga, 12 gaya rambut, properti satu atau dua tangan, lima jenis kendaraan, dan gerak pedal sepeda.
+- Preset lokasi, waktu, cuaca, serta impor SRT dan gaya subtitle Telolet.
+
+## Instalasi dan demo
+
+Ekstrak ariq-3d-animation-v1.2.1.skill.zip ke direktori skill. Buka folder ariq-3d-animation, ikuti docs/instalasi.md dan jalankan npm ci serta npm test.
+
+Gerak-v1.2.1.mp4 menampilkan 28 adegan dari examples/gerak.json selama 28 detik, vertikal 1080 × 1920, 30 fps, tanpa audio. Label, indikator kemajuan dan penyesuaian langkah antargaya dibuat khusus untuk demo.
+
+Kendaraan menggunakan kamera relatif tetap. Deteksi tinggi kasur mencakup lantai bawaan. Geometri tambahan dalam set belum memengaruhi posisi kasur.
+
+Copyright 2026 Farhan Ariq Fedayeen. Kode dan aset asli berlisensi Apache-2.0. Three.js mengikuti MIT dan Anton mengikuti SIL OFL 1.1.
