@@ -317,6 +317,9 @@
                   },
                   "minItems": 3,
                   "maxItems": 3
+                },
+                "grounded": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -343,6 +346,24 @@
               "fog",
               "cloudy"
             ]
+          },
+          "motion": {
+            "enum": [
+              "walk",
+              "run",
+              "sitDown",
+              "standUp",
+              "depart",
+              "handshake",
+              "handoff",
+              "hug",
+              "drive"
+            ]
+          },
+          "distance": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 12
           }
         },
         "required": [

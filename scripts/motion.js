@@ -59,6 +59,7 @@ export function limb(group,color,endColor,r,shoe,box){
  const lower=box(group,endColor,0,0,0,r*.91,1,r*.91,r*.42)
  const joint=box(group,endColor,0,0,0,r,r,r,r*.49)
  const tip=shoe?box(group,0xf07839,0,0,0,.219,.15,.354,.064):box(group,endColor,0,0,0,.209,.207,.219,.1)
+ if(shoe)tip.userData.sole=true
  return (a,b,pole,length)=>{
   const axis=b.clone().sub(a),d=axis.length()
   if(d>2*length)throw Error('Target di luar jangkauan')
@@ -68,7 +69,7 @@ export function limb(group,color,endColor,r,shoe,box){
   segment(upper,a,mid);segment(lower,mid,b);tip.position.copy(b)
  }
 }
-function item(group,kind,b){
+export function item(group,kind,b){
  if(kind==='box'){
   b(group,0xc18a50,0,0,0,.78,.58,.54,.018)
   b(group,0xe7be7d,0,0,0,.138,.594,.555,.006)
@@ -163,9 +164,9 @@ function transport(g,type,b,node,model,outside){
   else b(g,steel,s*.223,.534,.295,.226,.041,.05,.018)
   return [axle,b(g,ink,s*.305,0,0,.221,.048,.168,.018)]
  })
- return (t,arms,legs)=>{
-  const phase=bike?2*PI*t:0
-  wheels.forEach(w=>w.rotation.x=t*(bike?4*PI:9))
+ return (t,arms,legs,distance)=>{
+  const phase=bike?(distance==null?2*PI*t:distance/(2*radius)):0
+  wheels.forEach(w=>w.rotation.x=distance==null?t*(bike?4*PI:9):distance/radius)
   sides.forEach((s,i)=>{
    const [axle,pedal]=pedals[i],a=phase+i*PI
    axle.rotation.x=a
@@ -182,7 +183,7 @@ export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
  const scale=catalog.family[ch.role]?.[3]||1
  root.scale.setScalar(scale)
  const cache=new Map()
- return (a,t,outside=false)=>{
+ return (a,t,outside=false,distance)=>{
   const kind=a.vehicle||a.prop,count=a.vehicle?2:catalog.hands[kind]||0
   cache.forEach(r=>r.group.visible=false)
   arms.forEach((o,i)=>o.visible=i<2-count)
@@ -195,7 +196,7 @@ export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
    if(a.vehicle){
     const feet=outside?[]:sides.map(()=>limb(group,ink,ink,.188,true,box))
     const move=transport(group,kind,box,node,a.model,outside)
-    cache.set(key,{group,pose:t=>torso.position.y=move(t,hands,feet)})
+    cache.set(key,{group,pose:(t,d)=>torso.position.y=move(t,hands,feet,d)})
    }else{
     const obj=node(group,count===2?0:.455,count===2?.325:.384,count===2?.554:.501)
     item(obj,kind,box)
@@ -206,6 +207,6 @@ export function rig({root,torso,arms,legs,blue,skin,ch,box,node}){
     cache.set(key,{group})
    }
   }
-  const r=cache.get(key);r.group.visible=true;r.pose?.(t)
+  const r=cache.get(key);r.group.visible=true;r.pose?.(t,distance)
  }
 }

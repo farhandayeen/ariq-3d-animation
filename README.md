@@ -43,6 +43,17 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Gerak dan kontak 1.3
+
+Baca [panduan motion](references/physics.md) untuk pijakan kaki, genggaman dinamis, kendaraan bergerak, tabrakan, peralihan pose, gerak rambut dan pakaian, interaksi dua tokoh, serta pemeriksaan geometri otomatis.
+
+~~~sh
+python3 scripts/ariq.py plan ../gerak13 --json examples/physics.json
+python3 scripts/ariq.py qa ../gerak13
+~~~
+
+![Empat belas adegan gerak dan kontak](assets/physics.jpg)
+
 ## Animation Behavior Library 1.2
 
 [Petunjuk gerakan dan kendaraan](references/gerak.md) · [Naskah JSON](examples/gerak.json) · [Contoh teks](examples/gerak.txt)

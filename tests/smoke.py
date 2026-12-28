@@ -41,6 +41,17 @@ class TestPlan(unittest.TestCase):
     def test_cabin(self):
         for text,field,val in [('Ari naik motor','helmet',True),('Ari naik motor tanpa helm','helmet',False),('Ari duduk di mobil terlihat dari jendela','view','window'),('Ari naik bus eksterior','view','exterior')]:
             self.assertEqual(normalize(textplan(text))['shots'][0]['actors'][0][field],val)
+    def test_physics(self):
+        source=json.loads(read('physics.json'))
+        self.assertEqual(normalize(source)['frames'],726)
+        for prompt,m in [('Ari dan Nia bersalaman','handshake'),('Ari dan Nia berpelukan','hug'),('Ari dan Nia serah terima kardus','handoff'),('Ari berkendara maju dengan motor','drive'),('Dita bangkit dan berjalan','depart')]:
+            self.assertEqual(normalize(textplan(prompt))['shots'][0]['motion'],m)
+        for bad in [dict(motion='oops'),dict(motion='hug'),dict(motion='drive'),dict(distance=-1)]:
+            d=copy.deepcopy(source)
+            d['shots'][0].update(bad)
+            with self.assertRaises(ValueError):normalize(d)
+        source['shots'][-1]['set'][0]['at'][1]+=1
+        with self.assertRaisesRegex(ValueError,'melayang'):normalize(source)
     def test_examples(self):
         for name,n in [('layang.json',120),('wisuda.json',177)]:
             self.assertEqual(normalize(json.loads(read(name)))['frames'],n)

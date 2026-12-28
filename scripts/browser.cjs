@@ -7,7 +7,7 @@ fs.mkdirSync(folder,{recursive:true})
 ;(async()=>{
  const executablePath=process.env.CHROMIUM||['/usr/bin/chromium','/usr/bin/google-chrome'].find(x=>fs.existsSync(x))
  const browser=await require('playwright').chromium.launch({executablePath,args:['--enable-unsafe-swiftshader']})
- let errors=[],warnings=[],done=0
+ let errors=[],warnings=[],done=0,checked=0
  try{
  const p=await browser.newPage()
  p.on('pageerror',e=>errors.push(e.message)).on('requestfailed',r=>errors.push(r.url()))
@@ -19,6 +19,12 @@ fs.mkdirSync(folder,{recursive:true})
   const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
   await p.evaluate(async data=>document.fonts.add(await new FontFace('Anton','url(data:font/ttf;base64,'+data+')').load()),font)
  }
+ if(qa)for(const s of story.shots.filter(x=>x.motion)){
+  await p.evaluate(([a,b])=>{
+   for(let i=a;i<b;i++)try{window.frame(i,true)}catch(e){throw Error('Frame '+i+' '+e.message)}
+  },[s.start,s.end])
+  checked+=s.end-s.start
+ }
  const ids=qa?story.qaFrames:Array.from({length:story.frames},(_,i)=>i)
  for(let i of ids){
  let data=await p.evaluate(f=>window.frame(f),i)
@@ -27,5 +33,5 @@ fs.mkdirSync(folder,{recursive:true})
  }
  if(errors.length)throw Error(errors.join('\n'))
  }catch(e){errors.push(String(e));throw e}
- finally{fs.writeFileSync(path.join(dir,mode+'.json'),JSON.stringify({done,errors,warnings},null,2));await browser.close()}
+ finally{fs.writeFileSync(path.join(dir,mode+'.json'),JSON.stringify({done,checked,errors,warnings},null,2));await browser.close()}
 })()

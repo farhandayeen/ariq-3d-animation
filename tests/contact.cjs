@@ -100,3 +100,15 @@ for(const o of [...shaft.children,...canopy.children]){
 }
 for(let i=0;i<6;i++)close(panels[i+6].geometry.parameters.phiStart-panels[i].geometry.parameters.phiStart,Math.PI)
 console.log('Umbrella axis and opposite panels passed')
+// Wheel phase must follow distance, independent of playback time.
+for(const vehicle of ['bicycle','motorcycle','car','bus','angkot']){
+ const radius=['bicycle','motorcycle'].includes(vehicle)?.395:.343
+ for(const distance of [0,.3,2,6]){
+  pose({vehicle},77,false,distance)
+  const vehicleGroup=root.children.find(g=>g.visible&&g.children.some(w=>w.children.some(m=>m.geometry?.type==='TorusGeometry')))
+  const wheels=vehicleGroup.children.filter(w=>w.children.some(m=>m.geometry?.type==='TorusGeometry'))
+  assert.equal(wheels.length,radius===.395?2:4)
+  for(const w of wheels)close(w.rotation.x*radius,distance)
+ }
+}
+console.log('Wheel distance and rotation passed for five vehicles')

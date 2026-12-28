@@ -15,6 +15,8 @@ def montage(paths,file):
     sp.run(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-i','-','-vf',f'scale=144:256,tile={cols}x{rows}:padding=2','-frames:v','1',str(file)],input=b''.join(p.read_bytes() for p in paths),check=True)
 def samples(doc):
     ids={i for s in doc['shots'] for i in (s['start'],(s['start']+s['end'])//2,s['end']-1)}
+    for s in doc['shots']:
+        if s.get('motion'):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
     return sorted(i for i in ids if 0<=i<doc['frames'])

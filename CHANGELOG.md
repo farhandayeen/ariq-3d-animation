@@ -1,3 +1,9 @@
+# ariq-3d-animation v1.3.0
+
+- Menambah pilihan motion untuk kontak kaki dan genggaman, perpindahan kendaraan, deteksi tabrakan, transisi pose, ayunan rambut dan pakaian serta interaksi dua karakter.
+- Menambahkan pemeriksaan geometri pada setiap frame motion dan lima sampel visual per shot.
+- Menyertakan examples/physics.json dan examples/interaksi.json. Naskah lama dapat dijalankan tanpa migrasi.
+
 # ariq-3d-animation v1.2.1
 
 Rilis stabil ini mencakup seluruh perubahan sejak v1.0.0.

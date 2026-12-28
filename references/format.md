@@ -30,6 +30,7 @@ Durasi dalam detik dikonversi ke 30 fps memakai pembulatan kumulatif. end eksklu
 | actors | Nol hingga dua objek dengan name yang didefinisikan dalam characters. Daftar kosong untuk shot lingkungan. |
 | world | studio, park, beach, classroom, market, street, village, mountains |
 | vehicle, time, weather, subtitles | Lihat [aturan kontak dan waktu](katalog.md). |
+| motion, distance | Opsional untuk [gerak dan kontak](physics.md). |
 | camera | wide, push, pull, arc, crane, close. Close dengan dua pemain memakai tampilan lebar. |
 | action | idle, walk, run, wave, jump, nod, think, talk dan [aksi tambahan](gerak.md) |
 | pose | Nomor 1–24 atau nama di poses.json. Pilih pose untuk tiap aktor. |

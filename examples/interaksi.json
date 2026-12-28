@@ -1,0 +1,59 @@
+{
+  "title": "Gerakan dan kontak",
+  "characters": {
+    "Nara": {
+      "style": "ponytail",
+      "shirt": "#D44951"
+    },
+    "Adi": {
+      "style": "sidepart"
+    }
+  },
+  "shots": [
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "handshake",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "handoff",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "hug",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "pose": 4
+        }
+      ]
+    }
+  ]
+}

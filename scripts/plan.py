@@ -80,6 +80,12 @@ def textplan(text):
             if action=='write' and prop=='book':prop='none'
             for n in names:cast.setdefault(n,dict(role=n) if n in roles else {'shirt':['#239ED2','#D45853','#29936B','#8257BF'][len(cast)%4]})
             shots.append(dict(duration=float(timing[1]) if timing else max(1.6,len(dialog)/13),direction=desc.strip(),caption=dialog.strip(),world=place,camera='arc' if action in ('walk','run') else 'push',actors=[dict(name=n,pose=pose,action=action,prop=prop if i==0 else 'none') for i,n in enumerate(names)]))
+            choreography=choose(desc,[('berjabat tangan|bersalaman','handshake'),('berpelukan','hug'),('serah terima kardus','handoff'),('mulai duduk','sitDown'),('bangkit dan berjalan','depart'),('bangkit dari kursi','standUp'),('berkendara maju','drive'),('berjalan maju','walk'),('berlari maju','run')],None)
+            if choreography:
+                shots[-1]['motion']=choreography
+                for person in shots[-1]['actors']:
+                    person['action']='idle'
+                    if choreography=='handoff':person['prop']='none'
             shots[-1].update(weather=weather,time=hour)
             if action=='walk' and place=='street' and not re.search('berjalan|walk',desc,re.I):
                 for actor in shots[-1]['actors']:actor['action']='talk' if dialog else 'idle'
@@ -133,6 +139,7 @@ def geometry(data):
         for key in ['at','size','rotation']:
             vec=obj.get(key,[0,0,0] if key=='rotation' else None)
             check(isinstance(vec,list) and len(vec)==3 and all(type(v) in [int,float] and abs(v)<=100 and (key!='size' or v>0) for v in vec),key+' perlu tiga angka yang valid')
+MOTIONS=['depart','walk','run','sitDown','standUp','handshake','handoff','hug','drive']
 def normalize(doc):
     check(isinstance(doc,dict) and isinstance(doc.get('shots'),list) and doc['shots'],'shots harus berupa daftar berisi adegan')
     cast=doc.get('characters');check(isinstance(cast,dict) and cast,'characters wajib diisi')
@@ -174,6 +181,25 @@ def normalize(doc):
             p=a.setdefault('pose',2)
             if isinstance(p,str):a['pose']=next((i+1 for i,row in enumerate(POSES) if row[0].lower()==p.lower()),0)
             check(type(a['pose'])==int and 1<=a['pose']<=24,msg+'pose harus 1–24 atau nama preset')
+        if 'motion' in s:
+            m=s['motion']
+            for obj in s.get('set',[]):
+                if 'grounded' in obj:
+                    check(type(obj['grounded']) is bool,msg+'grounded harus boolean')
+                    if obj['grounded']:
+                        check(not any(obj.get('rotation',[])),msg+'grounded untuk objek tanpa rotasi')
+                        floor=.0205 if s['world']=='park' else .03 if s['world'] in ('street','village','mountains') else 0
+                        bottom=obj['at'][1]-obj['size'][1]/2
+                        check(abs(bottom-floor)<.005,msg+'objek melayang atau menembus lantai')
+            check(m in MOTIONS,msg+'motion tidak dikenal')
+            pair=m in ('hug','handoff','handshake')
+            check(len(actors)==(2 if pair else 1),msg+'jumlah pemeran motion')
+            sizes=[CAT['family'][cast[n]['role']][3] if 'role' in cast[n] else 1 for n in names]
+            check(max(sizes)==min(sizes),msg+'gunakan dua tokoh berskala sama')
+            for a in actors:
+                check(('vehicle' in a)==(m=='drive') and not a.get('umbrella'),msg+'kombinasi kendaraan/payung')
+                check(a['action'] in ('idle','talk','nod',m) and a['prop'] in (['none','box','phone','flower'] if m in ('walk','run') else ['none']),msg+'aksi/properti motion')
+            if 'distance' in s:check(m in ('walk','run','depart','drive') and type(s['distance']) in (int,float) and 0<s['distance']<=12,msg+'distance')
         check(s.setdefault('speaker',names[0] if names else '') in (names or ['']),msg+'speaker')
         check(isinstance(s.setdefault('caption',''),str) and len(s['caption'])<=96,msg+'caption maks. 96 karakter')
     check(doc.get('referenceFrames',frames)==frames,'Durasi berubah dari referensi')

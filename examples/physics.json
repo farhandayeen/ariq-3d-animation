@@ -1,0 +1,213 @@
+{
+  "title": "Gerakan dan kontak",
+  "characters": {
+    "Nara": {
+      "style": "ponytail",
+      "shirt": "#D44951"
+    },
+    "Adi": {
+      "style": "sidepart"
+    }
+  },
+  "shots": [
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "walk",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4,
+          "prop": "box"
+        }
+      ],
+      "distance": 2
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "sitDown",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "standUp",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "run",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        }
+      ],
+      "distance": 2
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "handshake",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "handoff",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "studio",
+      "motion": "hug",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        },
+        {
+          "name": "Adi",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "drive",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4,
+          "vehicle": "bicycle"
+        }
+      ],
+      "distance": 6
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "drive",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4,
+          "vehicle": "motorcycle"
+        }
+      ],
+      "distance": 6
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "drive",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4,
+          "vehicle": "car",
+          "view": "window"
+        }
+      ],
+      "distance": 6
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "drive",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4,
+          "vehicle": "bus",
+          "view": "window"
+        }
+      ],
+      "distance": 6
+    },
+    {
+      "duration": 1.6,
+      "world": "street",
+      "motion": "drive",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4,
+          "vehicle": "angkot",
+          "view": "window"
+        }
+      ],
+      "distance": 6
+    },
+    {
+      "duration": 3,
+      "world": "studio",
+      "motion": "depart",
+      "actors": [
+        {
+          "name": "Nara",
+          "pose": 4
+        }
+      ]
+    },
+    {
+      "duration": 2,
+      "world": "street",
+      "motion": "walk",
+      "distance": 3,
+      "actors": [
+        {
+          "name": "Adi"
+        }
+      ],
+      "set": [
+        {
+          "shape": "box",
+          "at": [
+            1,
+            0.44,
+            0
+          ],
+          "size": [
+            0.48,
+            0.82,
+            0.8
+          ],
+          "color": "#BC6438",
+          "grounded": true
+        }
+      ]
+    }
+  ]
+}

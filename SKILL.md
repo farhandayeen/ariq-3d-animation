@@ -4,12 +4,16 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 
 # ariq-3d-animation
 
 Kerjakan cerita pengguna sampai MP4 dan pemeriksaan akhir jika pengguna meminta animasi. Jika permintaannya hanya analisis atau rencana, berhenti pada keluaran tersebut. Baca [format](references/format.md) dan [alur lima skill](references/integrasi.md). Gunakan folder skill sebagai direktori perintah. Gunakan direktori proyek baru di luar paket. PATH di bawah adalah jalur proyek yang sama pada semua tahap.
+
+## Gerak dan kontak 1.3
+
+Baca [panduan motion](references/physics.md). Untuk naskah baru gunakan motion jika pengguna meminta langkah terkunci, perjalanan kendaraan, gerak duduk atau bangkit, jabat tangan, serah terima kardus dan pelukan. Jangan menambah motion otomatis ke proyek lama. Cek jumlah pemeran dan skala yang sama saat berinteraksi. Periksa checked di qa.json serta kontak pada gambar. Jalankan npm run build setelah perubahan scripts/physics.js.
 
 ## Gerak dan kendaraan
 
