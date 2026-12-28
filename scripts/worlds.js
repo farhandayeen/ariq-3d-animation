@@ -1,6 +1,7 @@
 // Copyright 2026 Farhan Ariq Fedayeen • Apache-2.0
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {populate,district,places} from './living.js'
 import worlds from '../references/worlds.json'
 export const built=s=>Object.hasOwn(worlds,s.world)
 export const indoor=s=>built(s)&&worlds[s.world].indoor
@@ -43,7 +44,7 @@ export function buildWorld(scene,s,level=0){
   face.position.set(x,y,z+.055);scene.add(face)
  }
  function shade(x,z,w,d,y=.008){
-  orb(0x604938,x,y,z,w,.004,d).material=new T.MeshBasicMaterial({color:0x402438,transparent:true,opacity:.19,depthWrite:false})
+  const o=orb(0x604938,x,y,z,w,.004,d);o.material=new T.MeshBasicMaterial({color:0x402438,transparent:true,opacity:.19,depthWrite:false});return o
  }
  function plant(x,y,z,r){
   cylinder(0xc46041,x,y+.19*r,z,.22*r,.38*r,.156*r)
@@ -156,10 +157,12 @@ export function buildWorld(scene,s,level=0){
    cylinder(0xb2c8ca,.246,1.511,-3.337,.039,.518)
    box(0xb2c8ca,.246,1.752,-3.166,.08,.08,.342)
    plant(.744,1.249,-3, .882)
+   if(s.live?.object!=='fridge'){
    box(0xbee2dd,1.811,1.483,-2.681,1.166,2.966,1.179,.114)
    box(ink,1.811,2.115,-2.093,1.121,.035,.046)
    for(const y of [1.651,2.477])box(ink,1.455,y,-2.056,.073,.421,.079,.024)
    for(let i=0;i<3;i++)box([gold,accent,0xf26643][i],1.78+.15*i,2.36+.17*i,-2.079,.141,.15,.026).rotation.z=.29*i
+   }
   }else{
    const sleeping=s.actors.some(a=>['sleep','lie'].includes(a.action))
    if(!sleeping){
@@ -169,10 +172,12 @@ export function buildWorld(scene,s,level=0){
     box(white,-1.605,.814,-2.446,.613,.211,1.161,.089)
     box(wood,-2, .67,-2.446,.115,1.334,1.64,.043)
    }
+   if(s.live?.object!=='wardrobe'){
    box(wood,1.757,1.424,-2.925,1.37,2.848,1.044,.087)
    for(const i of [-1,1]){
     box(0xe0a665,1.757+i*.315,1.474,-2.378,.608,2.583,.092,.04)
     orb(gold,1.757+i*.117,1.422,-2.298,.057)
+   }
    }
    const x=sleeping?.976:.831,z=sleeping?-1.436:-1.966
    box(wood,x,.364,z,.628,.728,.595,.038)
@@ -241,7 +246,10 @@ export function buildWorld(scene,s,level=0){
   }
  }
  clouds()
- if(type==='house'||type==='school')building(type==='school')
+ const kit={box,orb,cylinder,sign,tree,plant,pane,shade}
+ if(places.includes(type))district(s,kit)
+ else if(type==='house'||type==='school')building(type==='school')
  else if(indoor(s))interior(type==='kitchen')
  else avenue(type==='city')
+ if(s.live)populate(scene,s,kit)
 }

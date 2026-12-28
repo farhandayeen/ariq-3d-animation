@@ -165,7 +165,7 @@ export function validate(scene,world,cam,s){
  for(const root of scene.children.filter(x=>x.visible&&x.isGroup)){
   root.updateMatrixWorld(true)
   let low=Infinity;root.traverseVisible(o=>{if(o.isMesh&&o.material.side!==T.BackSide)low=Math.min(low,new T.Box3().setFromObject(o,true).min.y)})
-  if(!s.motion&&s.actors.every(a=>["idle","wave","talk","think"].includes(a.action)&&!a.vehicle)&&low>.092)throw Error("Karakter melayang")
+  if(!s.motion&&!s.live?.route&&s.actors.every(a=>["idle","wave","talk","think"].includes(a.action)&&!a.vehicle)&&low>.092)throw Error("Karakter melayang")
   const p=root.position.clone().project(cam)
   if(!Number.isFinite(p.x)||Math.abs(p.x)>1)throw Error('Subjek di luar kamera')
  }

@@ -245,6 +245,22 @@
               "close"
             ]
           },
+          "living": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type":"string","minLength":1,"maxLength":48},
+              "reset": {"type":"boolean"},
+              "traffic": {"type":"boolean"},
+              "nature": {"type":"boolean"},
+              "npcs": {"type":"array","maxItems":4,"items":{"enum":["vendor","student","resident","pedestrian"]}},
+              "object": {"enum":["door","window","fridge","wardrobe"]},
+              "change": {"enum":["open","close"]},
+              "route": {"enum":["path","avoid","stairs"]},
+              "activity": {"enum":["sofa","eat","bed"]},
+              "props": {"type":"object","propertyNames":{"enum":["plant","crate"]},"additionalProperties":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}}
+            }
+          },
           "world": {
             "enum": [
               "park",
@@ -260,7 +276,7 @@
               "kitchen",
               "school",
               "highway",
-              "city"
+              "city", "warung", "minimarket", "mosque", "hospital", "terminal", "ricefield"
             ]
           },
           "caption": {

@@ -19,7 +19,7 @@ fs.mkdirSync(folder,{recursive:true})
   const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
   await p.evaluate(async data=>document.fonts.add(await new FontFace('Anton','url(data:font/ttf;base64,'+data+')').load()),font)
  }
- if(qa)for(const s of story.shots.filter(x=>x.motion)){
+ if(qa)for(const s of story.shots.filter(x=>x.motion||x.living)){
   await p.evaluate(([a,b])=>{
    for(let i=a;i<b;i++)try{window.frame(i,true)}catch(e){throw Error('Frame '+i+' '+e.message)}
   },[s.start,s.end])

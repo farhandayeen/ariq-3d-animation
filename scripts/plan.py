@@ -68,12 +68,13 @@ def textplan(text):
             place=choose(part,[('pantai|beach','beach'),('kelas|school|sekolah','classroom'),('pasar|market','market'),('taman|park|kebun','park'),('studio','studio')],place)
             place=choose(desc,[(r'\bdesa\b','village'),('gunung','mountains'),(r'\bjalan(?: raya)?\b','street')],place)
             place=choose(desc,[(r'\b(kamar tidur|kamar|bedroom)\b','bedroom'),(r'\b(dapur|kitchen)\b','kitchen'),(r'\b(kelas|classroom)\b','classroom'),(r'\b(sekolah|school)\b','school'),(r'\b(jalan raya|highway)\b','highway'),(r'\b(perkotaan|pusat kota|city|di kota)\b','city'),(r'\b(rumah|house)\b','house')],place)
+            place=choose(desc,[(r'\b(rumah sakit|hospital)\b','hospital'),(r'\bwarung\b','warung'),(r'\bminimarket\b','minimarket'),(r'\b(masjid|mosque)\b','mosque'),(r'\bterminal\b','terminal'),(r'\b(sawah|ricefield)\b','ricefield')],place)
             if PRESETS.get(place,{}).get('indoor'):desc=re.sub(r'\bkamar tidur\b','kamar',desc,flags=re.I)
             vehicle=choose(desc,[(r'\bmotor(?:cycle)?\b','motorcycle'),('sepeda','bicycle'),(r'\bmobil\b','car'),(r'\bbus\b','bus'),('angkot','angkot')],None)
             weather=choose(desc,[(r'\bhujan\b','rain'),('salju','snow'),('kabut','fog'),('mendung','cloudy')],'clear')
             hour=choose(desc,[('pagi','morning'),('sore','evening'),('malam','night')],'noon')
             roles=[m.group().lower().replace('-','_').replace(' ','_') for m in re.finditer(r'\b(?:kakek|nenek|bapak|ibu|tante|om|adik laki[ -]laki|adik perempuan|bayi)\b',desc,re.I)]
-            names=roles[:2] or [x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan sepeda motor angkot bus mobil hujan desa gunung siang mendung jalan rumah kamar tidur dapur sekolah raya kota pusat perkotaan house bedroom school kitchen city highway'.split()][:2] or [last]
+            names=roles[:2] or [x for x in re.findall(r'\b[A-Z][a-z]{1,20}\b',desc) if x.lower() not in 'di dan ia lalu buat buatkan animasi video cerita ketika sebuah seorang akhirnya kemudian pagi saat pada setelah sebelum taman pantai pasar kelas studio anak tiba the then in at a scene seorang sore hari malam dengan sepeda motor angkot bus mobil hujan desa gunung siang mendung jalan rumah kamar tidur dapur sekolah raya kota pusat perkotaan house bedroom school kitchen city highway warung minimarket masjid mosque sakit hospital terminal sawah ricefield'.split()][:2] or [last]
             last=names[0]
             action=choose(desc,[('lompat|loncat|jump','jump'),('lari|run','run'),('jalan|walk','walk'),('lambai|sapa|wave','wave'),('pikir|bingung|think','think'),('angguk|nod','nod')],'talk' if dialog else 'idle')
             action=choose(desc,[(r'balas|membalas|mengetik','replyWA'),(r'telepon|menelepon|menelpon','call'),(r'\bwa\b|whatsapp','readWA'),(r'(lihat|baca|cek).*?(hp|ponsel|handphone)','readPhone'),('menulis|tulis','write'),('tidur','sleep'),('baring|rebahan','lie'),('duduk','sit'),('ngobrol|berbincang','chat'),('angkat tangan','raise'),('menunjuk','point'),('jinjit','tiptoe'),('berbaris|tegap','march'),('jalan santai','stroll'),('joging|jogging|lari santai','jog'),('sprint|lari cepat','sprint'),('interval','interval')],action)
@@ -158,6 +159,7 @@ def normalize(doc):
             ch.setdefault('style',style);ch.setdefault('hair',hair);ch.setdefault('shirt',shirt)
         check(ch.get('style','crop') in CAT['styles'],'style tidak dikenal')
     check('levels' not in doc,'levels dihitung otomatis')
+    sites={}
     frames=0;total=0.
     for i,s in enumerate(doc['shots']):
         msg=f'Shot {i+1}: '
@@ -190,7 +192,7 @@ def normalize(doc):
             check(s['world'] in PRESETS and isinstance(b,dict) and set(b)<=set(['sign','accent','overview']),msg+'builder tidak valid')
             if 'accent' in b:check(re.fullmatch('#[a-fA-F0-9]{6}',str(b['accent'])),msg+'accent perlu warna hex')
             if 'overview' in b:check(type(b['overview']) is bool,msg+'overview boolean')
-            if 'sign' in b:check(s['world'] in ('city','school','highway') and isinstance(b['sign'],str) and 0<len(b['sign'].strip())<=22,msg+'sign maks. 22 karakter pada city, school atau highway')
+            if 'sign' in b:check(s['world'] in ('city','school','highway','warung','minimarket','mosque','hospital','terminal') and isinstance(b['sign'],str) and 0<len(b['sign'].strip())<=22,msg+'sign maks. 22 karakter pada city, school atau highway')
         if 'demoLabel' in s:
             check(isinstance(s['demoLabel'],str) and 0<len(s['demoLabel'].strip())<=48,msg+'demoLabel perlu 1–48 karakter')
         if 'motion' in s:
@@ -212,6 +214,9 @@ def normalize(doc):
                 check(('vehicle' in a)==(m=='drive') and not a.get('umbrella'),msg+'kombinasi kendaraan/payung')
                 check(a['action'] in ('idle','talk','nod',m) and a['prop'] in (['none','box','phone','flower'] if m in ('walk','run') else ['none']),msg+'aksi/properti motion')
             if 'distance' in s:check(m in ('walk','run','depart','drive') and type(s['distance']) in (int,float) and 0<s['distance']<=12,msg+'distance')
+        if 'living' in s:
+            from living import validate
+            validate(s,sites,cast,PRESETS,msg)
         check(s.setdefault('speaker',names[0] if names else '') in (names or ['']),msg+'speaker')
         check(isinstance(s.setdefault('caption',''),str) and len(s['caption'])<=96,msg+'caption maks. 96 karakter')
     check(doc.get('referenceFrames',frames)==frames,'Durasi berubah dari referensi')

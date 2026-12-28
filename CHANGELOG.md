@@ -1,3 +1,10 @@
+# ariq-3d-animation v1.6.0
+
+- Menambah enam lokasi, empat peran NPC, lalu lintas bersinyal dan alam bergerak.
+- Menambah panel interaktif, sofa, aksi makan dan integrasi ranjang.
+- Menambah tiga jalur navigasi, kontinuitas lokasi, pemeriksaan pijakan dan kontak tangan.
+- Menyertakan contoh 18 shot dan uji regresi kamera serta keadaan dunia.
+
 # ariq-3d-animation v1.5.0
 
 - Menambahkan empat preset visual opsional dengan material prosedural, pencahayaan, detail karakter dan lingkungan.

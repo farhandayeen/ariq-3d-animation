@@ -1,0 +1,255 @@
+{
+  "title": "Kampung Nara",
+  "quality": "standard",
+  "characters": {
+    "Nara": {
+      "style": "ponytail",
+      "shirt": "#CC4858"
+    }
+  },
+  "shots": [
+    {
+      "world": "warung",
+      "duration": 2,
+      "actors": [],
+      "living": {
+        "npcs": [
+          "vendor",
+          "resident"
+        ]
+      }
+    },
+    {
+      "world": "minimarket",
+      "duration": 2,
+      "actors": [],
+      "living": {
+        "npcs": [
+          "pedestrian"
+        ]
+      }
+    },
+    {
+      "world": "mosque",
+      "duration": 2,
+      "actors": [],
+      "living": {
+        "npcs": [
+          "student",
+          "resident"
+        ]
+      }
+    },
+    {
+      "world": "hospital",
+      "duration": 2,
+      "actors": [],
+      "living": {
+        "npcs": [
+          "resident",
+          "pedestrian"
+        ]
+      }
+    },
+    {
+      "world": "terminal",
+      "duration": 8,
+      "actors": [],
+      "living": {
+        "traffic": true
+      }
+    },
+    {
+      "world": "ricefield",
+      "duration": 2,
+      "actors": [],
+      "living": {
+        "nature": true
+      }
+    },
+    {
+      "world": "house",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "door",
+        "object": "door",
+        "change": "open"
+      }
+    },
+    {
+      "world": "house",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "window",
+        "object": "window",
+        "change": "open"
+      }
+    },
+    {
+      "world": "bedroom",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "wardrobe",
+        "object": "wardrobe",
+        "change": "open"
+      }
+    },
+    {
+      "world": "kitchen",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "fridge",
+        "object": "fridge",
+        "change": "open"
+      }
+    },
+    {
+      "world": "kitchen",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "fridge",
+        "change": "close"
+      }
+    },
+    {
+      "world": "house",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "sit",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "activity": "sofa",
+        "props": {
+          "plant": [
+            -1.51,
+            0.22
+          ]
+        }
+      }
+    },
+    {
+      "world": "kitchen",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "sit",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "activity": "eat"
+      }
+    },
+    {
+      "world": "bedroom",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "sleep",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "activity": "bed"
+      }
+    },
+    {
+      "world": "school",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "path",
+        "route": "path"
+      }
+    },
+    {
+      "world": "school",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "avoid",
+        "route": "avoid"
+      }
+    },
+    {
+      "world": "school",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "idle",
+          "pose": 4
+        }
+      ],
+      "living": {
+        "id": "stairs",
+        "route": "stairs"
+      }
+    },
+    {
+      "world": "house",
+      "duration": 2.4,
+      "actors": [
+        {
+          "name": "Nara",
+          "action": "wave",
+          "pose": 4
+        }
+      ],
+      "living": {}
+    }
+  ]
+}

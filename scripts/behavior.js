@@ -9,6 +9,7 @@ export const groundHeight=world=>world==='park'?.0205:['street','village','mount
 export function umbrella(a,s){
  return a.umbrella??(!indoor(s)&&s.weather==='rain'&&['walk','stroll','march','tiptoe'].includes(a.action)&&['none','phone','flower'].includes(a.prop))
 }
+import {handle,stepAt} from './living.js'
 export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,limb,hairGroup}){
  const cache=new Map()
  function use(key,parent,make){
@@ -72,17 +73,67 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
     b(cap,0x37324d,0,.439,0,.07,.107,.07,.03)
    })
   }
+  const live=s.live
+  if(live?.change){
+   root.rotation.y=0;torso.position.y=.94;torso.rotation.x=0
+   arms[1].visible=false;neck.rotation.y=.56
+   const [x,y,z]=handle(s,u)
+   use('reach-panel',torso,g=>{
+    const move=hand(g,1)
+    g.children.at(-1).userData.panelHand=true
+    return move
+   })(x,y-.94,z,.427)
+  }
+  if(live?.route){
+   const {center:[x,y,z],feet}=stepAt(live.route,u)
+   root.position.set(x,y,z);root.rotation.y=PI/2
+   legs.forEach(o=>o.visible=false)
+   const solve=use('route',root,g=>[-1,1].map(i=>limb(g,0x343652,0x343652,.238,true,b)))
+   feet.forEach(([px,py,pz],i)=>{
+    const side=i?.16:-.16
+    arms[i].rotation.x=(i?1:-1)*.42*sin(u*7*PI)
+    solve[i](V(side,.94,0),V(side+z-pz,.075+py-y,px-x),V(0,0,1),.537)
+   })
+  }
   if(['sit','write'].includes(act)){
    torso.position.y=.6515
    legs.forEach(l=>l.visible=false)
-   use('chair',root,g=>{
+   const sofa=live?.activity==='sofa'
+   if(live?.activity)root.rotation.y=0
+   use(sofa?'sofa':'chair',root,g=>{
+    if(sofa){
+     b(g,0x278d87,0,.304,-.023,2.37,.56,.79,.11)
+     b(g,0x207674,0,.859,-.34,2.38,1.04,.27,.122)
+     for(const d of [-1,1])b(g,0x3aaca3,d*1.056,.582,0,.271,.586,.863,.118)
+    }
+    if(!sofa){
     b(g,0x805032,0,.524,0,.903,.12,.697,.055)
     b(g,0xa46643,0,.934,-.334,.893,.895,.119,.052)
+    }
     for(const i of [-1,1]){
-     for(const z of [-.236,.236])b(g,0x684535,i*.35,.24,z,.091,.48,.091,.03)
+     if(!sofa)for(const z of [-.236,.236])b(g,0x684535,i*.35,.24,z,.091,.48,.091,.03)
      limb(g,0x323653,0x323653,.246,true,b)(V(i*.176,.652,0),V(i*.189,.075,.504),V(0,1,1),.414)
     }
    })
+  }
+  if(live?.activity==='eat'){
+   arms[1].visible=false
+   const v=.5-.5*cos(u*4*PI)
+   neck.rotation.x=.18+.12*v
+   use('meal',torso,g=>{
+    b(g,0xb66b38,0,.14,.89,1.68,.094,.651,.042)
+    for(const d of [-1,1])b(g,0x874e34,d*.687,-.28,.89,.112,.743,.46,.04)
+    b(g,0xfff4cf,0,.21,.82,.61,.062,.43,.03)
+    b(g,0xf8ad39,0,.277,.821,.347,.105,.227,.051)
+    const spoon=b(g,0xa7c3ce,0,0,0,.267,.041,.062,.019)
+    const food=b(g,0xf5b337,0,0,0,.108,.07,.089,.032)
+    const move=hand(g,1)
+    return v=>{
+     const y=.372+.976*v,z=.746-.32*v
+     move(.235,y,z,.446);spoon.position.set(.125,y,z)
+     food.position.set(.02,y+.05,z);food.visible=v<.97&&sin(u*4*PI)>=0
+    }
+   })(v)
   }
   if(act==='write'){
    arms.forEach(o=>o.visible=false);neck.rotation.x=.44

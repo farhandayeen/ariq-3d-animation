@@ -30,7 +30,9 @@ join(scene,new T.DirectionalLight(0x9eeaff,3.45),4,2,-3)
 import {built,indoor,buildWorld} from './worlds.js'
 import {street} from './market.js'
 import {visuals,weatherFX,validate} from './visual.js'
+import {continuity,checkContact} from './living.js'
 const doc=window.story,fx=visuals(renderer,doc,W,H)
+continuity(doc.shots)
 if(fx){
  const rim=new T.DirectionalLight(0xffd89f,1.7)
  join(scene,rim,-3,3,-4)
@@ -267,6 +269,7 @@ window.frame=(f,audit=false)=>{
  if(world)world.traverse(o=>{o.shadow?.dispose();if(!o.material?.map?.userData.shared)o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()})
  world=scenery(s);current=s;fx?.prepare(world,s)
  if(s.motion)registerWorld(s,world)}
+ world.userData.tick?.(t,u)
  if(!audit){
  if(s.motion||custom){
  bg.shot=null
@@ -300,6 +303,7 @@ window.frame=(f,audit=false)=>{
   for(const l of parts)for(const r of bodies)if(l.clone().expandByScalar(-.039).intersectsBox(r))throw Error('Collision: dua karakter')
   bodies.push(...parts)
  }
+ if(audit&&s.live)checkContact(world,model.root,s.live)
  if(audit)continue
  if(rest){
   // Project both contact shadows with exactly the same camera as the floor.
@@ -314,7 +318,7 @@ window.frame=(f,audit=false)=>{
   }
   continue
  }
- if(s.motion||fx)model.root.traverseVisible(o=>{
+ if((s.motion||fx)&&!s.live?.route)model.root.traverseVisible(o=>{
   if(!o.userData.wheel&&(!o.userData.sole||vehicle))return
   const pos=o.getWorldPosition(new T.Vector3())
   const alpha=o.userData.wheel?.74:Math.max(0,.67-(pos.y-floor-.075)*2.6)
@@ -325,7 +329,7 @@ window.frame=(f,audit=false)=>{
   contact.addColorStop(0,'rgba(32,19,35,'+alpha+')');contact.addColorStop(1,'rgba(32,19,35,0)')
   ctx.fillStyle=contact;ctx.fillRect(-105,-105,210,210);ctx.restore()
  })
- let p=new T.Vector3(model.root.position.x,s.motion?floor:0,model.root.position.z).project(cam)
+ let p=new T.Vector3(model.root.position.x,s.live?.route?model.root.position.y:s.motion?floor:0,model.root.position.z).project(cam)
  ctx.save();ctx.translate((1+p.x)*540,(1-p.y)*960);ctx.scale(pair?.72:1,.145)
  let grad=ctx.createRadialGradient(0,0,0,0,0,252);grad.addColorStop(0,'#221b2f99');grad.addColorStop(1,'#221b2f00');ctx.fillStyle=grad;ctx.fillRect(-252,-252,504,504);ctx.restore()}
  if(audit)return true

@@ -43,6 +43,14 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Living World 1.6.0
+
+Tambahkan warga, kendaraan, alam bergerak dan interaksi ke lokasi World Builder. Contoh Kampung Nara mencakup enam lokasi baru serta interaksi di rumah, kamar, dapur dan sekolah.
+
+![Pratinjau Living World](assets/living.jpg)
+
+[Panduan](references/living.md) · [Contoh 18 shot](examples/living.json)
+
 ## Visual Enhancement 1.5.0
 
 Tambahkan `"quality": "high"` pada akar JSON untuk mengaktifkan material, pencahayaan dan efek kedalaman. Tanpa quality, naskah lama mempertahankan tampilannya.
