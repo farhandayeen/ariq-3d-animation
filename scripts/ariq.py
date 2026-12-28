@@ -20,6 +20,7 @@ def samples(doc):
             for key in a.get('expression',[]):
                 ids.add(s['start']+round(key['at']*(s['end']-s['start']-1)))
         if 'director' in s or s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
+    ids.update(doc.get('speechPeaks',[]))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
     return sorted(i for i in ids if 0<=i<doc['frames'])
@@ -30,6 +31,8 @@ def main():
     inp=p.add_mutually_exclusive_group(required=True)
     for key in ['prompt','text','json','video']:inp.add_argument('--'+key)
     p.add_argument('--direct',action='store_true',help='Aktifkan arahan otomatis untuk tiap shot')
+    p.add_argument('--speech',choices=['tts','source'])
+    p.add_argument('--ambience')
     p.add_argument('--audio');p.add_argument('--srt')
     for key in ['qa','render','verify']:
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
@@ -45,6 +48,10 @@ def main():
         if args.video:doc=video(Path(args.video),d)
         elif args.json:doc=load(Path(args.json))
         else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
+        if args.speech:doc.setdefault('audioSync',{})['mode']=args.speech
+        if args.ambience:
+            check('audioSync' in doc,'--ambience membutuhkan audioSync atau --speech')
+            ff('-i',Path(args.ambience).resolve(),'-vn','-ar',48000,'-ac',2,d/'ambience.wav')
         if args.direct:
             for shot in doc['shots']:shot.setdefault('director',{})
         if args.srt:
@@ -60,7 +67,10 @@ def main():
     doc=normalize(load(src));n=doc['frames']
     if cmd=='qa':
         stamp.unlink(missing_ok=True)
-        if audio.exists():
+        if 'audioSync' in doc:
+            from dialogue import prepare
+            save(d/'audio-report.json',prepare(doc,d))
+        elif audio.exists():
             data=array.array('h',ff('-i',audio,'-ac',1,'-ar',24000,'-f','s16le','-'))
             if sys.byteorder!='little':data.byteswap()
             def rms(a):return round(min(1,math.sqrt(sum(x*x for x in a)/800)/5200),3)
@@ -80,7 +90,12 @@ def main():
                 for j,s in enumerate(doc['shots']) if 'lens' in s])
         ids=samples(doc)
         for i in range(0,len(ids),60):montage([d/'qa'/f'{x:08}.jpg' for x in ids[i:i+60]],d/f'qa-{i//60:03}.jpg')
-    sig=digest(src,plan,BASE/'assets/scene.js',BASE/'assets/Anton.ttf',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))
+    extra=[]
+    if 'audioSync' in doc:
+        extra=[p for p in (audio,d/'ambience.wav') if p.exists()]
+        audio=d/'mix.wav'
+        check(audio.exists(),'mix.wav tidak ditemukan, jalankan qa')
+    sig=digest(src,plan,*extra,BASE/'assets/scene.js',BASE/'assets/Anton.ttf',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))
     if cmd=='qa':
         stamp.write_text(sig);print('Periksa qa-*.jpg dan qa.json',d);return
     check(stamp.exists() and stamp.read_text()==sig,'Jalankan qa ulang setelah perubahan')
@@ -99,7 +114,7 @@ def main():
     log=sp.run(cmdline,capture_output=True,text=True,check=True).stderr
     freezes=re.findall('freeze_start: ([0-9.]+)',log)
     save(d/'validation.json',dict(width=v['width'],height=v['height'],fps=30,frames=n,seconds=n/30,audio=audio.exists(),freezeCandidates=freezes))
-    ids=samples(doc)
+    ids=samples(load(plan))
     for i in range(0,len(ids),60):
         group=ids[i:i+60];cols=min(6,len(group))
         filt="select='"+"+".join(f'eq(n,{x})' for x in group)+f"',scale=144:256,tile={cols}x{math.ceil(len(group)/cols)}:padding=2"

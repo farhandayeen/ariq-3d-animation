@@ -1,3 +1,9 @@
+# ariq-3d-animation v1.9.0
+
+- Audio Intelligence opsional dengan dialog multi-karakter, sintesis lokal dan masukan vokal.
+- Sinkronisasi fonem, emosi, subtitle, serta penurunan volume latar otomatis.
+- QA per frame dan pemeriksaan pergantian pembicara. Lihat [panduan](references/audio.md).
+
 # ariq-3d-animation v1.8.0
 
 - Menambahkan arahan per shot dan pemilihan otomatis lewat --direct.

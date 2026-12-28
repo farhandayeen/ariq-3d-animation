@@ -1,3 +1,5 @@
+Lihat [audioSync](audio.md) untuk dialog bertimestamp, profil suara, ekspresi dan bentuk bibir.
+
 # Kontrak naskah 1.0
 
 Properti opsional `quality` di akar JSON menerima draft, standard, high atau cinematic. Lihat [panduan visual](visual.md).

@@ -35,3 +35,13 @@ for(const action of ['walk','run'])for(const weather of ['clear','rain'])for(let
  assert.ok(Math.abs(Math.min(...soles)-.001)<1e-6)
 }
 console.log('36 expression transitions, three jaw profiles and 1200 stride samples passed')
+
+const base=sample({pose:4},0,0,0)
+const cue={speaker:'A',emotion:'Takjub',energy:1,accent:1,weight:1}
+const face=(shape,name='A')=>mod.exports.articulate(base,{...cue,shape},name)
+assert.deepEqual(face('A','B'),{...base,jaw:0})
+assert.equal(face('MBP').jaw,0)
+assert.equal(face('rest').jaw,0)
+assert.ok(face('A').jaw>face('I').jaw)
+assert.ok(face('U').width<face('E').width)
+assert.notEqual(face('A').brow,base.brow)

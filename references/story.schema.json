@@ -3,6 +3,131 @@
   "title": "ariq-3d-animation",
   "type": "object",
   "properties": {
+    "audioSync": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "tts",
+            "source"
+          ]
+        },
+        "captions": {
+          "type": "boolean"
+        },
+        "duck": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 36
+        },
+        "gate": {
+          "type": "number",
+          "minimum": -80,
+          "maximum": -15
+        },
+        "voices": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "voice": {
+                "type": "string"
+              },
+              "pitch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99
+              },
+              "speed": {
+                "type": "integer",
+                "minimum": 90,
+                "maximum": 300
+              }
+            }
+          }
+        },
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "speaker": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 96
+              },
+              "emotion": {
+                "enum": [
+                  "Netral",
+                  "Takjub",
+                  "Terharu",
+                  "Menangis",
+                  "Kesal",
+                  "Curiga",
+                  "Mengedip",
+                  "Terbahak",
+                  "Takut",
+                  "Gugup",
+                  "Mengantuk",
+                  "Bangga"
+                ]
+              },
+              "marks": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "enum": [
+                        "rest",
+                        "MBP",
+                        "FV",
+                        "A",
+                        "E",
+                        "I",
+                        "O",
+                        "U",
+                        "L",
+                        "S"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "speaker"
+            ]
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
     "quality": {"enum": ["draft", "standard", "high", "cinematic"]},
     "title": {
       "type": "string"

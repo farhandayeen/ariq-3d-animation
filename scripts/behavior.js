@@ -23,7 +23,7 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
   const reach=limb(g,blue,skin,.18,false,b)
   return (x,y,z,l=.395)=>reach(V(i*.378,.681,0),V(x,y,z),V(i,-1,0),l)
  }
- return (a,s,t,u,side)=>{
+ return (a,s,t,u,side,speaker=s.speaker)=>{
   cache.forEach(r=>r.g.visible=false)
   neck.position.z=0;hairGroup.visible=true;root.rotation.x=0;root.rotation.z=0
   const act=a.action
@@ -33,7 +33,7 @@ export function behavior({root,torso,head,neck,arms,legs,blue,skin,box:b,node,li
    if(['up','down'].includes(target))neck.rotation.x=gaze[target]
    else neck.rotation.y=(gaze[target]??side*.93)-root.rotation.y+.035*sin(t*3)
   }
-  if(act==='chat'&&s.speaker===a.name){
+  if(act==='chat'&&speaker===a.name){
    neck.rotation.x+=.083*sin(t*6)
    if(arms[0].visible)arms[0].rotation.x=-.86+.28*sin(8*t)
   }

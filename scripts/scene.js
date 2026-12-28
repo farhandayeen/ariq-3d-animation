@@ -45,7 +45,7 @@ function decorate(parent,objects=[]){
   piece.scale.set(...obj.size);piece.rotation.set(...(obj.rotation||[0,0,0]))
  }
 }
-import {portrait,sample,proportions,jaw,limbs} from './character.js'
+import {portrait,articulate,sample,proportions,jaw,limbs} from './character.js'
 function build(ch){
 const profile=proportions(ch)
 let dark=ch.hair||0x261e32,blue=ch.shirt||0x239ed2,skin=ch.skin||0xffb178
@@ -170,7 +170,12 @@ return {root,head,pose(a,s,u,t,i,voice){
  const style=gait(a),rain=s.weather==='rain'
  let moving=!!style||['run','walk'].includes(a.action),run=a.action==='run',wave=a.action==='wave',jump=a.action==='jump'?4*u*(1-u):0
  let cycle=sin(t*(style?.[0]??(run?(rain?15:13):7))+i+(a.action==='interval'?1.9*sin(t*3):0)),breathe=sin(t*4+i)
- const expression=(profile||a.expression||ch.iris)&&sample(a,u,t,i)
+ let expression=(profile||a.expression||ch.iris||doc.speech)&&sample(a,u,t,i)
+ const cue=doc.speech?.[Math.round(t*30)]
+ if(doc.speech){
+  expression=articulate(expression,cue,a.name)
+  if(window.visualQA&&(!Number.isFinite(expression.jaw)||((cue?.speaker!==a.name||!cue.energy||cue.shape==='MBP')&&expression.jaw!==0)))throw Error('Lip-sync tidak valid')
+ }
  if(expression){
   portrait(c,expression,voice,t,ch.iris)
   map.needsUpdate=true
@@ -190,7 +195,7 @@ return {root,head,pose(a,s,u,t,i,voice){
  const outside=a.view==='exterior'||(['car','bus','angkot'].includes(a.vehicle)&&a.view!=='window'&&!s.caption&&a.action!=='talk'&&!doc.subtitles?.some(c=>c.start<s.end&&c.end>s.start))
  torso.visible=!outside
  perform((s.motion&&!a.vehicle)||['readPhone','readWA','replyWA','call'].includes(a.action)?{...a,prop:'none'}:a,t,outside,s.motion?travel(s,u,root.scale.x)/root.scale.x:undefined)
- animate(s.motion?{...a,umbrella:false}:a,s,t,u,side)
+ animate(s.motion?{...a,umbrella:false}:a,s,t,u,side,doc.speech?(cue?.energy?cue.speaker:null):s.speaker)
  if(umbrella(a,s)&&!twice)root.position.x=(.395+.22*(u-.5))*root.scale.x
  if(a.vehicle){
   root.rotation.y=(outside||['motorcycle','bicycle'].includes(a.vehicle)) ? .73 : .328
@@ -298,7 +303,7 @@ window.frame=(f,audit=false,probe=false)=>{
  resetLens(cam)
  function poseActor(a,i){
   const model=cast.get(a.name)
-  const voice=s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||['talk','chat','call'].includes(a.action)?9*Math.abs(sin(14*t)):0)):0
+  const voice=doc.speech?0:s.speaker===a.name?(doc.levels?doc.levels[f]*14:(s.caption||['talk','chat','call'].includes(a.action)?9*Math.abs(sin(14*t)):0)):0
   model.pose(a,s,u,t,i,voice)
  }
  if(s.lens){

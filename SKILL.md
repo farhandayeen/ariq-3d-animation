@@ -4,7 +4,7 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # ariq-3d-animation
@@ -43,6 +43,8 @@ python3 scripts/ariq.py plan PATH --prompt "Di taman Ari berjalan. Kemudian Ari 
 python3 scripts/ariq.py plan PATH --text examples/dialog.txt
 python3 scripts/ariq.py plan PATH --json examples/layang.json
 ~~~
+
+Untuk dialog bersuara, baca [Audio Intelligence](references/audio.md). Gunakan audioSync.mode source untuk rekaman vokal terpisah atau tts bila pengguna meminta sintesis. Atur cues per pembicara dan emotion per giliran. Jalankan qa, dengarkan mix.wav dan periksa audio-report.json bersama screenshot. Pertahankan jalur lama jika audioSync tidak diaktifkan.
 
 Opsional tambahkan --audio sulih-suara.wav untuk trek pengganti atau --srt dialog.srt untuk teks bertimestamp. Tanpa audio, hasilnya senyap. Opsi --srt mengimpor teks ke subtitles. Baca [katalog](references/katalog.md) untuk penguncian tangan, kendaraan, keluarga, rambut, cuaca, lokasi dan subtitle. Untuk proyek baru gunakan subtitleStyle telolet kecuali diminta lain. Pertahankan gaya pada proyek lama. Periksa jeda subtitle dan kontak sadel, setang, kedua pedal serta genggaman pada gambar QA. Tolak kombinasi yang bertentangan dan pecah aksinya menjadi shot terpisah sebelum render.
 

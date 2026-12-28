@@ -43,6 +43,10 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 
 Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
 
+## Audio Intelligence 1.9.0
+
+Gunakan [panduan audio](references/audio.md) dan [contoh dua pembicara](examples/dialogue.json) untuk menguji suara Indonesia, ekspresi dan gerak bibir tanpa membuat video. Mode rekaman mendukung latar stereo terpisah. Proyek lama tetap memakai jalur sebelumnya.
+
 ## Cinematic Director 1.8.0
 
 Atur komposisi dan gerak kamera per shot dengan director. Gunakan --direct pada tahap plan untuk memilih kamera otomatis. Naskah tanpa opsi ini tetap memakai kamera lama.

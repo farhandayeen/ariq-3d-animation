@@ -247,4 +247,9 @@ def normalize(doc):
         for cue in doc['subtitles']:
             check(isinstance(cue,dict) and all(type(cue.get(k))==int for k in ('start','end')) and last<=cue['start']<cue['end']<=frames and isinstance(cue.get('text'),str) and 0<len(cue['text'].strip())<=96,'Subtitle tidak valid, tumpang tindih atau di luar durasi')
             last=cue['end']
-    doc.update(fps=30,frames=frames);return doc
+    doc.update(fps=30,frames=frames)
+    check('speech' not in doc and 'speechPeaks' not in doc,'speech dihitung otomatis')
+    if 'audioSync' in doc:
+        from dialogue import validate
+        validate(doc,EMOTIONS)
+    return doc

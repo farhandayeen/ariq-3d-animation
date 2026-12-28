@@ -155,3 +155,16 @@ export function limbs({node,box,arms,legs,skin}){
   return walking
  }
 }
+
+// Audio Intelligence: keep expression and eye animation, drive mouth from one voice.
+const mouths={MBP:[16,0],FV:[18,4],A:[23,32],E:[25,16],I:[27,9],O:[14,27],U:[10,19],L:[20,13],S:[21,6]}
+export function articulate(base,cue,name){
+ const active=cue?.speaker===name
+ const face=active&&cue.emotion?blend(base,{...base,...moods[cue.emotion]},cue.weight):{...base}
+ const shape=active?cue.shape:'rest'
+ if(shape==='rest')return {...face,jaw:0}
+ const [width,height]=mouths[shape]
+ return {...face,width,jaw:height*(.46+.54*cue.energy),brow:face.brow-2.8*cue.accent,
+  cheek:Math.min(1,face.cheek+.09*cue.accent),tilt:face.tilt+.029*cue.accent,
+  smile:face.smile*(shape==='O'||shape==='U'?.22:.7),skew:face.skew*.45}
+}
