@@ -1,0 +1,23 @@
+name: Publish Studio Produksi Terpadu 3.0.0
+on:
+  push:
+    branches: [publish-studio-300]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and attach draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS.txt
+          gh api "repos/$GITHUB_REPOSITORY/releases/501022672" | jq -e '.draft and .tag_name=="v3.0.0" and .target_commitish=="94f62c19eba82196b07b8b08252f99dbf5a53278"'
+          for name in *.zip CHANGELOG.md SHA256SUMS.txt; do
+            curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: $(file -b --mime-type "$name")" --data-binary "@$name" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/501022672/assets?name=$name" | jq -e '.state=="uploaded"'
+          done
