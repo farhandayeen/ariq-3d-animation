@@ -1,3 +1,7 @@
+# ariq-3d-animation v3.1.0
+
+- Menambahkan persetujuan storyboard terkait masukan proyek, sampel QA di sekitar cut dan aksi, serta temuan per frame di Studio.
+
 # ariq-3d-animation v3.0.0
 
 - Menambahkan produce, empat preset, doctor, antrean berurutan dan pemulihan per proyek.

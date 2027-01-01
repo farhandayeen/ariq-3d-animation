@@ -4,10 +4,11 @@ description: Buat atau revisi animasi kartun 3D RONA dari video referensi, promp
 license: Apache-2.0
 metadata:
   author: Farhan Ariq Fedayeen
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # ariq-3d-animation
+Untuk persetujuan storyboard dan QA per frame, ikuti [panduan peninjauan](references/story-review.md).
 Untuk produksi satu perintah atau antrean, baca [Studio Produksi Terpadu](references/production.md). Gunakan produce dan preset original untuk mempertahankan naskah. Periksa report.json, buka Studio dan laporkan proyek gagal. Gunakan --resume setelah perbaikan. Produce tidak membuat MP4.
 
 Untuk meninjau proyek, ikuti [panduan ulasan Studio](references/review.md). Bedakan nomor frame timeline dan gambar sampel. Ekspor ulasan sebelum menutup halaman. Status persetujuan berasal dari peninjau.

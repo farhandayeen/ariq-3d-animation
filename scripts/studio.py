@@ -77,6 +77,9 @@ def publish(d):
         save(stage/'storyboard.json',board)
         (stage/'dialog.srt').write_text(captions(doc),encoding='utf8')
         (stage/'dialog.vtt').write_text(webvtt(doc),encoding='utf8')
+        if doc.get('storyboardGate'):
+            for name in ('preproduction.json','storyboard-approval.json'):
+                shutil.copyfile(d/name,stage/name)
         names=['story.json','timeline.json','qa.json','review.sha256']
         if any('worldPro' in s for s in doc['shots']):names.append('world-state.json')
         if 'audioSync' in doc:names+=['audio-report.json','mix.wav','dialogue.wav']

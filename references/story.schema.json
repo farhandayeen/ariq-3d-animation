@@ -3,6 +3,7 @@
   "title": "ariq-3d-animation",
   "type": "object",
   "properties": {
+    "storyboardGate":{"type":"boolean"},
     "cinema": {
       "type": "object",
       "additionalProperties": false,

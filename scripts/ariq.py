@@ -26,6 +26,9 @@ def samples(doc):
             for key in a.get('expression',[]):
                 ids.add(s['start']+round(key['at']*(s['end']-s['start']-1)))
         if 'worldPro' in s or 'director' in s or s.get('motion') or any(k in s.get('living',{}) for k in ('activity','route','change','traffic')):ids.update(s['start']+int((s['end']-s['start']-1)*q) for q in (.25,.75))
+    if doc.get('storyboardGate'):
+        from story_review import samples as review_samples
+        ids.update(review_samples(doc))
     ids.update(doc.get('speechPeaks',[]))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
@@ -39,12 +42,13 @@ def main():
     p.add_argument('--preset',choices=['original','draft','high','signature'],default='original')
     inp=p.add_mutually_exclusive_group(required=True)
     for key in ['prompt','text','json','video','beats']:inp.add_argument('--'+key)
+    p.add_argument('--storyboard-gate',action='store_true')
     p.add_argument('--direct',action='store_true',help='Aktifkan arahan otomatis untuk tiap shot')
     p.add_argument('--speech',choices=['tts','source'])
     p.add_argument('--ambience')
     p.add_argument('--cast',type=Path)
     p.add_argument('--audio');p.add_argument('--srt')
-    for key in ['qa','studio','render','verify']:
+    for key in ['qa','studio','render','verify','storyboard','approve-storyboard']:
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
         if key=='render':
             q.add_argument('--reviewed',action='store_true',required=True)
@@ -87,6 +91,7 @@ def main():
             doc.setdefault('subtitleStyle','telolet')
         if args.audio:ff('-i',Path(args.audio).resolve(),'-vn','-ar',48000,'-ac',2,audio)
         if audio.exists():doc['audioSeconds']=float(probe(audio)['format']['duration'])
+        if args.storyboard_gate:doc['storyboardGate']=True
         normalize(doc)
         for s in doc['shots']:
             del s['start'],s['end']
@@ -94,6 +99,10 @@ def main():
         if library:save(d/'cast.json',library)
         save(src,doc);print(src);return
     doc=normalize(load(src));n=doc['frames']
+    if cmd in ('storyboard','approve-storyboard') or doc.get('storyboardGate'):
+        from story_review import review
+        review(d,doc,cmd)
+        if cmd in ('storyboard','approve-storyboard'):return
     if cmd=='studio':
         from studio import publish
         sp.run([sys.executable,BASE/'scripts/ariq.py','qa',d],check=True)

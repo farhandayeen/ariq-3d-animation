@@ -159,6 +159,7 @@ def normalize(doc):
             if k in opts:check(type(opts[k]) in (float,int) and lo<=opts[k]<=hi,'cinema '+k)
     check('quality' not in doc or doc['quality'] in ('draft','standard','high','cinematic'),'quality tidak valid')
     cast=doc.get('characters');check(isinstance(cast,dict) and cast,'characters wajib diisi')
+    check(type(doc.get('storyboardGate',False)) is bool,'storyboardGate harus boolean')
     colors=doc.get('speakerColors',{})
     check(isinstance(colors,dict) and all(k in cast and isinstance(v,str) and re.fullmatch('#[0-9a-fA-F]{6}',v) for k,v in colors.items()),'speakerColors tidak valid')
     import evolution

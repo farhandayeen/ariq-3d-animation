@@ -38,7 +38,7 @@ section{min-width:0}select,#query{font:inherit;color:inherit;background:#192331;
 <textarea id="frameNote" rows="2" aria-label="Catatan frame"></textarea>
 <div class="tools" id="marks"></div>
 <div class="tools"><button id="save">Ekspor ulasan JSON</button><button id="load">Impor ulasan</button><input hidden type="file" id="file" accept=".json"></div>
-<output id="feedback" role="status">Ekspor sebelum menutup halaman.</output></section></article></main>
+<section id="findings" hidden aria-label="Temuan QA"></section><output id="feedback" role="status">Ekspor sebelum menutup halaman.</output></section></article></main>
 <script>
 const data=/*DATA*/, board=data.board, $=id=>document.getElementById(id)
 const frames=Object.keys(data.images).map(Number), notes={}, duration=board.frames/30
@@ -201,6 +201,23 @@ $('save').onclick=()=>{
  const a=document.createElement('a')
  a.download='revisi.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,project:data.project,title:board.title,notes,states,comments,markers:[...markers].sort((a,b)=>a-b)},null,2)],{type:'application/json'}))
  a.click();$('feedback').textContent='Ekspor diminta. Periksa berkas revisi.json di unduhan.';setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const findings=data.qa.findings||[]
+if(findings.length){
+ const list=$('findings')
+ list.hidden=false
+ const title=document.createElement('h2')
+ title.textContent='Temuan QA'
+ list.append(title)
+ const hint=document.createElement('p')
+ hint.textContent='Pilih temuan untuk meninjau gambar dan mencatat alasan jika efeknya disengaja.'
+ list.append(hint)
+ for(const finding of findings){
+  const button=document.createElement('button')
+  button.textContent='Adegan '+finding.shot+' · frame '+finding.frame+' · '+finding.message
+  button.onclick=()=>{seek(finding.frame);$('frameNote').focus()}
+  list.append(button)
+ }
 }
 refresh();show(0)
 </script></html>

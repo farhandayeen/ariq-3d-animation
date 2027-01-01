@@ -1,5 +1,7 @@
 # ariq-3d-animation
 
+Versi 3.1.0 menambahkan [peninjauan storyboard dan frame](references/story-review.md).
+
 ## Studio Produksi Terpadu 3.0.0
 
 Setelah instalasi, jalankan `python3 scripts/ariq.py produce demo --queue examples/production.json` lalu buka `demo/index.html`. [Panduan](references/production.md) · [Contoh antrean](examples/production.json) · [Dasbor](assets/dashboard.jpg)
