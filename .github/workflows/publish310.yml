@@ -1,0 +1,22 @@
+name: Attach Studio Review v3.1.0 assets
+on:
+  push:
+    branches: [publish-studio-310]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -eu
+          sha256sum -c SHA256SUMS.txt
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" | jq -e --arg target "$TARGET" '.draft and .tag_name=="v3.1.0" and .target_commitish==$target'
+          gh release upload v3.1.0 *.zip CHANGELOG.md SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: "506519129"
+          TARGET: "80ad9af89fbb44d4ed994725556c07e91da7af33"
