@@ -6,7 +6,7 @@ let particles
 import {dynamics,framing,inspect,travel,registerWorld} from './physics.js'
 import {behavior,gait,reclining,umbrella,groundHeight} from './behavior.js'
 import {hair,rig,limb} from './motion.js'
-import {sky,subtitle,chatBubble} from './overlay.js'
+import {sky,subtitle,ronaSubtitle,chatBubble} from './overlay.js'
 import catalog from '../references/catalog.json'
 import poses from '../references/poses.json'
 window.poses=poses
@@ -500,8 +500,10 @@ window.frame=(f,audit=false,probe=false,raw=false)=>{
  if(raw)return
  edit?.draw(ctx,s,f)
  chatBubble(ctx,s.actors.find(a=>['readWA','replyWA'].includes(a.action)),u)
- const caption=doc.subtitles?doc.subtitles.find(c=>c.start<=f&&f<c.end)?.text:s.caption
+ const cue=doc.subtitles?.find(c=>c.start<=f&&f<c.end)
+ const caption=doc.subtitles?cue?.text:s.caption
  if(s.typography)typography(ctx,doc,s,f)
+ else if(caption&&doc.subtitleStyle==='rona')ronaSubtitle(ctx,caption,doc.subtitleSpeaker||cue?.speaker||s.speaker)
  else if(caption&&doc.subtitleStyle==='telolet')subtitle(ctx,caption)
  else if(caption){
  ctx.font='bold 53px sans-serif';ctx.textAlign='center'

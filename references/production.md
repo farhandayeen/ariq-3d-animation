@@ -17,11 +17,12 @@ python3 scripts/ariq.py produce taman --prompt "Mia berjalan di taman." --preset
 python3 scripts/ariq.py produce surat --json examples/typography.json --preset signature
 ```
 
-Hasil tunggal ada di subfolder main. Gunakan tepat satu sumber prompt, json, text, video atau beats. Opsi direct, audio, cast, srt, speech dan ambience mengikuti plan. Doctor memeriksa Python, Node, FFmpeg, FFprobe, aset dasar serta Playwright dengan WebGL2. Dependensi suara opsional diuji saat dipakai.
+Hasil tunggal ada di subfolder main. Gunakan tepat satu sumber prompt, json, text, video atau beats. Opsi direct, audio, cast, srt, speech, ambience dan [sfx](earshot.md) mengikuti plan. Doctor memeriksa Python, Node, FFmpeg, FFprobe, aset dasar serta Playwright dengan WebGL2. Dependensi suara diuji saat dipakai.
 
 | Preset | Pilihan visual |
 |---|---|
-| original | Mempertahankan setelan naskah, pilihan bawaan |
+| rona | [DNA RONA](rona.md) dengan subtitle Episode 1, pilihan bawaan proyek baru |
+| original | Mempertahankan perilaku impor dan visual sebelum preset rona |
 | draft | Mengganti cinema dengan quality draft pada salinan proyek |
 | high | Mengganti cinema dengan quality high pada salinan proyek |
 | signature | Mengaktifkan Ariq Signature dan mempertahankan opsi cinema yang tersedia |

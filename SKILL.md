@@ -8,8 +8,13 @@ metadata:
 ---
 
 # ariq-3d-animation
+
+Untuk semua cerita baru, gunakan [DNA produksi RONA 3D](references/rona.md) milik Farhan Ariq Fedayeen. Patokan visual adalah contoh bawaan “Ke mana bintangnya?”, dengan rig dan pustaka v3.1.0. Gunakan preset `rona` bawaan. Pakai subtitle revisi Episode 1 dengan gaya `rona` dan label pembicara emas. Pertahankan gaya eksplisit pada naskah yang diimpor serta pengaturan proyek lama.
+
+Gunakan skill [Earshot](references/earshot.md) untuk Foley dan ambience yang mendukung aksi. Pilih desain katalog, tentukan cue berdasarkan frame kontak, dan masukkan objek `sfx` dalam naskah atau berikan `--sfx` pada plan atau produce. Tinjau campuran di Studio Review. Pertahankan narasi sumber dan gunakan alat audio terpisah bila pengguna meminta musik.
+
 Untuk persetujuan storyboard dan QA per frame, ikuti [panduan peninjauan](references/story-review.md).
-Untuk produksi satu perintah atau antrean, baca [Studio Produksi Terpadu](references/production.md). Gunakan produce dan preset original untuk mempertahankan naskah. Periksa report.json, buka Studio dan laporkan proyek gagal. Gunakan --resume setelah perbaikan. Produce tidak membuat MP4.
+Untuk produksi satu perintah atau antrean, baca [Studio Produksi Terpadu](references/production.md). Periksa report.json, buka Studio dan laporkan proyek gagal. Gunakan --resume setelah perbaikan. Produce tidak membuat MP4.
 
 Untuk meninjau proyek, ikuti [panduan ulasan Studio](references/review.md). Bedakan nomor frame timeline dan gambar sampel. Ekspor ulasan sebelum menutup halaman. Status persetujuan berasal dari peninjau.
 
@@ -38,7 +43,7 @@ Untuk karakter baru, baca [Advanced Character](references/character.md). Gunakan
 
 Baca [Living World](references/living.md) untuk NPC, lalu lintas, interaksi furnitur, navigasi dan kontinuitas. Pisahkan interaksi per shot. Gunakan kembali id untuk lokasi yang sama.
 
-Baca [Visual Enhancement](references/visual.md) untuk kualitas visual. Gunakan high untuk animasi baru kecuali pengguna menentukan pilihan lain. Saat merevisi naskah lama, pertahankan quality yang ada atau biarkan tanpa quality.
+Baca [Visual Enhancement](references/visual.md) bila adegan membutuhkan kualitas visual tambahan. Gunakan tampilan dasar RONA untuk animasi baru. Terapkan high atau Signature saat pengguna menentukan tampilan tersebut.
 
 Untuk latar rumah, kamar tidur, dapur, sekolah, jalan raya dan perkotaan, baca [World Builder](references/world-builder.md). Pertahankan pilihan lokasi eksplisit dan ulangi konfigurasi builder untuk kontinuitas antar-shot.
 
@@ -69,7 +74,7 @@ python3 scripts/ariq.py plan PATH --json examples/layang.json
 
 Untuk dialog bersuara, baca [Audio Intelligence](references/audio.md). Gunakan audioSync.mode source untuk rekaman vokal terpisah atau tts bila pengguna meminta sintesis. Atur cues per pembicara dan emotion per giliran. Jalankan qa, dengarkan mix.wav dan periksa audio-report.json bersama screenshot. Pertahankan jalur lama jika audioSync tidak diaktifkan.
 
-Opsional tambahkan --audio sulih-suara.wav untuk trek pengganti atau --srt dialog.srt untuk teks bertimestamp. Tanpa audio, hasilnya senyap. Opsi --srt mengimpor teks ke subtitles. Baca [katalog](references/katalog.md) untuk penguncian tangan, kendaraan, keluarga, rambut, cuaca, lokasi dan subtitle. Untuk proyek baru gunakan subtitleStyle telolet kecuali diminta lain. Pertahankan gaya pada proyek lama. Periksa jeda subtitle dan kontak sadel, setang, kedua pedal serta genggaman pada gambar QA. Tolak kombinasi yang bertentangan dan pecah aksinya menjadi shot terpisah sebelum render.
+Tambahkan --audio sulih-suara.wav untuk trek narasi, --srt dialog.srt untuk subtitle bertimestamp, atau --sfx cue.json untuk efek Earshot. Opsi --srt mengimpor teks ke subtitles. Baca [katalog](references/katalog.md) untuk penguncian tangan, kendaraan, keluarga, rambut, dan cuaca. Periksa jeda subtitle dan kontak sadel, setang, kedua pedal serta genggaman pada gambar QA. Tolak kombinasi yang bertentangan dan pecah aksinya menjadi shot terpisah sebelum render.
 
 - Video. Gunakan rea-video dan claude-video/watch. Periksa key-*.jpg, dengar audio bila tersedia dan tinjau video pada titik perubahan gerak. Periksa juga transisi lembut yang tidak tertangkap detektor. Bila tidak ada subtitle, gunakan kemampuan pemahaman video atau transkripsi yang tersedia. Catat timestamp dan ucapan di proyek. Jangan mengarang dialog yang tidak terdengar. Untuk beberapa referensi, buat folder terpisah per sumber, pilih acuan waktu utama, dan gabungkan temuan ke satu rencana.
 - Prompt atau teks. Alat lokal memberi draf berbasis kata kunci. Tugas agen adalah menerjemahkan maksud, urutan sebab-akibat, tokoh, lokasi, dialog dan tempo ke shot yang benar. Perbaiki nama yang keliru, kontinuitas barang dan perubahan suasana. Untuk bahasa bebas atau struktur kompleks, tulis JSON langsung. Jangan masukkan narasi sebagai dialog tanpa alasan.

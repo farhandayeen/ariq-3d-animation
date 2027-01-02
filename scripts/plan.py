@@ -317,19 +317,25 @@ def normalize(doc):
             validate(s['director'],s,doc['shots'][i-1] if i else None,msg)
         check(isinstance(s.setdefault('caption',''),str) and len(s['caption'])<=96,msg+'caption maks. 96 karakter')
     check(doc.get('referenceFrames',frames)==frames,'Durasi berubah dari referensi')
-    check(doc.get('subtitleStyle','classic') in ('classic','telolet'),'subtitleStyle tidak dikenal')
+    check(doc.get('subtitleStyle','classic') in ('classic','telolet','rona'),'subtitleStyle tidak dikenal')
+    if 'subtitleSpeaker' in doc:
+        label=doc['subtitleSpeaker']
+        check(isinstance(label,str) and 0<len(label.strip())<=36,'subtitleSpeaker perlu label sampai 36 karakter')
     if 'subtitles' in doc:
         check(isinstance(doc['subtitles'],list),'subtitles perlu daftar')
         last=0
         for cue in doc['subtitles']:
             check(isinstance(cue,dict) and all(type(cue.get(k))==int for k in ('start','end')) and last<=cue['start']<cue['end']<=frames and isinstance(cue.get('text'),str) and 0<len(cue['text'].strip())<=96,'Subtitle tidak valid, tumpang tindih atau di luar durasi')
-            if 'speaker' in cue and any(x.get('typography') is not None for x in doc['shots']):
+            if 'speaker' in cue and (doc.get('subtitleStyle')=='rona' or any(x.get('typography') is not None for x in doc['shots'])):
                 check(isinstance(cue['speaker'],str) and cue['speaker'] in cast,'subtitle speaker')
             last=cue['end']
     if any('worldPro' in s or 'siteState' in s for s in doc['shots']):
         from worldpro import resolve
         resolve(doc)
     doc.update(fps=30,frames=frames)
+    if 'sfx' in doc:
+        from sfx import validate
+        validate(doc['sfx'],frames)
     check('speech' not in doc and 'speechPeaks' not in doc,'speech dihitung otomatis')
     if 'audioSync' in doc:
         from dialogue import validate

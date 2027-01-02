@@ -1,3 +1,9 @@
+# Dalam pengembangan
+
+- Menetapkan DNA visual RONA dengan “Ke mana bintangnya?” sebagai acuan visual dan preset rona sebagai bawaan proyek baru.
+- Menjadikan subtitle revisi Episode 1 sebagai standar, dengan Anton kapital, label pembicara emas dan posisi aman vertikal.
+- Mengintegrasikan cue frame Earshot ke QA, Studio Review, paket proyek dan render.
+
 # ariq-3d-animation v3.1.0
 
 - Menambahkan persetujuan storyboard terkait masukan proyek, sampel QA di sekitar cut dan aksi, serta temuan per frame di Studio.

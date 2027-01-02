@@ -32,14 +32,16 @@ def samples(doc):
     ids.update(doc.get('speechPeaks',[]))
     for c in doc.get('subtitles',[]):
         ids.update([c['start']-1,c['start'],c['end']-1,c['end']])
+    for cue in doc.get('sfx',{}).get('cues',[]):
+        ids.update((cue['frame']-1,cue['frame'],cue['frame']+1))
     return sorted(i for i in ids if 0<=i<doc['frames'])
 def main():
     ap=argparse.ArgumentParser(description='ariq-3d-animation')
     sub=ap.add_subparsers(dest='cmd',required=True)
-    from production import register,dispatch
+    from production import PRESETS,register,dispatch
     register(sub)
     p=sub.add_parser('plan')
-    p.add_argument('--preset',choices=['original','draft','high','signature'],default='original')
+    p.add_argument('--preset',choices=PRESETS,default='rona')
     inp=p.add_mutually_exclusive_group(required=True)
     for key in ['prompt','text','json','video','beats']:inp.add_argument('--'+key)
     p.add_argument('--storyboard-gate',action='store_true')
@@ -47,7 +49,7 @@ def main():
     p.add_argument('--speech',choices=['tts','source'])
     p.add_argument('--ambience')
     p.add_argument('--cast',type=Path)
-    p.add_argument('--audio');p.add_argument('--srt')
+    p.add_argument('--audio');p.add_argument('--srt');p.add_argument('--sfx')
     for key in ['qa','studio','render','verify','storyboard','approve-storyboard']:
         q=sub.add_parser(key);q.add_argument('folder',type=Path)
         if key=='render':
@@ -67,6 +69,7 @@ def main():
             doc=compile_beats(load(Path(args.beats)))
         elif args.json:doc=load(Path(args.json))
         else:doc=textplan(args.prompt or Path(args.text).read_text(encoding='utf-8-sig'))
+        check(isinstance(doc,dict),'Naskah perlu objek JSON')
         if isinstance(doc,dict) and isinstance(doc.get('characters'),dict) and args.cast:
             library=load(args.cast)
             check(isinstance(library,dict),'cast harus objek')
@@ -76,9 +79,14 @@ def main():
                     check(isinstance(ref,str) and ref in library and not ch and isinstance(library[ref],dict) and isinstance(library[ref].get('dna'),dict) and library[ref]['dna'].get('id')==ref,'dnaRef tidak sesuai')
                     doc['characters'][name]=library[ref]
         if args.preset=='signature':doc.setdefault('cinema',{})
+        elif args.preset=='rona':
+            doc.setdefault('styleProfile','rona-3.1')
         elif args.preset!='original':
             doc.pop('cinema',None)
             doc['quality']=args.preset
+        if args.preset!='original':
+            if args.prompt or args.text:doc.pop('subtitleStyle',None)
+            doc.setdefault('subtitleStyle','rona')
         if args.speech:doc.setdefault('audioSync',{})['mode']=args.speech
         if args.ambience:
             check('audioSync' in doc,'--ambience membutuhkan audioSync atau --speech')
@@ -90,6 +98,7 @@ def main():
             doc['subtitles']=subtitle_track(d/'transcript.srt')
             doc.setdefault('subtitleStyle','telolet')
         if args.audio:ff('-i',Path(args.audio).resolve(),'-vn','-ar',48000,'-ac',2,audio)
+        if args.sfx:doc['sfx']=load(Path(args.sfx))
         if audio.exists():doc['audioSeconds']=float(probe(audio)['format']['duration'])
         if args.storyboard_gate:doc['storyboardGate']=True
         normalize(doc)
@@ -121,6 +130,9 @@ def main():
             if sys.byteorder!='little':data.byteswap()
             def rms(a):return round(min(1,math.sqrt(sum(x*x for x in a)/800)/5200),3)
             doc['levels']=[rms(data[f*800:(f+1)*800]) for f in range(n)]
+        if 'sfx' in doc:
+            from sfx import prepare
+            prepare(doc,d)
         from director import resolve
         for s in doc['shots']:
             if 'director' in s:s['lens']=resolve(s)
@@ -141,6 +153,11 @@ def main():
         extra=[p for p in (audio,d/'ambience.wav') if p.exists()]
         audio=d/'mix.wav'
         check(audio.exists(),'mix.wav tidak ditemukan, jalankan qa')
+    if 'sfx' in doc:
+        extra.extend([BASE/'scripts/sfx.py',d/'sfx-report.json'])
+        if audio.exists():extra.append(audio)
+        audio=d/'soundtrack.wav'
+        check(audio.exists(),'soundtrack.wav tidak ditemukan, jalankan qa')
     sig=digest(src,plan,*extra,BASE/'assets/scene.js',BASE/'assets/Anton.ttf',BASE/'scripts/browser.cjs',*([audio] if audio.exists() else []))
     if cmd=='qa':
         stamp.write_text(sig);print('Periksa qa-*.jpg dan qa.json',d);return

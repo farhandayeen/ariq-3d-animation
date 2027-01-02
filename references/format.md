@@ -1,5 +1,7 @@
 Lihat [audioSync](audio.md) untuk dialog bertimestamp, profil suara, ekspresi dan bentuk bibir.
 
+Untuk proyek baru, preset `rona` memakai `subtitleStyle: "rona"`. Atur `subtitleSpeaker` untuk label narator tetap atau isi `speaker` pada tiap cue. Gaya `classic` dan `telolet` tetap tersedia. Gunakan [sfx](earshot.md) untuk efek suara berdasarkan frame.
+
 # Kontrak naskah 1.0
 
 Properti opsional `quality` di akar JSON menerima draft, standard, high atau cinematic. Lihat [panduan visual](visual.md).

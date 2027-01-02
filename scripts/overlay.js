@@ -31,6 +31,42 @@ export function subtitle(ctx,text){
  ctx.restore()
 }
 
+export function ronaSubtitle(ctx,text,speaker){
+ ctx.save()
+ ctx.textAlign='center'
+ ctx.lineJoin='round'
+ const x=540,bottom=1556,width=900
+ ctx.font='53px Anton'
+ const lines=['']
+ for(const word of text.toLocaleUpperCase('id').trim().split(/\s+/)){
+  const line=(lines.at(-1)+' '+word).trim()
+  if(lines.at(-1)&&ctx.measureText(line).width>width)lines.push(word)
+  else lines[lines.length-1]=line
+ }
+ const top=bottom-60*(lines.length-1)
+ ctx.lineWidth=5
+ ctx.strokeStyle='#252025'
+ ctx.fillStyle='#fffdf6'
+ ctx.shadowColor='#211914a8'
+ ctx.shadowBlur=2
+ ctx.shadowOffsetY=2.5
+ lines.forEach((line,index)=>{
+  ctx.strokeText(line,x,top+60*index,width)
+  ctx.fillText(line,x,top+60*index,width)
+ })
+ if(speaker){
+  const label=speaker.toLocaleUpperCase('id')
+  ctx.font='23px Anton'
+  ctx.letterSpacing='3px'
+  ctx.fillStyle='#f1cc7f'
+  ctx.strokeStyle='#30251d'
+  ctx.lineWidth=2.8
+  ctx.strokeText(label,x,top-58,width)
+  ctx.fillText(label,x,top-58,width)
+ }
+ ctx.restore()
+}
+
 export function chatBubble(ctx,a,u){
  if(!['readWA','replyWA'].includes(a?.action))return
  ctx.save()

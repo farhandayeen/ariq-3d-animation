@@ -1,0 +1,12 @@
+{
+  "sounds": [
+    {"name":"langkah-kiri","sound":"step/grass","events":1,"seed":0},
+    {"name":"langkah-kanan","sound":"step/grass","events":1,"seed":1}
+  ],
+  "cues": [
+    {"sound":"langkah-kiri","frame":6,"gainDb":-16},
+    {"sound":"langkah-kanan","frame":19,"gainDb":-17},
+    {"sound":"langkah-kiri","frame":33,"gainDb":-18},
+    {"sound":"langkah-kanan","frame":115,"end":120,"gainDb":-14}
+  ]
+}

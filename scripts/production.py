@@ -57,8 +57,8 @@ def doctor():
     return result
 
 SOURCES=('prompt','json','text','beats','video')
-FILES=('audio','srt','ambience','cast')
-PRESETS=('original','draft','high','signature')
+FILES=('audio','srt','ambience','cast','sfx')
+PRESETS=('rona','original','draft','high','signature')
 
 def register(sub):
     sub.add_parser('doctor')
@@ -86,10 +86,10 @@ def report(root,rows,checks):
     template=(BASE/'assets/dashboard.html').read_text()
     atomic(root/'index.html',template.replace('/*REPORT*/',json.dumps(data).replace('<',r'\u003c')))
 
-def arguments(job,base):
+def arguments(job,base,legacy=False):
     check(set(job)<={'id','preset','speech','direct',*SOURCES,*FILES},'Opsi proyek tidak dikenal')
     check(sum(k in job for k in SOURCES)==1,'Perlu satu sumber')
-    check(job.get('preset','original') in PRESETS and job.get('speech','source') in ('source','tts'),'Preset atau speech tidak valid')
+    check(job.get('preset','rona') in PRESETS and job.get('speech','source') in ('source','tts'),'Preset atau speech tidak valid')
     check(type(job.get('direct',False)) is bool,'direct harus boolean')
     args=[]
     hashes={}
@@ -105,7 +105,9 @@ def arguments(job,base):
             hashes[key]=fingerprint(path)
             value=str(path)
         args.append('--'+key+'='+value)
-    signature=hashlib.sha256(json.dumps([VERSION,job,hashes],sort_keys=True).encode()).hexdigest()
+    settings=job if legacy else {'preset':'rona',**job}
+    if 'sfx' in job:hashes['sfxEngine']=fingerprint(BASE/'scripts/sfx.py')
+    signature=hashlib.sha256(json.dumps([VERSION,settings,hashes],sort_keys=True).encode()).hexdigest()
     return args,signature
 
 def run_job(root,job,base,resume):
@@ -115,6 +117,8 @@ def run_job(root,job,base,resume):
     if folder.exists() or folder.is_symlink():
         check(resume and not folder.is_symlink(),'Folder proyek sudah ada')
         record=read(folder/'production.json')
+        if record['signature']!=signature and 'preset' not in job and 'sfx' not in job:
+            _,signature=arguments(job,base,legacy=True)
         check(record['signature']==signature,'Sumber atau opsi berubah. Gunakan folder baru.')
         check(record['archive']==fingerprint(archive),'Paket berubah. Gunakan folder baru.')
         check(record['preview']==fingerprint(folder/'qa/00000000.jpg'),'Pratinjau berubah')
@@ -163,7 +167,7 @@ def dispatch(a):
     else:
         check(not any(root.iterdir()),'Gunakan folder kosong atau --resume')
         atomic(marker,json.dumps(sorted(names)))
-    rows=[dict(id=j['id'],preset=j.get('preset','original'),status='pending') for j in jobs]
+    rows=[dict(id=j['id'],preset=j.get('preset','rona'),status='pending') for j in jobs]
     for job,row in zip(jobs,rows):
         row['status']='running'
         report(root,rows,checks)

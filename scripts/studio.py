@@ -60,7 +60,7 @@ def publish(d):
     check(not qa['errors'] and qa['done']==len(doc['qaFrames']),'QA belum lengkap')
     board=breakdown(doc)
     check(all(r['frames'] and r['frames'][0]==r['start'] for r in board['shots']),'Frame awal hilang')
-    sound=d/('mix.wav' if 'audioSync' in doc else 'source.wav')
+    sound=d/('soundtrack.wav' if 'sfx' in doc else 'mix.wav' if 'audioSync' in doc else 'source.wav')
     images={f:encode(d/'qa'/f'{f:08}.jpg') for f in doc['qaFrames']}
     payload=dict(board=board,images=images,sound=encode(sound) if sound.exists() else '',
                  speech=doc.get('speech',[]),qa=qa)
@@ -83,6 +83,7 @@ def publish(d):
         names=['story.json','timeline.json','qa.json','review.sha256']
         if any('worldPro' in s for s in doc['shots']):names.append('world-state.json')
         if 'audioSync' in doc:names+=['audio-report.json','mix.wav','dialogue.wav']
+        if 'sfx' in doc:names+=['sfx-report.json','sfx.wav','soundtrack.wav']
         if any('lens' in s for s in doc['shots']):names.append('shotlist.json')
         names+=[x for x in ('source.wav','transcript.srt','ambience.wav') if (d/x).is_file()]
         for name in names:shutil.copyfile(d/name,stage/name)

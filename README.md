@@ -2,6 +2,8 @@
 
 Versi 3.1.0 menambahkan [peninjauan storyboard dan frame](references/story-review.md).
 
+Proyek baru memakai [DNA RONA 3D](references/rona.md) karya Farhan Ariq Fedayeen. “Ke mana bintangnya?” menjadi patokan visual lintas cerita. Subtitle putih kapital dan label emas mengikuti revisi Episode 1. Tambahkan cue [Earshot](references/earshot.md) untuk Foley dan ambience yang disinkronkan ke timeline.
+
 ## Studio Produksi Terpadu 3.0.0
 
 Setelah instalasi, jalankan `python3 scripts/ariq.py produce demo --queue examples/production.json` lalu buka `demo/index.html`. [Panduan](references/production.md) · [Contoh antrean](examples/production.json) · [Dasbor](assets/dashboard.jpg)
@@ -25,7 +27,7 @@ npm ci
 npm test
 # Jalankan jika Chromium atau Google Chrome belum tersedia
 npx playwright install chromium
-python3 scripts/ariq.py plan ../demo-ariq --json examples/layang.json
+python3 scripts/ariq.py plan ../demo-ariq --json examples/layang.json --preset original
 python3 scripts/ariq.py qa ../demo-ariq
 ```
 
@@ -47,7 +49,7 @@ Video tersimpan di `../demo-ariq/film.mp4`. Periksa `final-000.jpg` dan `validat
 | JSON | [Wisuda](examples/wisuda.json) dengan `--json` | Shot yang ditentukan langsung, termasuk topi dan fasad bangunan |
 | Video lokal | `--video referensi.mp4` | Perkiraan potongan, keyframe, warna, audio dan subtitle teks jika tersedia |
 
-Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. CLI tidak mengenali identitas tokoh atau mentranskripsikan ucapan secara mandiri. Video tanpa sumber audio menghasilkan animasi senyap. [Lihat contoh keempat alur](docs/penggunaan.md).
+Agen atau pengguna meninjau makna cerita dan mengatur adegan di `story.json`. Gunakan `--sfx` untuk efek Earshot dan `--audio` untuk narasi yang sudah direkam. [Lihat contoh keempat alur](docs/penggunaan.md).
 
 ## Ulasan Studio 2.9.0
 

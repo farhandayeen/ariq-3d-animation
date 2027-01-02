@@ -20,7 +20,7 @@ fs.mkdirSync(folder,{recursive:true})
  await p.route('**/*',route=>route.abort())
  await p.evaluate(([s,w])=>{window.story=s;window.visualQA=true;window.WIDTH=w},[story,Number(width)])
  await p.addScriptTag({path:path.join(__dirname,'../assets/scene.js')})
- if(story.subtitleStyle==='telolet'){
+ if(['telolet','rona'].includes(story.subtitleStyle)){
   const font=fs.readFileSync(path.join(__dirname,'../assets/Anton.ttf')).toString('base64')
   await p.evaluate(async data=>document.fonts.add(await new FontFace('Anton','url(data:font/ttf;base64,'+data+')').load()),font)
  }
